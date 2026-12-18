@@ -170,3 +170,21 @@ open, including Le's work and Chung et al. No priority claim follows.
 A full review of finite-size bounds from polynomial approximation and
 of fast symmetry-reduced tensor transforms remains open. The material
 examined does not settle priority for either the bound or the algorithm.
+
+## Winding cycles · 2026-12-18
+
+- P. Csikvári, [*Lower matching conjecture, and a new proof of Schrijver's
+  and Gurvits's theorems*](https://arxiv.org/pdf/1406.0766), Definition 4.1
+  and Lemma 4.2 with proof on pp. 25–26. The projection of a matching
+  on a bipartite two-lift and comparison to the trivial cover are
+  established. On doubling the height, the excluded components are
+  exactly the cycles of odd vertical winding. The [local calculation](winding.md)
+  estimates the lost fraction by counting those cycles and bounding
+  the matching weights after vertex deletion.
+- The polynomial remainder uses the same matching integral as the
+  [rotation argument](necklaces.md). The sign of the monomer correlation
+  is derived in the winding proof by exchanging colors on a path.
+
+The comparison is incomplete for double-dimer winding probabilities
+with monomers, quantitative lift bounds and estimates of matching
+ratios for deleted cycles. No priority claim is made.

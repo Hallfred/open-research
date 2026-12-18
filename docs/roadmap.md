@@ -6,11 +6,13 @@ marginal inversion. The [cylinder calculation](../problems/honeycomb/cylinders.m
 and [rotation quotient](../problems/honeycomb/necklaces.md) give a
 separate route without enumerated moments.
 
-1. **Review the cylinder bound.** Check the path lifting cutoff, the
-   exponential tail and the propagation of intermediate shifts in the
-   height-28 certificate. Compare existing transfer work before assessing
-   priority. Seek a sharper bound on winding contributions or additional
-   constraints beyond convexity and the present error bound. At height
+1. **Review the [winding proof](../problems/honeycomb/winding.md).**
+   Audit the conditional monomer estimates at shared contacts, the chord
+   count, and the conversion from rooted paths to cycle probabilities.
+   Test whether rejecting short repeated vertices materially reduces
+   the nonmonotone contribution. Compare prior double-cover work before
+   assessing priority. Check the propagation of intermediate shifts
+   in the underlying height-28 certificate. At height
    30 the current integer proof fails and memory requirements rise.
    Reassess both before any larger runs.
 2. **Challenge the moment extension.** Review the [attachment lemma](../problems/honeycomb/inverse.md)

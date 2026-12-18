@@ -308,3 +308,42 @@ winding segment to sharpen the polynomial tail. Fitting a decay rate
 would not justify such a bound. Compare with published cylinder work
 before assessing novelty. No larger run or external submission is planned
 without review.
+
+## 2026-12-18 · Double-cover correction at fixed height
+
+Following the winding-path proposal, Codex derived the [finite comparison](winding.md),
+implemented the bounds and tested the counting identities. The original
+rotation replay and `bash verify.sh` passed at baseline. The transfer
+state space and existing reference files are unchanged.
+
+- **Resolved at H=28.** On the 28 by 1024 torus, doubling the height
+  excludes projected cycles crossing the vertical seam oddly. The
+  probability of this event in two matchings supplies a two-sided
+  correction. This adds information beyond the previous convex
+  relaxation, so its optimality result still holds in its stated scope.
+- **Rejected shortcut.** Switching one seam edge at a time also changes
+  the parity test on contractible cycles crossing the seam twice when
+  just one crossing has switched. That comparison alone cannot charge
+  every loss to a winding cycle. Use the whole double cover with an
+  explicit finite-length remainder.
+- **Exploration.** Scratch estimates compared uniform contact weights
+  and chord penalties. For a short cycle with L=2H+2b, charging all b
+  possible chords at full cost overcounts monotone cycles. Averaging
+  their chord count and identifying contacts across long gaps reduces
+  the bound. The selected auxiliary weight 1.432, rational allowances
+  and cutoff 192 are inputs to inequalities checked from scratch.
+  The auxiliary weight changes only the sampling used in the proof.
+- **Evidence.** The [new reference](expected-winding.txt) is the first
+  exact replay of those fixed choices. Both endpoints improve, giving
+  [width 17790/10^30](results.md). The tests check the cover identity,
+  selected deletion ratios, every rooted walk count and the monotone
+  composition counts. The updated `bash verify-necklaces.sh` and the
+  original `bash verify.sh` passed locally. External review remains open.
+
+### Next session
+
+Challenge the sign and conditioning in the contact estimate and the
+root multiplicities independently. Quantify the cost of allowing
+nonbacktracking walks with repeated vertices. Try excluding local loops
+before growing the transfer. Review quantitative lift bounds in the
+literature before assessing novelty.

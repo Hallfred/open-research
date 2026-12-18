@@ -8,8 +8,9 @@ with both activities one.
 ## Reproduce locally
 
 Run `bash verify-necklaces.sh` for the tightest local candidate.
-[Rotation symmetry and a finite-height error bound](problems/honeycomb/necklaces.md)
-give a width of 2.09149 × 10⁻²⁵ from cylinders through height 28.
+[A winding-cycle estimate](problems/honeycomb/winding.md) and the
+[rotation calculation](problems/honeycomb/necklaces.md) give a width
+of 1.7790 × 10⁻²⁶ using transfer heights through 28.
 The full check took about 47 s locally with two OpenMP threads
 and 1.16 GiB peak memory. It requires GCC with OpenMP support.
 
@@ -40,7 +41,7 @@ locally. It builds in a temporary directory and leaves references untouched.
   documentation, arithmetic and implementation cross-checks.
 
 For rational bounds trusting stored ratios, run
-`python3 problems/honeycomb/necklaces.py` or the earlier
+`python3 problems/honeycomb/winding.py`, `python3 problems/honeycomb/necklaces.py` or the earlier
 `python3 problems/honeycomb/cylinders.py`. For a quick replay trusting stored moments, use
 `python3 problems/honeycomb/run.py` for the original candidate,
 `python3 problems/honeycomb/radau.py` for the comparison through order 42,

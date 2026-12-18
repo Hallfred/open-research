@@ -5,6 +5,25 @@ K counts moments of x = z² through order K, including M_0 = 1, so the
 largest adjacency power is 2K. The target is dimensionless entropy per
 honeycomb vertex in natural-log units at both activities one.
 
+## Winding correction at height 28
+
+The [finite double-cover argument](winding.md) gives the local candidate
+
+    0.581700366379569565962363058945 ≤ h ≤ 0.581700366379569565962363076735.
+
+The width is **17790/10^30**, about 11.76 times narrower than the
+previous 209149/10^30. Both endpoints round to
+**0.5817003663795695659623631** at 25 places. The upper endpoint
+decreased by two units at 30 places. Most of the gain comes from
+raising the lower endpoint.
+
+Run `bash verify-necklaces.sh` for the transfer and the [winding
+tests](verification/test_winding.py), or `python3 problems/honeycomb/winding.py`
+to trust the stored ratios and recompute the [new interval](expected-winding.txt).
+The doubled torus enters through a probability identity. No larger
+transfer or extra matching moments were computed. The proof and
+implementation have been checked locally and await independent review.
+
 ## Rotation classes and exponential error bound
 
 | Measured heights | Bound | Lower | Upper |
@@ -14,7 +33,7 @@ honeycomb vertex in natural-log units at both activities one.
 | 26, 28 | Direct | 0.581700366379569565962362456769 | 0.581700366379569565962363076737 |
 | **26, 28** | **With error bound at 42** | **0.581700366379569565962362867588** | **0.581700366379569565962363076737** |
 
-The [new argument](necklaces.md) reduces the previous 22,24 width
+The [rotation argument](necklaces.md) reduces the previous 22,24 width
 by a factor of about 10,036 to **209149/10^30**. Both endpoints round
 to **0.581700366379569565962363** at 24 places. The direct result uses
 only transfer matrices. The stronger lower bound also uses the path-tree

@@ -13,3 +13,8 @@ done > "$tmp/ratios"
 diff -u necklace-ratios.txt "$tmp/ratios"
 python3 necklaces.py | tee "$tmp/result"
 diff -u expected-necklaces.txt "$tmp/result"
+
+# Reuse the checked height-28 pressure in the finite double-cover argument.
+python3 -m unittest verification.test_winding
+python3 winding.py | tee "$tmp/winding"
+diff -u expected-winding.txt "$tmp/winding"
