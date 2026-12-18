@@ -245,3 +245,32 @@ The present bound tracks successive first arrivals and uses interval
 transition estimates for incomplete histories. Searches on disagreement
 paths, monomer–dimer correlation lengths and spatial mixing leave prior
 use of such estimates open.
+
+## Portable certificate · 2026-12-18
+
+Rechecked the [statement and certified-computation contract](https://lefttosolve.com/physics/p/honeycomb-lattice-monomer-dimer-entropy#contract).
+The target, quoted ACH endpoints and output format match the
+[portable calculation](certified/README.md). See the [periodic strip
+references](#periodic-strips--2026-12-18) above for the proof technique.
+The contract allows progress by improving either endpoint. An accepted
+bound would still leave exact evaluation open.
+
+Inspected the upstream [format checker](https://github.com/lefttosolve2/open-math-agents/blob/main/tools/physics_evidence_check.py),
+[runner](https://github.com/lefttosolve2/open-math-agents/blob/main/tools/physics_run.sh)
+and [comparison](https://github.com/lefttosolve2/open-math-agents/blob/main/tools/physics_claim.py).
+The runner copies only the program into its working directory. The
+format check and exact comparison do not assess the mathematical proof.
+The local check used these Git blob IDs from the default branch.
+
+| File | Blob |
+|---|---|
+| tools/physics_evidence_check.py | ed567462714c132b280411849e203a8fd3f6f5cb |
+| tools/physics_check.py | 2a75f4bc5b0d4628d3a5bb42ed65677db5e15290 |
+| tools/physics_run.sh | 20f529dd67a43a0121acaf7335fd54cdab43514c |
+| tools/physics_claim.py | d14c3c0b475c7000434c1216c844979edf073f20 |
+| content/physics/problems/honeycomb-lattice-monomer-dimer-entropy.json | 10d1b7c7a067047d1d64a5b31ea51da31ca364b3 |
+
+The host supplied Python 3.14.4. For the contract check, built
+[CPython 3.12.16](https://www.python.org/downloads/release/python-31216/)
+in a temporary directory after checking the published XZ SHA-256.
+No system installation or third-party Python modules were required.

@@ -474,3 +474,49 @@ The largest single term is the upper estimate on one descent.
 The final `CHECK_CORRELATION=1 bash verify-bridges.sh` passed in about
 103 s at 228552 KiB peak. `bash verify-necklaces.sh`, `bash verify-paths.sh`
 and `bash verify.sh` also passed in this session.
+
+## 2026-12-18 · Standalone certified-computation package
+
+- **Question.** Can the catalogue benchmark be improved with only Python
+  3.12 and a short proof that is independent of the long moment and
+  winding arguments? Yes in local replay. The [three files](certified/)
+  use the row Gram trace and powers of the actual two-column product
+  P. Its entries are at least one, so tr(P^s) dominates the sum of
+  entries of P^(s−1). Positive component ratios now suffice to bracket
+  the exponential growth of the traces without any rotation convention.
+  Power iteration only supplies positive integers for the inequalities.
+- **Design and provenance.** The order-24 Radau fallback already
+  improves the benchmark with published inputs. Chose direct counting
+  to avoid relying on transcribed data. Heights 16 and 18 took about
+  8 s on the host and gave width 427753119/10^24. Heights 18 and 20
+  took about 37 s, with the same proof and width 7223679/10^24.
+  Chose the latter for ample resource headroom. The [claim](certified/claim.json)
+  is the exact decimal rendering of the first higher-pair output,
+  independently anticipated from the rotation quotient. The program
+  reads no file. No previous references or research bounds changed.
+- **Contract replay.** Used the [upstream files](literature.md#portable-certificate--2026-12-18)
+  in a temporary directory. Staged a copy of just the three files under
+  `evidence/physics/honeycomb-lattice-monomer-dimer-entropy/local-replay-1/`.
+  The name is a placeholder. Ran `physics_evidence_check.py` for the
+  matching placeholder author and problem ID. Ran `physics_run.sh` with
+  `PHYSICS_SANDBOX=unshare`, Python 3.12.16 first on PATH, a single
+  CPU via taskset and prlimit caps of 2000000000 bytes and 600 CPU seconds.
+  The upstream wall timeout was 600 s. Format and exact comparison passed
+  in local checks. Docker was unavailable. This mode isolates networking
+  but retains access to host files. The comparator rejected either
+  endpoint moved inward by 10^−24, reversed endpoints and JSON numbers.
+- **Cross-checks.** `bash verify-certified.sh` passed under Python 3.12.16.
+  Matched all four stated free-box counts. Checked the torus with both
+  finite graph deletion and row traces, including 4 by 6 where a
+  one-column rotation can give a twisted trace. Recomputed both quotient
+  records with the C++ implementation. Testing exponentials against the
+  one-column ratios confirmed both output bins without the log series.
+  These checks are separate from the three-file calculation.
+- **Scope.** This is an AI-prepared local candidate. Independent review
+  of the proof and program remains the next step. Neither external
+  acceptance nor an exact analytical solution follows from the replay.
+  No external submission, reservation or reviewer contact took place.
+
+The baseline and final `bash verify.sh` runs passed through order 58.
+The three package files were byte-identical to the copies used by
+the upstream check at the end of the session.

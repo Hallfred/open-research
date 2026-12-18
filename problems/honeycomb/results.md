@@ -61,6 +61,40 @@ Add `CHECK_CORRELATION=1` for Python reconstructions of both C++ tables.
 Both implementations use the same truncation arguments. The proposed
 proofs need independent mathematical review.
 
+## Portable bound at heights 18 and 20
+
+The [standalone proof](certified/README.md), [program](certified/run.py)
+and [claim](certified/claim.json) give the local candidate
+
+    0.581700366379569558751156 ≤ h ≤ 0.581700366379569565974835.
+
+The width is **7223679/10^24**, over 431 million times narrower than
+the quoted ACH interval. Both endpoints round to **0.5817003663795696**
+at 16 places. This version trades precision for a short proof and
+replay. It counts two columns at a time with arbitrary-precision integers,
+including the seam explicitly. Trace inequalities avoid any assumption
+on convergence of power iteration. Neither the high moments nor the
+later winding and rate arguments enter the proof.
+
+Run `python3 -I problems/honeycomb/certified/run.py` from the repository
+root. The three files passed the [catalogue checks](literature.md#portable-certificate--2026-12-18)
+locally with a placeholder login. The upstream runner took 48 s and
+259540 KiB peak on CPython 3.12.16 in its network-isolated `unshare`
+mode with one CPU and a 2 GB address-space limit. Docker was unavailable.
+The printed fractions equal the decimal claim exactly. The mathematical
+proof still needs independent review.
+
+`bash verify-certified.sh` runs a separate Linux check with the Python
+interpreter selected by `CERT_PYTHON` (default `python3`), coreutils,
+util-linux and GCC with OpenMP. It copies just the program into a fresh
+directory and limits CPU affinity, memory and time. This local script
+does not itself isolate networking. The [tests](verification/test_certified.py)
+check the four catalogue boxes, all basis vectors at heights four and
+six, torus traces and ratio extrema. They also regenerate the rotation
+quotient at both production heights and use exponential series bounds
+to check both adjacent grid points for each endpoint. The computations
+share the row trace theorem.
+
 ## Earlier winding correction at height 28
 
 The [finite double-cover argument](winding.md) gives the local candidate

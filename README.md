@@ -7,6 +7,13 @@ with both activities one.
 
 ## Reproduce locally
 
+For a self-contained proof and calculation, see the
+[portable certificate](problems/honeycomb/certified/README.md).
+Run `python3 -I problems/honeycomb/certified/run.py` with just the
+standard library. Its height-18/20 interval has width 7.223679 × 10⁻¹⁸.
+Run `bash verify-certified.sh` for a replay, small examples and a
+second check of both rounding cells using C++ and OpenMP.
+
 Run `bash verify-necklaces.sh` for the tightest local candidate.
 [Local deletion along winding cycles](problems/honeycomb/paths.md)
 and the [rotation calculation](problems/honeycomb/necklaces.md) give
@@ -64,6 +71,7 @@ For rational bounds trusting stored ratios, run
 `python3 problems/honeycomb/high_order.py` for the current order-58
 candidate and spectral bounds.
 
-These are local computations with accompanying arguments. Independent
-review, external acceptance and priority remain open. No catalogue protocol
-is implemented. See [AGENTS.md](AGENTS.md) for research practice.
+These are local computations with accompanying arguments. The portable
+package passed the catalogue's local format and computation checks.
+Independent review, external acceptance and priority remain open.
+See [AGENTS.md](AGENTS.md) for research practice.
