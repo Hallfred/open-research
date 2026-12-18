@@ -1,0 +1,63 @@
+# EV charging with advance notice
+
+**How many future aggregate commands must an allocator see to honor
+every feasible request?** For binary hourly charging with all cars
+present from the start, the [candidate theorem](proof.md) gives a
+simple prescription. Compute a number for every pair of cars and take
+the largest. It works with any number of deadlines in the proposed proof.
+
+The [results and audit](results.md) describe the tests and scope. See
+also [prior work](literature.md) and the [log and next steps](research-log.md).
+No external acceptance, priority or independent review is claimed.
+
+## Example
+
+Two cars require 1 kWh by hour 2 and 2 kWh by hour 4. Each charges at
+0 or 1 kW. Two possible sequences of hourly commands start with 1 kW.
+
+| Command in kW | Who must charge in hour 1? | Reason |
+|---|---|---|
+| 1, 2, 0, 0 | Late car | Both must charge in hour 2, which finishes the early car. |
+| 1, 0, 1, 1 | Early car | There is no power for it in hour 2. |
+
+One extra hour of notice is necessary and sufficient. Now add another
+car requiring 1 kWh by hour 4. Giving it the first slot in both examples
+hides the conflict. The [general construction](proof.md#necessity-by-two-saturated-sets-of-slots)
+instead produces these profiles.
+
+| Command in kW | Early car's first decision |
+|---|---|
+| 1, 3, 0, 0 | Must idle since all three charge next hour |
+| 1, 0, 2, 1 | Must charge since its final hour is empty |
+
+## Run locally
+
+From the repository root use `bash verify-ev.sh` for the fixed checks.
+Python 3.10 or later and Bash suffice. No external data or packages
+are required. To try the three-car example from the same directory run
+
+```bash
+python3 -B - <<'PY'
+from problems.ev.preview import Dispatcher, minimum_preview, obstruction
+
+jobs = [(2, 1), (4, 2), (4, 1)]  # (last slot, required hours)
+print("Extra hours", minimum_preview(jobs))
+for tight, rows in obstruction(jobs):
+    profile = [sum(t in row for row in rows) for t in range(1, 5)]
+    controller = Dispatcher(jobs)
+    print("Commands", profile, "tight slots", sorted(tight))
+    for i in range(len(profile)):
+        print(i+1, controller.step(profile[i:i+controller.lead+1]))
+PY
+```
+
+A fresh dispatcher expects the current command and exactly the next
+L commands at each call, truncated at the horizon. Its output is one
+bit per job in input order. The input stream must be feasible offline
+and previously announced entries may never change. The dispatcher checks
+some malformed inputs and cannot promise service for forecast errors.
+`obstruction` returns two lower-bound examples if L is positive and
+`None` otherwise. Jobs and witnesses use one-based slot numbers.
+
+The [exploratory challenge](experiments/challenge.py) is separate.
+Run `python3 -B -m experiments.challenge` from this directory.

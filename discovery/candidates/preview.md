@@ -1,5 +1,10 @@
 # 1 · How much advance notice does a charging fleet need?
 
+**Follow-up, 18 December 2026.** The [EV project](../../problems/ev/README.md)
+now contains a proposed proof of the fleet conjecture with any number
+of deadlines, separate checks and a closer literature comparison.
+The original discovery record follows.
+
 **Independently formulated conjecture, 18 December 2026.** All cars are
 connected before slot 1. Each charges at 0 or 1 kW for each one-hour slot,
 with no losses or discharge. Car i requires exactly a positive integer number

@@ -1,5 +1,16 @@
 # Research priorities
 
+## EV scheduling
+
+The [active pilot](../problems/ev/README.md) has a proposed general
+solution for a common start. Prioritize checking the two tight sets in
+the [lower bound](../problems/ev/proof.md) and the controller's use of
+visible commands. See the [EV research log](../problems/ev/research-log.md)
+for priorities and the [literature comparison](../problems/ev/literature.md)
+for the earlier two-load example.
+
+## Honeycomb programme
+
 The [honeycomb audit](../problems/honeycomb/results.md) now covers
 orders through 42 by walks, 48 by log derivatives, and 58 by edge
 marginal inversion. The [cylinder calculation](../problems/honeycomb/cylinders.md)

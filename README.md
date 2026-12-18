@@ -5,7 +5,16 @@ questions together. The first programme studies the **honeycomb monomer–dimer
 entropy**, the limiting natural log of the count of all matchings per vertex
 with both activities one.
 
-## Reproduce locally
+## EV scheduling
+
+The [EV project](problems/ev/README.md) asks how many future hourly
+commands a charging fleet must see to realize every feasible aggregate
+schedule. The [candidate proof](problems/ev/proof.md) reduces this to
+pairs of cars when all are connected from the start. Run
+`bash verify-ev.sh` for the game, dispatcher and witness checks.
+See the [research survey](discovery/README.md) for the original motivation.
+
+## Reproduce the honeycomb calculations locally
 
 For a self-contained proof and calculation, see the
 [portable certificate](problems/honeycomb/certified/README.md).
