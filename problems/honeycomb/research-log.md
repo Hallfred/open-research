@@ -434,3 +434,43 @@ For planning, the approximate contributions to the width in units of
 pressure uncertainty, remainders and rounding. Thus improving the
 monotone recursion alone would leave most of the current uncertainty.
 The largest single term is the upper estimate on one descent.
+
+## 2026-12-18 · First arrivals at successive rows
+
+- **Hypothesis advanced to a candidate bound.** Follow the alternating
+  path of matchings of G and G−v. Its endpoint has mass w(P)/R_v on
+  a path P. Reaching row n and stopping there differ by at most a
+  factor four in probability. [The derivation](ascents.md) tracks
+  transitions between first arrivals, allowing arbitrary older deletions
+  below the known horizontal runs. A dip resets memory. This is why
+  transitions are enclosed uniformly over full paths.
+- **Bottleneck.** With budget 14, one upper row sum alone is above
+  0.175, so a maximum-row-sum bound with a constant witness would not
+  beat 0.15353. The poorly controlled empty history is uncommon after
+  successful transitions. Positive, nonconstant witnesses exploit this.
+  Preliminary fixed-point arithmetic at depth 18 and budget 12 gave
+  an upper ratio near 0.13395239. Depth 20 and budget 14 gave a small
+  further improvement. Neither trial warranted extrapolating the rate.
+- **Replay and provenance.** Chose depth 20, budget 14, 40 fractional
+  bits and eleven applications to the all-ones vector for the replay.
+  No fitted values enter the witnesses. Exact componentwise comparisons
+  on 2187 histories give 0.13388496 and 0.13394938 as strict lower
+  and upper bounds on the lower and upper row-sum rates respectively.
+  A separate integer recurrence that dropped the oldest runs from
+  over-budget words reproduced the extrema through 12 decimal places.
+  Python scalar recursions along the horizontal rays reproduced every
+  one of the 32805 C++ intervals. The short C++ example also agreed
+  under undefined-behaviour sanitization. The [reflection lower bound](bridges.md)
+  is stronger, yielding **0.133893 < τ < 0.13394938** in combination.
+- **Pending review.** Check the conditioning at first arrivals and
+  reset rule along with the bridge and double-cover proofs. Prior work
+  on disagreement paths is recorded in [literature](literature.md).
+  The two local implementations share the mathematical bounds. The
+  height-28 entropy interval is unchanged. Seek sharper estimates for
+  one descent there, and consider remembering short excursions for
+  the asymptotic rate. No novelty assessment or external review follows
+  from these checks.
+
+The final `CHECK_CORRELATION=1 bash verify-bridges.sh` passed in about
+103 s at 228552 KiB peak. `bash verify-necklaces.sh`, `bash verify-paths.sh`
+and `bash verify.sh` also passed in this session.

@@ -12,8 +12,11 @@ separate route without enumerated moments.
    bound and extraction of the vertical generating function. The [weighted sum](../problems/honeycomb/paths.md)
    now has two local implementations. Scrutinize the [rate identity](../problems/honeycomb/bridges.md),
    especially the cut selection, the comparison of vacancy weights across
-   volumes and summability of the path tails. Seek an upper bound closer
-   to the new lower bound from reflection. Compare prior
+   volumes and summability of the path tails. Review the
+   [first-arrival argument](../problems/honeycomb/ascents.md) for
+   forgotten deletions. Determine whether retaining short excursions
+   after a dip narrows the rate interval. For the entropy itself,
+   work on the weight of one-descent cycles. Compare prior
    double-cover work before assessing priority. At height
    30 the current integer proof fails and memory requirements rise.
    Reassess both before any larger runs.

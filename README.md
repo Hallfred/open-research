@@ -22,9 +22,11 @@ with `python3 problems/honeycomb/rate.py` without a transfer calculation.
 
 The [proposed rate theorem](problems/honeycomb/bridges.md) relates the
 exponential decay of that error to vertical monomer correlations.
-Run `bash verify-bridges.sh` for the bound 0.133893 < τ ≤ 0.15353.
+Run `bash verify-bridges.sh` for **0.133893 < τ < 0.13394938** using
+reflection and [first arrivals](problems/honeycomb/ascents.md).
 Use `CHECK_CORRELATION=1 bash verify-bridges.sh` to repeat the three
-correlation intervals with a second implementation.
+correlation intervals and all 32,805 transition intervals with second
+implementations.
 
 Run `bash verify-cylinders.sh` for the previous direct calculation. The
 [cylinder proof](problems/honeycomb/cylinders.md) bounds the bulk entropy

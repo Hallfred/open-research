@@ -18,7 +18,9 @@ The proposed theorem is
        = lim_{n → ∞} L_n^(1/n) = τ.                              (1)
 
 The [uniform estimates](rate.md) put τ in [0.1108, 0.15353].
-The correlation calculation below improves the lower endpoint.
+The reflection calculation below and a separate
+[first-arrival argument](ascents.md) narrow this to
+**0.133893 < τ < 0.13394938**.
 The proof gives no asymptotic prefactor or exact value of τ.
 Its dependencies include the earlier [double-cover comparison](winding.md)
 and the uniform estimates. The height-28 numerical entropy interval
@@ -292,7 +294,7 @@ The depth-30 output in units of 1/Q is
        320422 ≤ Q g_7 ≤    320775.
 
 Since 320422 / 17873215 > (133893/1000000)², the resulting
-candidate interval is **0.133893 < τ ≤ 0.15353**. This concerns the
+lower bound is **τ > 0.133893**. This concerns the
 exponential base of the error, a different quantity from h.
 
 Run `bash verify-bridges.sh` for the [regression values](expected-correlation.txt)

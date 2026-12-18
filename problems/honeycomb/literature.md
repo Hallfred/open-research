@@ -233,3 +233,15 @@ matching correlations, winding and cylinder entropy convergence.
 The comparison is incomplete, particularly for reflection positivity
 and relations between finite-size effects and correlation lengths in
 other lattice models. No claim of priority for the rate identity follows.
+
+## First arrivals · 2026-12-18
+
+[Central limit theorem in disordered Monomer-Dimer model](https://onlinelibrary.wiley.com/doi/10.1002/rsa.21256)
+uses alternating, self-avoiding disagreement paths to control changes in
+marginals. Inspected the path-of-disagreement argument. The stopping
+law in [the first-arrival calculation](ascents.md) follows directly
+from two independent matchings, one with the initial vertex removed.
+The present bound tracks successive first arrivals and uses interval
+transition estimates for incomplete histories. Searches on disagreement
+paths, monomer–dimer correlation lengths and spatial mixing leave prior
+use of such estimates open.

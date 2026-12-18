@@ -44,15 +44,22 @@ above is tighter.
 The [proposed rate theorem](bridges.md) identifies the limit of
 (p_H − Hh)^(1/H) along even H with the exponential base τ of the
 absolute vertical monomer covariance, both at fixed column and summed
-over a row. Combining reflection with three [integer intervals](expected-correlation.txt)
-gives **0.133893 < τ ≤ 0.15353**. This improves the lower bound on
-the limit only. The finite-H inequalities above retain their original
-constants. No prefactor or exact value follows.
+over a row. Reflection with three [integer intervals](expected-correlation.txt)
+gives τ > 0.133893. A [first-arrival calculation](ascents.md) bounds the
+row sum's lower and upper exponential rates strictly between 0.13388496
+and 0.13394938, without requiring the cylinder argument. Together,
 
-Run `bash verify-bridges.sh` for the uniform constants, C++ calculation
-and small-graph checks. Add `CHECK_CORRELATION=1` to compare with a Python
-calculation. Both use the same recursion. The limiting argument needs
-independent mathematical review.
+    0.133893 < τ < 0.13394938.
+
+This narrows the original range [0.1108, 0.15353] by a factor above
+750. The finite-H inequalities above retain their original constants.
+No prefactor or exact value follows.
+
+Run `bash verify-bridges.sh` for the uniform constants, correlation and
+transition calculations, componentwise inequalities and small tests.
+Add `CHECK_CORRELATION=1` for Python reconstructions of both C++ tables.
+Both implementations use the same truncation arguments. The proposed
+proofs need independent mathematical review.
 
 ## Earlier winding correction at height 28
 
