@@ -1,22 +1,23 @@
 # Research priorities
 
-The [honeycomb audit](../problems/honeycomb/results.md) now includes
-a direct walk check through order 42, two finite-box implementations
-through order 48 and a spectral bound from finite memory.
+The [honeycomb audit](../problems/honeycomb/results.md) now covers
+orders through 42 by walks, 48 by log derivatives, and 58 by edge
+marginal inversion. All enclosures remain local candidates.
 
-1. **Challenge the new results.** Recheck the [lifting and finite-memory
-   arguments](../problems/honeycomb/extension.md), particularly the
-   descendant embedding, spectral witness and modular uniqueness.
-   Target a distinct enumeration of orders 43–48. Preserve the earlier
-   replay and compare all coefficients.
+1. **Challenge the extension.** Review the [attachment lemma](../problems/honeycomb/inverse.md)
+   and the coefficientwise infinite-volume substitution. Verify orders
+   49–58 by a distinct route. Keep earlier replays and compare every
+   coefficient. Audit the [finite-memory norm criterion](../problems/honeycomb/cycles.md)
+   and distinguish bounds on the relaxed and true trees.
 2. **Assess significance.** Follow the [literature gaps](../problems/honeycomb/literature.md)
-   for spectral bounds, Chebyshev recovery and lattice series. Keep
-   independent review separate from local verification. External contact
-   and publication require approval.
-3. **Improve the algorithms.** Measure state reduction for forbidden
-   cycle prefixes and symmetry reduction of cached regions. See the
-   [experiment log](../problems/honeycomb/research-log.md). Profile at
-   small orders and plan checkpoints before larger resource commitments.
-4. **Test portability.** Try a second lattice with published coefficients
-   and a separate support argument. Extract shared code only after a
-   demonstrated need. Defer unrelated programmes.
+   on star-graph expansions, inverse activities, matching polynomials
+   and finite-memory spectra. Seek independent review before attributing
+   novelty. External contact and publication require approval.
+3. **Improve the algorithms.** Test graph enumeration against strip
+   inversion at small orders. Measure the cost of wider residues and
+   larger cycle limits. Plan checkpoints and resources before long runs.
+   See the [experiment log](../problems/honeycomb/research-log.md).
+4. **Test portability.** Compare a second edge-transitive lattice against
+   published coefficients, with a separate support bound and its own
+   normalization. Share infrastructure only after demonstrating a need.
+   Defer unrelated programmes.

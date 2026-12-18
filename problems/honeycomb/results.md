@@ -14,24 +14,27 @@ honeycomb vertex in natural-log units at both activities one.
 | Prior local candidate with support [0,8] | 42 | 0.58170036637956762867 | 0.58170036637957172886 |
 | Radau with support [0,7.78] | 42 | 0.58170036637956762867 | 0.58170036637957153690 |
 | Radau with support [0,8] | 48 | 0.58170036637956954093 | 0.58170036637956959396 |
-| **Current candidate with support [0,7.78]** | **48** | **0.58170036637956954093** | **0.58170036637956959149** |
+| Prior local candidate with support [0,7.78] | 48 | 0.58170036637956954093 | 0.58170036637956959149 |
+| Radau with support [0,8] | 58 | 0.581700366379569565943972 | 0.581700366379569565982950 |
+| **Current candidate with support [0,7.774]** | **58** | **0.581700366379569565943972** | **0.581700366379569565980995** |
 
-The last width is exactly 5056/10^20, about 81.1 times smaller than
-the prior 410019/10^20 and 61.7 million times smaller than ACH's
-quoted interval. The [base proof](proof.md) shows why the Radau rules
-attain both extremes over probability measures with the specified
-support and moments. Outward rounding adds less than 2/10^20 to each
-spread. At K=28 both extremes round out to the original 15-place bins.
+The current width is exactly 37023/10^24, about 1,366 times smaller
+than the previous 5056/10^20. Both order-58 intervals round to
+**0.581700366379569566** at 18 places. The printed numerical estimate
+of [Li, Liu and Wang](literature.md) lies below the interval, within
+their quoted uncertainty.
 
-The [extension](extension.md) derives the additional moments and gives
-a candidate bound **7.753126 < ρ² ≤ 7.78** for the adjacency norm ρ
-of the honeycomb self-avoiding path tree. It proves a relative error
-bound for replacing self-avoidance by finite memory on transitive graphs.
-Using 7.78 instead of 8 reduces the K=48 width by 247/5303 (about 4.7%).
-Both K=48 intervals imply **0.581700366379570** to 15 decimal places.
-This is consistent with the uncertainty reported by
-[Li, Liu and Wang](literature.md), though their central value lies below
-the new lower endpoint.
+The [base proof](proof.md) shows that Radau rules attain both extremes
+over measures with the given moments and support. Rounding adds less
+than two units in the last printed place to each Radau spread. The
+[order-48 extension](extension.md) gives the first finite-memory bound.
+The [inverse activity argument](inverse.md) reduces the required
+rectangle side sum from K+2 to ⌊K/2⌋+2 and checks all earlier moments
+via different series. The [cycle calculation](cycles.md) gives candidate
+bounds **7.757649 < ρ² ≤ 7.774** for the squared adjacency norm of the
+self-avoiding path tree. The memory-24 relaxation has the separate
+lower bound 7.772 < ρ(T_24)². At order
+58 replacing support [0,8] by [0,7.774] reduces the width by about 5%.
 
 ## Evidence and reproduction
 
@@ -60,26 +63,44 @@ the same command. The default checks cover the following calculations.
 7. [Spectral inequalities](support.py), the [new replay](extended.py)
    against [its own reference](expected-extended.txt), and direct
    Hermite checks of all three distinct K=48 endpoints before rounding.
+8. [Finite inverse marginals](verification/inverse.cpp) and
+   [series reversion](verification/revert.py) through K=58. These reproduce
+   every entry through K=48 and the [last ten moments](moments-49-58.txt).
+   [Additional tests](verification/test_inverse.py) check the single hexagon,
+   a tree, the lifting bound and agreement of the two memory constructions.
+9. [Compressed state inequalities](cycles.py), [order-58 replay](high_order.py)
+   against [the new reference](expected-58.txt), and independent direct
+   Hermite checks of all three distinct K=58 rounding bins.
 
 For the full Python box check run
 `python3 problems/honeycomb/verification/packed.py 42` (about 97 s locally).
 It agreed on all 43 integers. The two box implementations share the
 connected-support argument. The cached walk enumeration agreed through
 K=42 in a separate run (92 s for the count), independent of both box
-expansions. Both endpoint implementations
-share the matching-measure identity and interpolation sign theorem.
+expansions. Both endpoint implementations share the matching-measure identity and interpolation sign theorem.
 
 The integers M_29 through M_42 came from compiling `verification/rectangles.cpp`
 with `g++ -O3 -std=c++20 -DORDER=42` and retaining lines 30–43 after
 checking the prefix. SHA-256 of the extension is
 `88890ec49f4ff952ef4dd6f0c421342e979e7160e8bb76adaa1352d00c87a0c1`.
-The six new integers came from the last six lines of the order-48 strip
+M_43 through M_48 came from the last six lines of the order-48 strip
 calculation after lifting and checking the entire prefix. SHA-256 is
 `a7e7e0cec8f9c5ce7e666ae26b5f652b106045dee4f67b4c877371561dfa6aef`.
 A separate build of the original rectangle enumeration matched all 49
 residues (74 s for the count). Use `CHECK_RECTANGLES=1 bash verify.sh`
-to include that comparison. Orders 43–48 still share the same finite-box
-argument and residue lifting. Walk replication stops at 42.
+to include that comparison. The inverse calculation now checks orders
+43–48 without the log-derivative cutoff or the four-diagonal formula.
+It shares the finite graph, bounding-box translations and general idea
+of recovering integers from small polynomial integrals.
+
+The last ten integers came from the last ten lines of the inverse
+calculation at K=58 after verifying the first 49 entries. SHA-256 of
+`moments-49-58.txt` is
+`576418a144745508dcbce25e56dfbe02aecef864bd156e848e289c7301d81c69`.
+Computing both phases directly and using reflection where possible
+gave identical finite series. All three edge directions agreed.
+**Orders 49–58 have one underlying enumeration method.** Walk replication
+stops at 42 and the original log-derivative calculation at 48.
 
 References are regression fixtures. Correctness rests on the derivations
 and implementations. All local results remain candidates for independent

@@ -86,3 +86,39 @@ entropy, and the journal texts before any priority claim.
   matching root, path-tree spectral radius and finite-memory bounds.
   No superseding proof was identified in these results. Full coverage
   of the spectral and matching-polynomial literature remains open.
+
+## Inverse series and path-tree comparison · 2026-12-18
+
+- P. Federbush, [*On the Pernici-Wanless Expansion for the Entropy (and
+  Virial Coefficients) of a Dimer Gas on an Infinite Regular Lattice*](https://arxiv.org/pdf/2202.00727)
+  (2022). The introduction describes expressing density coefficients
+  via counts of finite subgraphs and discusses proof limitations. Our
+  marked-edge calculation targets the inverse marginal and uses a
+  different graph decomposition. It does not establish all of those
+  polynomial identities.
+- S. Jansen, S. J. Tate, D. Tsagkarogiannis and D. Ueltschi,
+  [*Multispecies Virial Expansions*](https://arxiv.org/pdf/1304.2199),
+  §3, Theorem 3.1. Inverting densities and relating coefficients to
+  two-connected graphs has substantial precedent. Here the cut vertices
+  are in the original lattice support after adjoining the marked edge.
+  Two-connectedness in a graph of interacting particles alone would
+  not immediately imply this property.
+- M. Hellmund and W. Janke, [*Star-graph expansions for bond-diluted
+  Potts models*](https://arxiv.org/pdf/cond-mat/0206400), Phys. Rev. E
+  **67**, 026118 (2003), discussion on pp. 2–3. Additivity at an
+  articulation point and subtraction of smaller graphs is an established
+  series technique. The proof here uses invariance of a specific
+  normalized inverse marginal on attaching another graph.
+- M. Keller, D. Lenz and S. Warzel, [*On the spectral theory of trees
+  with finite cone type*](https://arxiv.org/pdf/1001.3600), §3.2 and
+  reduction to finitely many equations. The recursion for a forward
+  diagonal resolvent is standard. Our threshold argument specializes
+  it to positive real parameters above the norm and includes the
+  limiting equality case.
+
+Also searched for the longer decimal prefix, matching inverse activities,
+hard-core and dimer virial series, and biconnected lattice expansions.
+No priority is asserted for the marked correction, its algorithmic use,
+the state reduction, or the numerical enclosure. The comparison above
+covers the cited passages only. A deeper review should include inverse
+hard-core models on line graphs and series for the kagome gas.

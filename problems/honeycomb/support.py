@@ -74,10 +74,10 @@ def check_upper():
     return UPPER
 
 
-def check_lower(m):
-    """Construct p with integral x (LOWER-x) p(x)^2 strictly negative."""
+def check_lower(m, bound=LOWER):
+    """Construct p with integral x (bound-x) p(x)^2 strictly negative."""
     n = (len(m)-1)//2
-    u = [LOWER*a-b for a,b in zip(m[1:],m[2:])]
+    u = [bound*a-b for a,b in zip(m[1:],m[2:])]
     rows = [u[i:i+n] for i in range(n)]
     # Make a monic polynomial orthogonal to the first n-1 monomials.
     for i in range(n-1):
@@ -89,4 +89,4 @@ def check_lower(m):
     p = [-row[-1] for row in rows[:-1]]+[1]
     if sum(a*b*u[i+j] for i,a in enumerate(p) for j,b in enumerate(p)) >= 0:
         raise ArithmeticError("lower witness failed")
-    return LOWER
+    return bound

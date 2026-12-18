@@ -46,3 +46,13 @@ if [[ ${CHECK_RECTANGLES:-0} == 1 ]]; then
 fi
 python3 extended.py | tee "$tmp/extended.txt"
 diff -u expected-extended.txt "$tmp/extended.txt"
+
+# Invert local edge marginals independently of the box log derivatives.
+g++ -O3 -std=c++20 -DORDER=58 verification/inverse.cpp -o "$tmp/inverse"
+"$tmp/inverse" > "$tmp/corrections.txt"
+python3 -m verification.test_inverse 58 < "$tmp/corrections.txt"
+python3 verification/revert.py 58 < "$tmp/corrections.txt" > "$tmp/reverted.txt"
+cat "$tmp/lifted.txt" moments-49-58.txt | diff -u - "$tmp/reverted.txt"
+python3 -m unittest verification.test_inverse
+python3 high_order.py | tee "$tmp/high.txt"
+diff -u expected-58.txt "$tmp/high.txt"

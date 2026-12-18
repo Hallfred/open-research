@@ -154,3 +154,55 @@ separately. No remote CI or external review was performed.
 - **Open.** Check earlier work on quantitative convergence of finite-memory
   tree norms and modular recovery from integer moments. Seek independent
   review before attributing novelty to either result.
+
+## 2026-12-18 · Inverse marginal calculation and memory 24
+
+Codex continued from a clean aa7e523. The baseline replay passed in
+66.82 s. The model and prior reference files are unchanged. The
+following timings use the same local toolchain and single-process
+settings as the earlier record.
+
+- **Resolved through 48.** The marked inverse correction cancels attachments
+  at one vertex. Its support crosses each coordinate cut at least twice.
+  This gave the [half-size cutoff](inverse.md). Tests at K=16 and 36
+  agreed with earlier data. At K=48 the producer took 4.68 s and about
+  81 MB, versus about 25 s for the earlier strip producer. All 49 entries
+  agreed after a different integer recovery recurrence. A GCC undefined-behaviour
+  sanitizer build also matched the original 29 entries at K=28.
+- **Candidate extension.** At K=58 direct phase enumeration took 65.56 s
+  and about 300 MB. Reflection reduced this to 41.79 s and about 285 MB.
+  Compared all raw phase and direction coefficients byte for byte before
+  reversion. Checked all three direction sums, per-shape zero cutoffs and
+  a separate scalar inversion on C6. The original moments through 48
+  agreed exactly. Orders 49–58 still need a distinct mathematical route.
+- **Resolved state compression.** Keeping possible cycle prefixes and
+  identifying isomorphic descendant trees yielded 1,351 classes at D=18
+  and 29,759 at D=24. Comparing separate lists of class numbers initially
+  failed because their numbering depends on traversal order. That test
+  did not distinguish trees. Simultaneous refinement on the disjoint
+  union matched roots for every even D from 6 through 18.
+- **Spectral tests.** Rechecked the descendant embedding and sine weights
+  in the window proof. Transitivity identifies the new origin, and
+  integer translates cover the clipped root windows. Added the converse
+  to the edge criterion by a resolvent and compactness argument.
+  At D=24, a 400-step upward run at 7.775 failed the product check.
+  The downward trial there stabilized without contradiction. Neither
+  test rules out feasibility. At 7.774 the 600-step upper witness passed.
+  At 7.772 the downward iteration gave a root contradiction within 300
+  steps. This last conclusion is specific to T_24. The true lower test
+  uses the 59 moments.
+- **Resolved rounding.** The Radau and Hermite checks agree on the
+  order-58 bins at scale 10^24. See [results](results.md). The default
+  `bash verify.sh` passed in 131.78 s, 285 MB peak, with 11 unit tests.
+  No external review or submission took place.
+
+### Next session
+
+Check the last ten moments via an alternative expansion. Start with
+small-order enumeration of the biconnected marked subgraphs themselves
+and their embeddings, or devise a different decomposition for the
+direct pressure. Test the marked correction on another edge-transitive
+lattice with existing published data before generalizing the code.
+The binary product bound fails at k=59. The older Chebyshev lift has
+a different threshold. Budget for the state graph and series storage
+before increasing any order. A longer run needs checkpoints by box.

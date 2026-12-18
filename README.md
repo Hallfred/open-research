@@ -9,7 +9,7 @@ with both activities one.
 
 Run `bash verify.sh` from this directory. Linux or WSL with Bash, GCC
 supporting C++20 and unsigned `__int128`, diff and Python 3.10+ suffices.
-No packages or network are needed. The full default run took about 70 s
+No packages or network are needed. The full default run took about 132 s
 locally. It builds in a temporary directory and leaves references untouched.
 
 - [Results and verification coverage](problems/honeycomb/results.md) give the
@@ -18,6 +18,9 @@ locally. It builds in a temporary directory and leaves references untouched.
   enumeration, extremal bounds and rounding.
 - [Higher moments and spectral bounds](problems/honeycomb/extension.md)
   cover the order-48 calculation and the finite-memory approximation.
+- [Inverse activities](problems/honeycomb/inverse.md) derive the smaller
+  rectangle cutoff and the order-58 moment computation. [Cycle states](problems/honeycomb/cycles.md)
+  give the spectral certificate for that enclosure.
 - [Literature](problems/honeycomb/literature.md) separates the published
   benchmark from numerical estimates and open priority questions.
 - [Research log and hypotheses](problems/honeycomb/research-log.md) and
@@ -26,8 +29,9 @@ locally. It builds in a temporary directory and leaves references untouched.
 For a quick replay trusting stored moments, use
 `python3 problems/honeycomb/run.py` for the original candidate,
 `python3 problems/honeycomb/radau.py` for the comparison through order 42,
-or `python3 problems/honeycomb/extended.py` for the current order-48
-candidate and the spectral bounds.
+`python3 problems/honeycomb/extended.py` through order 48, or
+`python3 problems/honeycomb/high_order.py` for the current order-58
+candidate and spectral bounds.
 
 These are local computations with accompanying arguments. Independent
 review, external acceptance and priority remain open. No catalogue protocol

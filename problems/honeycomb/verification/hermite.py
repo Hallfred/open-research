@@ -148,6 +148,15 @@ def main():
             raise ArithmeticError(f"order 48 bin mismatch for endpoint {e}")
     print("Order 48 Hermite audit passed")
 
+    moments.extend(map(int,(ROOT/"moments-49-58.txt").read_text().split()))
+    unit = Q(1,10**24)
+    for e, bin_floor in [(0,581700366379569565943972), (8,581700366379569565982949),
+                         (Q(3887,500),581700366379569565980994)]:
+        a,b = audit(e, rounded_nodes(e,moments,scale), moments, scale)
+        if not bin_floor*unit < a <= b < (bin_floor+1)*unit:
+            raise ArithmeticError(f"order 58 bin mismatch for endpoint {e}")
+    print("Order 58 Hermite audit passed")
+
 
 if __name__ == "__main__":
     main()
