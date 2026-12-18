@@ -10,7 +10,7 @@ def annihilator(m, endpoint):
     rows = [u[i:i+n+1] for i in range(n)]
     for i in range(n):
         pivot = rows[i][i]
-        if not pivot or (pivot < 0) != (endpoint == 8):
+        if not pivot or (pivot < 0) != (endpoint != 0):
             raise ArithmeticError("unexpected Hankel pivot")
         rows[i] = [v/pivot for v in rows[i]]
         for j in range(n):
@@ -23,9 +23,13 @@ def annihilator(m, endpoint):
     return h
 
 
-def radau(m, endpoint, terms=84):
+def radau(m, endpoint, terms=84, *, support=8):
     """Enclose the extremal integral, without approximating any algebraic node."""
-    if endpoint not in (0,8) or len(m)%2 != 1 or m[0] != 1 or terms < len(m):
+    # The caller must establish the supplied support independently.
+    if not isinstance(support, (int,Q)) or not 0 < support <= 8:
+        raise ValueError("expected a rational support bound in (0,8]")
+    if (not isinstance(endpoint, (int,Q)) or endpoint not in (0,support)
+            or len(m)%2 != 1 or m[0] != 1 or terms < len(m)):
         raise ValueError("invalid moment or series parameters")
     h = annihilator(m, endpoint)
     # All higher moments of the Radau measure follow from h(x)=0 on its support.
@@ -60,9 +64,9 @@ def read_moments():
     return m
 
 
-def enclosure(m, places=20):
+def enclosure(m, places=20, *, support=8):
     lo, lo_max = radau(m,0)
-    hi_min, hi = radau(m,8)
+    hi_min, hi = radau(m,support,support=support)
     scale = 10**places
     a,b = lo*scale//1, -((-hi*scale)//1)
     if not lo_max*scale < a+1 <= b-1 < hi_min*scale:

@@ -31,3 +31,18 @@ g++ -O3 -std=c++20 -DORDER="$walk_order" verification/cached_walks.cpp -o "$tmp/
 "$tmp/cached" > "$tmp/cached.txt"
 head -n "$((walk_order+1))" "$tmp/finite.txt" | diff -u - "$tmp/cached.txt"
 echo "Cached walk audit passed through order $walk_order"
+
+# Reconstruct the 49 moments from 64-bit residues. Keep the full-order
+# comparison with the older four-diagonal sweep optional for slower hosts.
+g++ -O3 -std=c++20 verification/strips.cpp -o "$tmp/strips"
+"$tmp/strips" > "$tmp/residues.txt"
+python3 verification/lift.py < "$tmp/residues.txt" > "$tmp/lifted.txt"
+cat "$tmp/finite.txt" moments-43-48.txt | diff -u - "$tmp/lifted.txt"
+if [[ ${CHECK_RECTANGLES:-0} == 1 ]]; then
+    g++ -O3 -std=c++20 -DORDER=48 -DRESIDUES_ONLY verification/rectangles.cpp -o "$tmp/alternate"
+    "$tmp/alternate" > "$tmp/alternate.txt"
+    diff -u "$tmp/residues.txt" "$tmp/alternate.txt"
+    echo "Independent rectangle residues agree through order 48"
+fi
+python3 extended.py | tee "$tmp/extended.txt"
+diff -u expected-extended.txt "$tmp/extended.txt"

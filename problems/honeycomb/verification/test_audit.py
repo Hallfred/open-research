@@ -5,6 +5,8 @@ from fractions import Fraction as Q
 from radau import annihilator, radau
 from verification.hermite import half_log_interval
 from verification.packed import strips
+from verification.lift import lift
+from support import suffix_graph, upper_certificate
 
 
 def by_edge_subsets(m, n, phase):
@@ -57,3 +59,43 @@ class Audit(unittest.TestCase):
             radau([1,3],0)
         with self.assertRaises(ArithmeticError):
             radau([1,3,25],8)
+
+    def test_lifting(self):
+        # Point masses at both endpoints saturate the Chebyshev bound.
+        for x in (0,3,8):
+            m = [x**j for j in range(49)]
+            self.assertEqual(lift([a % 2**64 for a in m]),m)
+        with self.assertRaises(ValueError):
+            lift([1,3,15],bits=4)
+        with self.assertRaises(ArithmeticError):
+            lift([1,9])
+
+    def test_memory(self):
+        # Include paths long enough that old sites can be revisited.
+        for memory, horizon in [(5,12),(17,20)]:
+            rows = suffix_graph(memory)
+            counts = [1]+[0]*(len(rows)-1)
+            expected = [0]*(horizon+1)
+
+            def visit(path, depth):
+                expected[depth] += 1
+                if depth == horizon:
+                    return
+                x,y = path[-1]
+                for v in ((x-1,y),(x+1,y),(x,y+(-1 if (x+y)%2 else 1))):
+                    if v not in path[-(memory+1):]:
+                        visit(path+(v,), depth+1)
+
+            visit(((0,0),), 0)
+            for depth in range(1,horizon+1):
+                nxt = [0]*len(rows)
+                for count,children in zip(counts,rows):
+                    for child in children:
+                        nxt[child] += count
+                counts = nxt
+                self.assertEqual(sum(counts),expected[depth])
+
+    def test_edge_inequalities(self):
+        upper_certificate(suffix_graph(5),Q(391,50),230,10**6)
+        with self.assertRaises(ArithmeticError):
+            upper_certificate(suffix_graph(5),Q(389,50),10,10**6)

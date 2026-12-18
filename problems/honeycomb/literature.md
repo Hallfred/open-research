@@ -24,7 +24,8 @@ progress here. A proof of an exact value is a separate goal.
   They report 0.581700366379569 ± 10^−15 per honeycomb site. The
   distinct number near 0.3878 uses the kagome normalization. The quoted
   numerical uncertainty is not a rigorous error bound. The central
-  estimate is inside our candidate.
+  estimate is inside the order-42 interval. Both order-48 intervals are
+  strictly above the central estimate by less than 10^−15.
 - G. H. Golub, [*Matrix Computation and the Theory of Moments*](https://web.stanford.edu/class/cme324/mmq2.pdf),
   §3, especially (3.1)–(3.2). Prescribing either endpoint and using a
   positive odd derivative to bound an integral is classical Gauss–Radau
@@ -64,3 +65,24 @@ Priority for these particular higher moments, the combination of methods
 and this enclosure is unresolved. Next check forward citations of ACH
 and Chung et al., series data under the Hosoya index and kagome ground-state
 entropy, and the journal texts before any priority claim.
+
+
+## Follow-up on finite memory and spectral bounds · 2026-12-18
+
+- A. Pönitz and P. Tittmann, [*Improved Upper Bounds for Self-Avoiding
+  Walks in Z^d*](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v7i1r21),
+  Electron. J. Combin. **7** (2000), R21. Checked the introduction
+  and sections on automata and growth bounds. Rejecting short loops
+  with finite memory has precedent. Their target is the growth rate of
+  path counts. Here the edge inequalities control adjacency on the path
+  tree, which counts returning walks with backtracking.
+- Z. Jiang, [*On spectral radii of unraveled balls*](https://arxiv.org/abs/1710.06719).
+  Abstract and opening inspected. A related cosine factor appears for
+  finite balls in universal covers. The proof here uses level windows
+  and containment of truncated descendants in a self-avoiding tree.
+  No priority conclusion is drawn for this argument.
+- Rechecked Li et al. Eq. (11) and uncertainty table. Further searches
+  included the kagome numerical entropy, longer decimal prefixes, largest
+  matching root, path-tree spectral radius and finite-memory bounds.
+  No superseding proof was identified in these results. Full coverage
+  of the spectral and matching-polynomial literature remains open.

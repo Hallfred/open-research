@@ -9,21 +9,25 @@ with both activities one.
 
 Run `bash verify.sh` from this directory. Linux or WSL with Bash, GCC
 supporting C++20 and unsigned `__int128`, diff and Python 3.10+ suffices.
-No packages or network are needed. The full default run took about 40 s
+No packages or network are needed. The full default run took about 70 s
 locally. It builds in a temporary directory and leaves references untouched.
 
 - [Results and verification coverage](problems/honeycomb/results.md) give the
   original and extended candidate enclosures and a second, slower check.
 - [Model, proof and audit](problems/honeycomb/proof.md) derive the limit,
   enumeration, extremal bounds and rounding.
+- [Higher moments and spectral bounds](problems/honeycomb/extension.md)
+  cover the order-48 calculation and the finite-memory approximation.
 - [Literature](problems/honeycomb/literature.md) separates the published
   benchmark from numerical estimates and open priority questions.
 - [Research log and hypotheses](problems/honeycomb/research-log.md) and
   [roadmap](docs/roadmap.md) describe what to try next.
 
 For a quick replay trusting stored moments, use
-`python3 problems/honeycomb/run.py` for the original candidate or
-`python3 problems/honeycomb/radau.py` for the comparison through order 42.
+`python3 problems/honeycomb/run.py` for the original candidate,
+`python3 problems/honeycomb/radau.py` for the comparison through order 42,
+or `python3 problems/honeycomb/extended.py` for the current order-48
+candidate and the spectral bounds.
 
 These are local computations with accompanying arguments. Independent
 review, external acceptance and priority remain open. No catalogue protocol

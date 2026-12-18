@@ -103,3 +103,54 @@ The proof explains the key and a stronger integer bound. An extra cache
 at remaining depth 8 took 2.21 s versus 2.47 s at K=36 with about 17 MB
 extra in an instrumented trial. Retained the simpler two-cache version.
 Use the optional full check locally to avoid relying on CI runner speed.
+
+## 2026-12-18 · Residue lifting and geometric support
+
+This follow-up by Codex retains the earlier model and reference outputs.
+The [extension proof](extension.md) and [results](results.md) supersede
+the earlier status of the moment checks. Same local toolchain and resource
+policy as above.
+
+1. **Resolved for K=48.** A monic Chebyshev polynomial makes the unknown
+   integral small enough to recover M_k uniquely from one 64-bit residue
+   and the preceding moments. Tested on point masses including both support
+   endpoints. Reusing strip prefixes recovered the checked K=42 data in
+   2.14 s and reached 48 in 24.62 s (about 238 MB). The older per-box
+   enumeration agreed on every residue in a separate 74.10 s run. This
+   checks the transfer code, with the same geometric cutoff. A 128-bit
+   direct readout at 48 would fail since the last count takes 137 bits.
+2. **Resolved upper-certificate feasibility.** A suffix of 17 axes
+   allows testing loops through length 18. With H=10^6 and 230 updates,
+   all 37,640 state inequalities certify ρ² ≤ 7.78. A degree-23 signed
+   moment test gives ρ² > 7.753126. Tested the memory automaton against
+   brick-wall paths through length 20, including transitions that discard
+   older sites. Derived a separate convergence estimate by sine windows.
+3. **Failed smaller trials.** Run `python3 -m experiments.memory` from
+   this problem directory. At memory lengths 5 and 9 the first successful
+   bound in the tested list was 7.82. At lengths 11, 13 and 15 it was
+   7.79. Failure at 7.78 for these settings only excludes the witnesses
+   returned by this particular rounding scheme and iteration budget.
+   It gives no lower bound on the true norm or the relaxed norms.
+4. **Numerical comparison.** At K=48 both support choices fix rounding
+   to 15 decimal places. The lower bound exceeds the central Li et al.
+   value by 5.4093 × 10^−16, within their stated uncertainty. The
+   quadrature and direct Hermite calculations agree on all K=48 bins.
+   The geometric certificate contributes a smaller improvement than the
+   six added moments, while supplying a separate spectral statement.
+
+The final default `bash verify.sh` passed in 67.24 s with six unit tests.
+The optional full walk and alternate rectangle computations were run
+separately. No remote CI or external review was performed.
+
+### Outstanding tests
+
+- **Open.** Obtain a genuinely different enumeration for M_43 through
+  M_48. The current cached walk cost grows rapidly. Investigate merging
+  reachable masks related by a permutation of the three axes and
+  compressing deeper cuts before any long run.
+- **Open.** Can the state graph be reduced by retaining only suffixes
+  that are proper prefixes of forbidden short cycles? Compare transitions
+  and weights with the present automaton before using larger memories.
+- **Open.** Check earlier work on quantitative convergence of finite-memory
+  tree norms and modular recovery from integer moments. Seek independent
+  review before attributing novelty to either result.

@@ -1,5 +1,7 @@
 // Finite-lattice expansion independent of moments.cpp. See proof.md.
-// All coefficient arithmetic is in Z/(2^128), including intentional wraparound.
+// Intentional unsigned wraparound. The default is a direct 128-bit lift.
+// RESIDUES_ONLY emits 64-bit residues for comparison with strips.cpp.
+#include <cstdint>
 #include <array>
 #include <iostream>
 #include <stdexcept>
@@ -9,8 +11,13 @@
 #define ORDER 28
 #endif
 constexpr int K = ORDER;
+#ifdef RESIDUES_ONLY
+static_assert(8 <= K && K <= 48);
+using U = std::uint64_t;
+#else
 static_assert(8 <= K && K <= 42);
 using U = unsigned __int128;
+#endif
 using Poly = std::array<U, K+1>;
 
 // A bit per edge crossing the cut, labelled by its unprocessed endpoint.
@@ -93,7 +100,9 @@ int main() {
     std::cout << "1\n";
     for (int k=1; k<=K; ++k) {
         U moment = k%2 ? sum[k] : -sum[k];
+#ifndef RESIDUES_ONLY
         if (moment > (U(1) << (3*k))) throw std::logic_error("support violation");
+#endif
         print(moment);
         std::cout << '\n';
     }

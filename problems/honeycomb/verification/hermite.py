@@ -72,7 +72,7 @@ def rounded_nodes(e, m, scale):
 def audit(e, nodes, moments, scale=10**8):
     points = [Q(e)] + [Q(i,scale) for i in nodes]
     if (2*len(points)-1 != len(moments) or len(points) != len(set(points))
-            or any(not 0<x<8 for x in points[1:])):
+            or any(not 0<x<(e or 8) for x in points[1:])):
         raise ValueError("invalid interpolation nodes")
 
     def integral(p):
@@ -139,6 +139,14 @@ def main():
     if not 58170036637957172885*unit < c <= d < 58170036637957172886*unit:
         raise ArithmeticError("order 42 upper bin mismatch")
     print("Order 42 Hermite audit passed")
+
+    moments.extend(map(int,(ROOT/"moments-43-48.txt").read_text().split()))
+    for e, bin_floor in [(0,58170036637956954093), (8,58170036637956959395),
+                         (Q(389,50),58170036637956959148)]:
+        a,b = audit(e, rounded_nodes(e,moments,scale), moments, scale)
+        if not bin_floor*unit < a <= b < (bin_floor+1)*unit:
+            raise ArithmeticError(f"order 48 bin mismatch for endpoint {e}")
+    print("Order 48 Hermite audit passed")
 
 
 if __name__ == "__main__":
