@@ -26,8 +26,10 @@ Some lists need all six. Use `compress(jobs)` in
 and horizon. It may change individual demands, total energy and feasible
 commands. It does not generally minimize fleet size.
 
-The [inverse results](inverse.md) give a complete rule for two entries
-and for certain lists of arbitrary length. For example, run this from
+The [inverse results](inverse.md) give a complete rule for two entries.
+After removing a possible initial slot-1 entry, they also cover any
+length starting at a decision at least as large as its lead, including
+the [equality case](boundary.md). For example, run this from
 the repository root.
 
 ```bash

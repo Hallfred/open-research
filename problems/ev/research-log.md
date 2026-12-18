@@ -506,3 +506,37 @@ replay `bash verify.sh` also passed. No reference output changed.
   (otherwise the closed classification applies), nonadjacent first
   deadlines and T at least three past the last listed deadline.
   Study which suffix transformations preserve a feasible first demand.
+
+## Four entries and the equality case · 19 December 2026
+
+Codex started at 21489d5 with a clean tree. Reproduced the 18 EV
+tests and prior inverse comparisons. The separate `bash verify.sh`
+replay passed. No reference output or physical assumption changed.
+
+- **Four-entry search.** A first exploratory enumeration suggested no
+  eight-job minimum at the shortest remaining horizon. The reproducible
+  [screen](experiments/four.py) uses bit sets for first demands and
+  explicit witnesses for later entries. See [results](results.md) for
+  its domains and counts. Extending a horizon can change a minimum.
+  The tested horizon cannot stand in for all larger ones.
+- **Equality advanced to a candidate proof.** At d = 2k a balanced
+  early witness allows two orientations for interior partners. An
+  unbalanced one restricts idle counts to k+1 after complementation.
+  Two such partners separated by at least two slots force index k+1.
+  The [proof](boundary.md) gives minimum constructions in both cases.
+  Merely extending the previous clustered rule to equality fails.
+  The list (2,4),(4,6),(5,7),(7,8) at horizon 12 needs five jobs
+  although the clustered construction uses seven. A separated partner
+  can also permit an increase in lead.
+- **Checks.** The revised EV suite passed all 19 tests. Closed formulas
+  agreed with the previous witness solver through horizon 13 on the
+  equality domain. Experiments remain outside fixed verification.
+  These are local consequences of the original pair rule. The
+  [source assessment](literature.md#inverse-problem-and-algorithms)
+  is unchanged. Independent review, acceptance and novelty remain open.
+- **Next.** Audit the two orientations and the latest separated
+  partner argument. For four entries, study whether two private
+  partners can be replaced together when k < d−k. A candidate needing
+  eight must resist adjustment of the second demand while preserving
+  an admissible first demand. Use exact horizon comparisons if
+  extending the search.

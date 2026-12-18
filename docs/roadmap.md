@@ -10,7 +10,9 @@ review of the filler lemma, decision timing and the flow argument.
 For the [inverse problem](../problems/ev/inverse.md), check the forced
 partner deadlines and the [demand adjustment lemma](../problems/ev/compression.md).
 For four requirements the worst minimum is seven or eight. Focus on
-nonadjacent first deadlines. Use the [symbolic experiment](../problems/ev/symbolic.md)
+nonadjacent first deadlines and first decisions strictly below their
+lead. Audit the [equality case](../problems/ev/boundary.md), especially
+overlap between constructions. Use the [symbolic experiment](../problems/ev/symbolic.md)
 to look for small examples.
 See the [EV research log](../problems/ev/research-log.md)
 for priorities and the [literature comparison](../problems/ev/literature.md)

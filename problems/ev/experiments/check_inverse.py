@@ -59,6 +59,25 @@ def compare():
     print(f"Checked {closed} closed cases and {general} symbolic cases against witness search")
 
 
+def boundary():
+    checked = 0
+    for horizon in range(7, 14):
+        for events in abstract_lists(horizon, horizon-3):
+            if len(events) < 3:
+                continue
+            k, d = events[0]
+            if k < 2 or d != 2*k:
+                continue
+            jobs = minimum_fleet(events, horizon)
+            oracle = realize(events, horizon)
+            if ((len(jobs) if jobs else None) != (oracle[0] if oracle else None)
+                    or (jobs and (requirements(jobs) != events or max(jobs)[0] != horizon))):
+                raise AssertionError((horizon, events, jobs, oracle))
+            checked += 1
+    print(f"Checked {checked} boundary cases against witness search")
+
+
 if __name__ == "__main__":
     arithmetic()
     compare()
+    boundary()

@@ -240,3 +240,28 @@ every unordered pair of later job types through horizon 10 with
 repetitions. These checks use the original pair calculation independently
 of the interval scan. The symbolic experiment now uses the reduced upper
 bounds. Its prior small-domain comparisons still agree.
+
+## First decision equal to lead · 19 December 2026
+
+The [boundary classification](boundary.md) extends the candidate
+minimum-fleet formulas to k = d−k. Three constructions suffice. When
+two apply, the one using opposite orientations can save up to two
+jobs over the clustered construction. For four requirements a minimum
+of eight now requires 2 ≤ k < d−k, a first deadline gap of at least
+two and T ≥ L+3 for final listed deadline L. Seven versus eight is
+unresolved in general.
+
+- The fixed suite now has 19 EV tests including seven named boundary
+  checks. The [inverse comparison](experiments/check_inverse.py)
+  matched the earlier witness enumerator for all 5,673 supported
+  cases at horizons 4 through 11. A separate overlapping check
+  matched all 5,543 lists of at least three entries with first
+  k ≥ 2 and d = 2k at exact horizons 7 through 13.
+- From this directory run `python3 -B -m experiments.four`. The
+  [four-entry screen](boundary.md#implication-for-four-entries) at
+  L = 8,…,19 and T = L+3 tested 233,640 candidates. It found 144,565
+  realizable lists, each with a forward-checked fleet of at most
+  seven jobs. The witness enumerator agreed on existence with at
+  most seven jobs in all 203 screened cases through L = 10.
+  The search stops at the first such fleet. Its size need not be
+  minimal. The remaining candidates failed the bounded search.

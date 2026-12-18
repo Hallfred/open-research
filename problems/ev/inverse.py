@@ -13,7 +13,7 @@ def _two(first, last, horizon):
 
 
 def _late_start(events, horizon):
-    """The first decision exceeds its lead. All subsequent leads are rigid."""
+    """Construct the nonincreasing case with clustered partners."""
     k, d = events[0]
     s = d-k
     # Slot d+1 can have its own lead. From d+2 on, all leads agree
@@ -36,12 +36,32 @@ def _late_start(events, horizon):
     return tuple(jobs)
 
 
+def _boundary(events, horizon):
+    """First decision equals its lead, k >= 2. See boundary.md."""
+    k, d = events[0]
+    t, end = events[1]
+    if t == k+1 and end >= d+2 and all(h-j == 1 for j, h in events[2:]):
+        # One separated interior row. Every subsequent lead is one.
+        return (((d, 1), (end, end-k-1)) +
+                tuple((h, 1) for _, h in events[2:]) + ((horizon, horizon-2),))
+
+    tail = [(h, h-j) for j, h in events[1:] if h >= d+2]
+    twos = [h for h, lead in tail if lead == 2]
+    if (all(lead in (1, 2) for _, lead in tail)
+            and all(lead == 2 for _, lead in tail[:len(twos)])
+            and (not twos or (twos[-1]-twos[0] <= 1 and
+                              (end != d+1 or twos[-1] == d+2)))):
+        # Check the mixed case first. It can avoid two extra rows at a drop.
+        return tuple((h, h-j) for j, h in events) + ((horizon, horizon-2),)
+    return _late_start(events, horizon)
+
+
 def minimum_fleet(events, horizon):
     """Return a minimum fleet, or None for a proved impossible list.
 
     Events must be the strictly increasing retained (decision, deadline)
     pairs. After removing a possible initial decision at 1, handle up to
-    two entries, or any number starting with k > d-k. Other cases raise
+    two entries, or any number starting with k >= d-k. Other cases raise
     NotImplementedError. The empty list still requires a nonempty fleet.
     """
     if type(horizon) is not int or horizon < 1:
@@ -70,6 +90,8 @@ def minimum_fleet(events, horizon):
         return _two(events[0], events[1], horizon)
     if k > d-k:
         return _late_start(events, horizon)
+    if k == d-k:
+        return _boundary(events, horizon)
     raise NotImplementedError("list outside the closed inverse cases")
 
 

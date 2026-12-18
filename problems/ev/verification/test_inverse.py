@@ -100,12 +100,25 @@ class TestInverse(unittest.TestCase):
             events = ((3, 5),) + middle + ((q+4, q+5),)
             self.check(events, q+8, q+3)
 
+    def test_boundary(self):
+        # A separated interior row can increase the second lead.
+        self.check(((2, 4), (3, 6), (6, 7)), 10, 4)
+        self.check(((2, 4), (3, 6), (5, 7)), 10, None)
+        # Opposite orientations can realize a final drop with no extra row.
+        self.check(((2, 4), (4, 6), (5, 7), (7, 8)), 12, 5)
+        # Three lead-two rows cannot all fit in two consecutive slots.
+        self.check(((2, 4), (4, 6), (5, 7), (6, 8), (8, 9)), 12, 8)
+        # A listed d+1 can rule out the mixed construction.
+        self.check(((3, 6), (5, 7), (7, 9), (9, 10)), 13, 7)
+        self.check(((3, 6), (5, 7), (6, 8), (8, 9)), 12, 5)
+        self.check(((1, 2), (2, 4), (3, 6), (6, 7)), 10**40, 5)
+
     def test_domain(self):
         self.check((), 1, 1)
         self.check(((1, 3),), 5, 2)
         self.check(((1, 2), (2, 3), (3, 5)), 7, None)
         with self.assertRaises(NotImplementedError):
-            minimum_fleet(((2, 4), (3, 6), (5, 7)), 9)
+            minimum_fleet(((2, 5), (3, 7), (5, 8)), 10)
         for events in [((True, 2),), ((1, 3), (1, 4)), ((2, 4), (3, 4)),
                        ((0, 2),), ((3, 3),), ((1, 7),)]:
             with self.assertRaises(ValueError):
