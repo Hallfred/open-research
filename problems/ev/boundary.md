@@ -119,6 +119,9 @@ This completes the classification.
 
 ## Implication for four entries
 
+**Follow-up.** The [symbolic cover](four.md) addresses the remaining
+cases identified by this bounded investigation.
+
 The [compression bound](compression.md) leaves M(4) between seven and
 eight. A minimum of eight now requires a first index strictly **below**
 its lead. Slot 1 is excluded by first-entry removal and M(3) = 6.

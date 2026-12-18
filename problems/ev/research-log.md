@@ -540,3 +540,57 @@ replay passed. No reference output or physical assumption changed.
   eight must resist adjustment of the second demand while preserving
   an admissible first demand. Use exact horizon comparisons if
   extending the search.
+
+## A symbolic cover for four requirements · 19 December 2026
+
+Codex started at e690d7c on a clean tree. Reproduced the 19 EV tests,
+arithmetic and inverse comparisons and the separate repository replay.
+No model assumptions or existing reference results changed.
+
+- **Candidate advance.** The [four-entry argument](four.md) reduces
+  the universal question to six cars at the shortest allowed horizon.
+  If six fail, the three suffix witnesses must be disjoint and each
+  selected early row must have a unique exact partner. This supplies
+  a system of necessary integer constraints. The empty remainder
+  check gives M(4) = 7 conditional on the earlier lemmas and replay.
+- **Failed approaches.** Restricting both auxiliary deadlines to L+1
+  and L+2 missed (2,5),(3,7),(5,8),(7,9) at T = 11. The exploratory
+  restricted construction required each of the last three early rows
+  to use a partner in those final slots. A more general six-row fleet
+  is (5,3),(7,3),(8,3),(9,2),(10,8),(11,9). The restricted search
+  does not exclude other ways of sharing early rows. Directly
+  materializing the full disjunction also grew rapidly. A bounded
+  pilot timed out. Splitting sets and applying violated conditions on
+  demand made replay tractable.
+- **Certificate provenance.** For each uncovered integer point, took
+  the four target entries and ran the suffix witness search at L+2
+  with stopping size six. Lifted the resulting concrete fleet to
+  a family before continuing. The 104 fleets in
+  [four_fleets.json](verification/four_fleets.json) were extracted
+  from the initial traversal in discovery order. From problems/ev,
+  `python3 -B -m experiments.discover_four` printed identical JSON
+  on the local isl 0.27 GMP build, checked with cmp on a temporary
+  file. Fixed replay only reads the stored fleets.
+- **Verification.** `CHECK_FOUR_COVER=1 bash verify-ev.sh` passed
+  all 20 EV tests and the [inclusion replay](verification/four_cover.py).
+  Rechecked the full unprojected families in demand-difference
+  coordinates. The traversal reported an empty remainder after
+  22,512 regions. Supplying an empty certificate to verify raised an
+  uncovered-case error as expected. `bash verify.sh` passed again.
+  These are same-session local checks. The two symbolic checks share
+  a library and the discovery and replay share set operations.
+  Independent verification, external acceptance and priority are open.
+- **Beyond four.** `python3 -B -m experiments.five` reproduced the
+  small horizon-14 screen in [results](results.md). The q+3 conjecture
+  survived this check only. No proof for general q is claimed.
+
+### Next priorities
+
+1. Check the disjointness reduction and the integer-set inclusion
+   independently, ideally with a different solver or checkable
+   arithmetic certificates. Review the prior boundary classification.
+2. Seek a short structural argument explaining the successful
+   constructions. Explore whether adjacent private partners can
+   always be consolidated across longer suffixes.
+3. Continue checking priority under alternative scheduling formulations.
+   No submission or external contact has been made.

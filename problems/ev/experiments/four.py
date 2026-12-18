@@ -17,18 +17,19 @@ def partners(k, d, horizon):
             for b in (a+2-k, a+h-d+k-2) if 2 <= b <= h-2]
 
 
-def witness(events, horizon):
-    """Return a realization, preferring any size <= 7 to size 8, or None.
+def witness(events, horizon, *, stop_at=7):
+    """Return a realization, preferring sizes <= stop_at, or None.
 
-    Requires four entries with k1 >= 2 and a gap >= 2 at the start.
+    Also used by the five-entry challenge. Requires k1 >= 2.
     """
-    (k, d), (p, e), (r, f), (s, last) = events
-    assert k >= 2 and e >= d+2
+    k, d = events[0]
+    last = events[-1][1]
+    assert k >= 2 and len(events) >= 2
     full = (1 << (d-1))-1
 
     def mask(job):
         h, b = job
-        if b == 1 or b == h-1:
+        if h < d+2 or b == 1 or b == h-1:
             return full
         lo = max(1, d+3-k-h+b)
         hi = min(d-1, b+k-3)
@@ -38,7 +39,7 @@ def witness(events, horizon):
         (h, a), (end, b) = (x, y) if x[0] <= y[0] else (y, x)
         if end < h+2 or b == 1 or b == end-1:
             return True
-        bound = p if h <= e else r if h <= f else s if h <= last else horizon+1
+        bound = next((t for t, g in events if h <= g), horizon+1)
         return max(2+a-b, 2+h-a-end+b) >= bound
 
     def extend(i, jobs, safe):
@@ -53,18 +54,18 @@ def witness(events, horizon):
             return result
         found = None
         for x, y in partners(*events[i], horizon):
-            if i == 3 and 2*x[1] > last:
+            if i == len(events)-1 and 2*x[1] > last:
                 continue  # Global complementation.
             remaining = safe & mask(x) & mask(y)
             if remaining and all(compatible(j, x) and compatible(j, y) for j in jobs):
                 answer = extend(i-1, jobs | {x, y}, remaining)
                 if answer:
-                    if len(answer) <= 7:
+                    if len(answer) <= stop_at:
                         return answer
                     found = answer
         return found
 
-    return extend(3, set(), full)
+    return extend(len(events)-1, set(), full)
 
 
 def candidates(last):

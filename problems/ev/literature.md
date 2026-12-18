@@ -446,3 +446,13 @@ integer vectors. We give the transition and state bound for our
 bounded nonnegative systems explicitly. Any potential contribution
 lies in the inverse scheduling problem, its structural restrictions
 and their use in the formulation. Priority is unresolved.
+
+## Integer-set replay
+
+The [four-entry proof](four.md) uses the Integer Set Library.
+See [Verdoolaege, isl: An Integer Set Library for the Polyhedral Model](https://doi.org/10.1007/978-3-642-15582-6_49)
+for the method and the [isl manual](https://libisl.sourceforge.io/user.html)
+for integer sets, projection, set difference and point sampling.
+The replay uses the installed GMP build. Sampling chooses an order
+of exact set operations. It supplies no probabilistic inference.
+The inverse scheduling priority assessment above remains preliminary.

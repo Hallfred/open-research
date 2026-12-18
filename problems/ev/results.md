@@ -265,3 +265,28 @@ unresolved in general.
   most seven jobs in all 203 screened cases through L = 10.
   The search stops at the first such fleet. Its size need not be
   minimal. The remaining candidates failed the bounded search.
+
+## Four-entry cover · 19 December 2026
+
+The [computer-assisted candidate proof](four.md) gives M(4) = 7.
+With final listed deadline L, the sharp upper bound at horizon L+2
+is six. The same example needs seven at every longer horizon. This
+strengthens the former upper bound of eight for nonadjacent deadlines.
+It uses the existing forward and inverse lemmas and an exact inclusion
+check over unbounded integer parameters.
+
+- The default EV suite has 20 tests, including direct checks of the
+  [104 seed fleets](verification/four_fleets.json). Concrete seeds
+  alone do not check the inclusion.
+- `CHECK_FOUR_COVER=1 bash verify-ev.sh` also checks the symbolic
+  families before projection, then the empty remainder. The local
+  isl 0.27 GMP replay visited 22,512 regions and used 48 of the 104
+  families in its subtraction steps. Counts depend on traversal.
+  Both symbolic checks rely on the same library.
+- The [five-entry screen](experiments/five.py) at exact horizon 14
+  considered 2,356 lists with first index at least two and strictly
+  less than its lead, passing the pair test and the closed suffix
+  test where applied. It found 1,840 feasible lists, each with a
+  forward-checked witness of at most eight rows. This exploratory
+  check gives no universal upper bound. For q ≥ 5 the bounds here
+  remain q+3 and 2q.

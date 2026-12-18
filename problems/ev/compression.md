@@ -2,6 +2,9 @@
 
 Candidate result · 19 December 2026
 
+The subsequent [computer-assisted cover](four.md) extends the exact
+worst case to M(4) = 7 without the adjacency restriction.
+
 For a realizable retained list R and exact horizon T, write N(R,T)
 for the smallest fleet size. Let M(q) be the largest such minimum over
 all horizons and all realizable lists of length q. We keep the

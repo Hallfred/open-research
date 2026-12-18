@@ -19,6 +19,12 @@ review is claimed.
 
 ## Which fleets require a given calendar?
 
+For four requirements the [computer-assisted argument](four.md)
+gives an exact worst case of seven cars. To replay the symbolic
+inclusion run `CHECK_FOUR_COVER=1 bash verify-ev.sh` from the repository
+root with the isl shared library available. The default checks only
+exercise the concrete examples for this result.
+
 The [compression proof](compression.md) shows that every realizable
 list of three requirements can be achieved with at most six cars.
 Some lists need all six. Use `compress(jobs)` in

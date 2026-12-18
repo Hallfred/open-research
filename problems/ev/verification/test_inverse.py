@@ -1,5 +1,7 @@
 """Fixed checks for the closed inverse cases. No experimental search imports."""
 from itertools import combinations, combinations_with_replacement, product
+import json
+from pathlib import Path
 import unittest
 
 from inverse import compress, minimum_fleet, prepend_demand
@@ -8,6 +10,20 @@ from verification.test_notice import pairs
 
 
 class TestInverse(unittest.TestCase):
+    def test_four_seeds(self):
+        # Check the concrete schedules independently of the symbolic lift.
+        fleets = json.loads(Path(__file__).with_name('four_fleets.json').read_text())
+        self.assertTrue(fleets)
+        for jobs in fleets:
+            raw = {(k, d) for k, d, _, _ in pairs(jobs)}
+            retained = sorted((k, d) for k, d in raw if not any(
+                t <= k and h >= d and (t, h) != (k, d) for t, h in raw))
+            self.assertEqual(len(retained), 4)
+            self.assertEqual(tuple(retained), requirements(jobs))
+            self.assertLessEqual(len(jobs), 6)
+            self.assertEqual(max(h for h, _ in jobs), retained[-1][1]+2)
+        self.check(((3, 5), (4, 6), (6, 8), (8, 9)), 11, 6)
+
     def test_prepend(self):
         total = 0
         for d in range(2, 8):
