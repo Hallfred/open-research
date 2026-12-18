@@ -1,0 +1,30 @@
+# Open research
+
+This workspace keeps each problem's mathematics, code, evidence and open
+questions together. The first programme studies the **honeycomb monomer–dimer
+entropy**, the limiting natural log of the count of all matchings per vertex
+with both activities one.
+
+## Reproduce locally
+
+Run `bash verify.sh` from this directory. Linux or WSL with Bash, GCC
+supporting C++20 and unsigned `__int128`, diff and Python 3.10+ suffices.
+No packages or network are needed. The full default run took about 40 s
+locally. It builds in a temporary directory and leaves references untouched.
+
+- [Results and verification coverage](problems/honeycomb/results.md) give the
+  original and extended candidate enclosures and a second, slower check.
+- [Model, proof and audit](problems/honeycomb/proof.md) derive the limit,
+  enumeration, extremal bounds and rounding.
+- [Literature](problems/honeycomb/literature.md) separates the published
+  benchmark from numerical estimates and open priority questions.
+- [Research log and hypotheses](problems/honeycomb/research-log.md) and
+  [roadmap](docs/roadmap.md) describe what to try next.
+
+For a quick replay trusting stored moments, use
+`python3 problems/honeycomb/run.py` for the original candidate or
+`python3 problems/honeycomb/radau.py` for the comparison through order 42.
+
+These are local computations with accompanying arguments. Independent
+review, external acceptance and priority remain open. No catalogue protocol
+is implemented. See [AGENTS.md](AGENTS.md) for research practice.
