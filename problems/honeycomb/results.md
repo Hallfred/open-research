@@ -1,6 +1,6 @@
 # Honeycomb entropy results · 2026-12-18
 
-All intervals are closed with exact terminating decimal endpoints.
+All entropy intervals are closed with exact terminating decimal endpoints.
 K counts moments of x = z² through order K, including M_0 = 1, so the
 largest adjacency power is 2K. The target is dimensionless entropy per
 honeycomb vertex in natural-log units at both activities one.
@@ -36,6 +36,21 @@ lower bound and improves the earlier 2/4^H upper bound. It does not
 identify a unique exponential rate. The [constants](rate.py) can be
 checked without the pressure data. At H=28 the direct path calculation
 above is tighter.
+
+## Exponential rate and correlations
+
+The [proposed rate theorem](bridges.md) identifies the limit of
+(p_H − Hh)^(1/H) along even H with the exponential base τ of the
+absolute vertical monomer covariance, both at fixed column and summed
+over a row. Combining reflection with three [integer intervals](expected-correlation.txt)
+gives **0.133893 < τ ≤ 0.15353**. This improves the lower bound on
+the limit only. The finite-H inequalities above retain their original
+constants. No prefactor or exact value follows.
+
+Run `bash verify-bridges.sh` for the uniform constants, C++ calculation
+and small-graph checks. Add `CHECK_CORRELATION=1` to compare with a Python
+calculation. Both use the same recursion. The limiting argument needs
+independent mathematical review.
 
 ## Earlier winding correction at height 28
 

@@ -18,6 +18,12 @@ The [two-sided finite-height estimate](problems/honeycomb/rate.md)
 covers every even height from 28 onward. Check its rational constants
 with `python3 problems/honeycomb/rate.py` without a transfer calculation.
 
+The [proposed rate theorem](problems/honeycomb/bridges.md) relates the
+exponential decay of that error to vertical monomer correlations.
+Run `bash verify-bridges.sh` for the bound 0.133893 < τ ≤ 0.15353.
+Use `CHECK_CORRELATION=1 bash verify-bridges.sh` to repeat the three
+correlation intervals with a second implementation.
+
 Run `bash verify-cylinders.sh` for the previous direct calculation. The
 [cylinder proof](problems/honeycomb/cylinders.md) bounds the bulk entropy
 directly from strips of heights 22 and 24. Two implementations check the

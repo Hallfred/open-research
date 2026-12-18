@@ -8,8 +8,9 @@ b_H = binom(H,H/2)/2^H. The proposed bound is
     0.38 b_H (0.1108)^H ≤ p_H − Hh ≤ 0.51 b_H (0.15353)^H.         (1)
 
 In particular the excess is strictly positive. For the per-vertex error
-divide both sides by H. The two exponential bases differ, so (1) leaves
-open even the existence of an exact exponential rate. The upper bound
+divide both sides by H. The two bases differ. A separate
+[argument by joining paths](bridges.md) addresses existence of the
+exponential rate. The upper bound
 improves the [polynomial tail estimate](necklaces.md#what-can-multiple-heights-prove)
 2/4^H by a factor above 22 million at H=28. The [path replay](paths.md)
 uses a finer calculation specific to H=28.

@@ -390,3 +390,30 @@ of the weighted sum and the all-height theorem. Investigate using local
 deletion along long monotone segments to improve the exponential bases
 and whether an exact rate can be proved to exist. No external review
 or novelty claim has been obtained.
+
+## 2026-12-18 · Cylinder error and monomer correlations
+
+- **Hypothesis advanced to a proposed proof.** The even-height excess
+  has an exponential base, equal to that of both point and row-summed
+  absolute monomer covariances. [Derivation](bridges.md). Cutting at
+  an arbitrary seam does not give a constant distortion estimate by
+  locality alone. A horizontal segment can occupy order H sites at
+  that seam. Short cycles instead have many possible single crossings,
+  and the weighted mean load over these cuts is bounded. For open
+  paths the first and last low-load single crossings isolate a middle
+  piece that can be paired with a reflected piece of equal displacement.
+  The lost ends have to make many extra crossings and are summable.
+- **Numerical consequence.** Reflection makes the positive even-column
+  sums log-convex on odd rows. Depth 30 at rows 3 and 5 gave τ > 0.133876.
+  Including row 7 raises this to 0.133893. The [reference](expected-correlation.txt)
+  records the three scaled intervals from the C++ coordinate recursion
+  at 40 fractional bits. Python masks reproduced all six endpoints.
+  `CHECK_CORRELATION=1 bash verify-bridges.sh` passed in 71 s with
+  228500 KiB peak in a concurrent run. The small checks include exact
+  path sums for all distinct pairs in a 4 by 4 box. `bash verify.sh`
+  passed through order 58.
+- **Limits.** This leaves the entropy enclosure intact. Neither a sharp
+  finite-height prefactor nor a matching upper estimate for τ is known
+  here. The argument depends on the earlier winding and contact proof.
+  See [sources](literature.md) for precedents. Same-agent local replays
+  do not establish independent review, novelty or acceptance.

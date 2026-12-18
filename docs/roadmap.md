@@ -11,8 +11,10 @@ separate route without enumerated moments.
    conditional monomer estimates, root multiplicities, horizontal sign
    bound and extraction of the vertical generating function. Replicate
    the [weighted sum](../problems/honeycomb/paths.md) by a separate
-   implementation. Investigate whether bounded local deletion estimates
-   on long runs can narrow the two exponential bases. Compare prior
+   implementation. Scrutinize the [rate identity](../problems/honeycomb/bridges.md),
+   especially the cut selection, the comparison of vacancy weights across
+   volumes and summability of the path tails. Seek an upper bound closer
+   to the new lower bound from reflection. Compare prior
    double-cover work before assessing priority. At height
    30 the current integer proof fails and memory requirements rise.
    Reassess both before any larger runs.

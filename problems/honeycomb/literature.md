@@ -213,3 +213,23 @@ strip convergence and winding loop probabilities. The material examined
 does not settle priority for the weighted calculation or the uniform
 two-sided estimate. A broader comparison with finite-volume estimates
 for massive lattice models is still needed.
+
+## Correlation rate · 2026-12-18
+
+- R. Bauerschmidt, H. Duminil-Copin, J. Goodman and G. Slade,
+  [*Lectures on Self-Avoiding Walks*](https://www.unige.ch/~duminil/publi/saw_lecture_notes.pdf),
+  §2.1. Bridge concatenation and supermultiplicativity are classical.
+  In [the proposed proof](bridges.md), stacking changes the graph
+  underlying each weight. Averaging the cost over single crossings
+  gives a height-independent multiplicative loss.
+- S. Shao and K. Shi, [*Strong spatial mixing for the matching polynomial:
+  A simple proof via Heilmann–Lieb Theorem*](https://keshi.pro/files/papers/matching-ssm.pdf),
+  Lemma 3.2. The signed path expansion has precedent in matching
+  polynomial identities. Here switching gives its vacancy version
+  directly, and bipartiteness fixes the sign.
+
+Searches covered monomer–dimer inverse correlation length, honeycomb
+matching correlations, winding and cylinder entropy convergence.
+The comparison is incomplete, particularly for reflection positivity
+and relations between finite-size effects and correlation lengths in
+other lattice models. No claim of priority for the rate identity follows.
