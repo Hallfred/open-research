@@ -173,7 +173,9 @@ def realize(target, horizon):
                 not 1 <= k < d <= horizon-2 for k, d in target) or
             any(k >= t or d >= h for (k, d), (t, h) in zip(target, target[1:]))):
         raise ValueError("invalid horizon or requirement list")
-    for count in range(len(target)+1, 2*len(target)+2):
+    q = len(target)
+    upper = q+1 if q <= 2 else 2*q - int(target[1][1] == target[0][1]+1)
+    for count in range(q+1, upper+1):
         result = _fixed_size(target, horizon, count)
         if result is not None:
             return result

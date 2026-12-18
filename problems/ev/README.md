@@ -19,6 +19,13 @@ review is claimed.
 
 ## Which fleets require a given calendar?
 
+The [compression proof](compression.md) shows that every realizable
+list of three requirements can be achieved with at most six cars.
+Some lists need all six. Use `compress(jobs)` in
+[inverse.py](inverse.py) to construct a fleet with the same requirements
+and horizon. It may change individual demands, total energy and feasible
+commands. It does not generally minimize fleet size.
+
 The [inverse results](inverse.md) give a complete rule for two entries
 and for certain lists of arbitrary length. For example, run this from
 the repository root.

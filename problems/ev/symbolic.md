@@ -13,8 +13,9 @@ cases. The symbolic implementation is exploratory and outside replay.
 
 ## Reducing the fleet to integer constraints
 
-Search row counts m from q+1 through 2q+1, using the
-[witness compression bound](structure.md#witness-compression-and-lists-of-length-two).
+Search row counts m from q+1 through the [compression bound](compression.md).
+For q ≥ 3 this is 2q, or 2q−1 if the first two deadlines are adjacent.
+For one or two entries only q+1 is necessary by the closed formulas.
 For q = 0 the sole row at T can have any legal demand.
 
 In a minimum fleet, label one early witness for each listed (k,d)

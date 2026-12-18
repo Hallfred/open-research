@@ -221,3 +221,22 @@ direct box enumeration on 600 seeded systems of one to three variables.
 These tests concern inversion of the pair rule. They inherit its
 mathematical assumptions and do not independently establish the
 charging theorem.
+
+## Fleet compression · 19 December 2026
+
+Conditional on the forward pair theorem, the largest possible minimum
+fleet for three retained requirements is **six**. For q ≥ 3 the
+[compression proof](compression.md) gives q+3 ≤ M(q) ≤ 2q. With
+consecutive first deadlines the upper bound is 2q−1, sharp for q = 4.
+A horizon equal to the last retained deadline plus two saves one row
+in either upper estimate. Only the exact horizon and notice list are
+preserved.
+
+Two more [inverse tests](verification/test_inverse.py) bring the EV
+suite to 18 tests. They check reconstruction on named fleets and compare
+15,456 first-demand queries to direct evaluation at every early demand.
+The domain consists of deadlines 2 through 7, every possible index and
+every unordered pair of later job types through horizon 10 with
+repetitions. These checks use the original pair calculation independently
+of the interval scan. The symbolic experiment now uses the reduced upper
+bounds. Its prior small-domain comparisons still agree.

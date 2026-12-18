@@ -470,3 +470,39 @@ are unchanged.
    whether it can decrease with T. The known q+3 examples give a
    lower bound for q ≥ 3 by extending the constant-lead segment
    before the final drop. Compare with the general 2q+1 bound.
+
+## Adjusting the first demand · 19 December 2026
+
+Started from a clean tree at 84d0f15. Codex reproduced the 16 EV tests
+and the arithmetic and inverse comparisons. The separate repository
+replay `bash verify.sh` also passed. No reference output changed.
+
+- **Candidate proof.** For fixed later partners, the least index at
+  the first deadline varies by at most one per unit change in demand.
+  Its minimum is always one when any eligible partner exists. Deleting
+  partners can only enlarge the attainable range if at least one
+  survives. This removes the need to reserve the first late witness.
+  Consecutive first deadlines allow two independent adjustments.
+  See [compression.md](compression.md) for the sharp three-entry result
+  and the four-entry result under adjacency. These are local
+  consequences of the existing pair theorem. No independent review,
+  novelty determination or external acceptance is claimed.
+- **Failed shortcuts.** A five-row example in the proof resists all
+  single deletions but shrinks after changing demands. Also, minimizing
+  a suffix independently can destroy extendibility. The proof uses
+  actual surviving partners. Neither example rules out more general
+  transformations. The earlier [source review](literature.md#inverse-problem-and-algorithms)
+  covers the inverse formulation. This pass did not extend the search.
+- **Replay.** The revised EV suite passed 18 tests. The experimental
+  comparison command `python3 -B -m experiments.check_inverse` passed
+  again with the smaller symbolic upper bounds. In a separate local
+  sweep, for each fleet from `verification.game.fleets(n,T)` with
+  (n,T) = (3,9),(4,8),(5,6), compared the horizon and forward
+  requirements before and after `inverse.compress`. All 16,215,
+  82,251 and 53,130 fleets respectively agreed. Only named cases and
+  the fixed interval checks enter replay.
+- **Next.** Resolve seven versus eight for four entries. An eight-job
+  example must start at k ≥ 2 (otherwise remove slot 1), with k ≤ d−k
+  (otherwise the closed classification applies), nonadjacent first
+  deadlines and T at least three past the last listed deadline.
+  Study which suffix transformations preserve a feasible first demand.

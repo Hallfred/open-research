@@ -1,13 +1,51 @@
 """Fixed checks for the closed inverse cases. No experimental search imports."""
-from itertools import combinations, product
+from itertools import combinations, combinations_with_replacement, product
 import unittest
 
-from inverse import minimum_fleet
+from inverse import compress, minimum_fleet, prepend_demand
 from preview import requirements
 from verification.test_notice import pairs
 
 
 class TestInverse(unittest.TestCase):
+    def test_prepend(self):
+        total = 0
+        for d in range(2, 8):
+            types = [(h, b) for h in range(d+1, 11) for b in range(1, h+1)]
+            for later in combinations_with_replacement(types, 2):
+                possible = {}
+                for a in range(1, d):
+                    raw = [k for k, h, _, _ in pairs(((d, a),)+later) if h == d]
+                    if raw:
+                        possible.setdefault(min(raw), set()).add(a)
+                for k in range(1, d):
+                    self.assertIn(prepend_demand((k, d), later), possible.get(k, {None}))
+                    total += 1
+        print(f"Checked {total} first-demand queries against all early demands")
+        self.assertIsNone(prepend_demand((2, 3), ()))
+        self.assertIsNone(prepend_demand((3, 5), ((7, 2), (8, 1), (11, 9))))
+        with self.assertRaises(ValueError):
+            prepend_demand((2, 3), ((3, 2),))
+        d = 10**40
+        self.assertEqual(prepend_demand((d-1, d), ((d+2, 2),)), d-1)
+
+    def test_compression(self):
+        cases = [
+            ((3, 1), (4, 1), (5, 1), (6, 3), (7, 5)),
+            ((5, 1), (7, 1), (8, 1), (9, 6), (10, 8), (11, 11)),
+            ((5, 1), (6, 1), (8, 1), (9, 1), (10, 6), (11, 9), (12, 12)),
+            ((5, 3), (7, 3), (8, 3), (9, 2), (10, 8), (10**40, 1)),
+        ]
+        for jobs, size in zip(cases, (4, 6, 7, 6)):
+            reduced = compress(jobs[::-1]+jobs)
+            self.assertEqual(len(reduced), size)
+            self.assertEqual(requirements(reduced), requirements(jobs))
+            self.assertEqual(max(reduced)[0], max(jobs)[0])
+        for subset in combinations(cases[0], 4):
+            self.assertNotEqual(requirements(subset), requirements(cases[0]))
+        self.assertEqual(compress(cases[0]), ((3, 2), (4, 2), (5, 1), (7, 5)))
+        self.check(((3, 5), (4, 6), (6, 8), (8, 9)), 12, 7)
+
     def check(self, events, horizon, size):
         jobs = minimum_fleet(events, horizon)
         if size is None:

@@ -71,3 +71,64 @@ def minimum_fleet(events, horizon):
     if k > d-k:
         return _late_start(events, horizon)
     raise NotImplementedError("list outside the closed inverse cases")
+
+
+def prepend_demand(event, later):
+    """Find a demand giving exactly the requested minimum index at a new deadline.
+
+    All supplied jobs must end strictly later. Return None if impossible.
+    To prepend a retained entry its index must also precede the suffix indices.
+    """
+    k, d = event
+    if type(k) is not int or type(d) is not int or not 1 <= k < d:
+        raise ValueError("expected 1 <= k < d")
+    intervals = []
+    for h, b in later:
+        if type(h) is not int or type(b) is not int or h <= d or not 1 <= b <= h:
+            raise ValueError("expected valid jobs with later deadlines")
+        if h >= d+2 and 2 <= b <= h-2:
+            # K < k, except that for k=1 we instead collect K = 1.
+            threshold = max(k, 2)
+            intervals.append((max(1, d+3-threshold-(h-b)), min(d-1, b+threshold-3)))
+    if not intervals:
+        return None
+    if k == 1:
+        return intervals[0][0]
+    x = 1
+    for left, right in sorted(intervals):
+        if left > x:
+            # Pick a safe integer adjacent to a forbidden one.
+            return left-1
+        x = max(x, right+1)
+    return x if x < d else None
+
+
+def compress(jobs):
+    """Preserve the exact horizon and notice requirements, allowing new demands.
+
+    This does not preserve the feasible command set or minimize fleet size.
+    """
+    if __package__:
+        from .preview import _events, _fleet
+    else:
+        from preview import _events, _fleet
+
+    rows = _fleet(jobs)
+    horizon = max(d for d, _ in rows)
+    events = tuple(_events(rows))
+    if len(events) <= 2:
+        return minimum_fleet([(k, d) for k, d, _, _ in events], horizon)
+
+    prefix = 2 if events[1][1] == events[0][1]+1 else 1
+    indices = {i for _, _, a, b in events[prefix:] for i in (a, b)}
+    suffix = [rows[i] for i in sorted(indices)]
+    if max(d for d, _ in suffix) < horizon:
+        suffix.append((horizon, horizon))
+    result = []
+    for k, d, _, _ in events[:prefix]:
+        demand = prepend_demand((k, d), suffix)
+        if demand is None:
+            raise ArithmeticError("lost a feasible first demand")
+        result.append((d, demand))
+    reduced = tuple(result+suffix)
+    return reduced if len(reduced) < len(rows) else rows

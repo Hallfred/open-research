@@ -15,6 +15,8 @@ All results here are combinatorial consequences of the pair rule.
 Their interpretation as information requirements relies on the
 candidate scheduling theorem. [inverse.py](inverse.py) implements the
 closed cases. [Symbolic search](symbolic.md) treats general lists.
+The [compression argument](compression.md) determines the largest
+possible minimum through q = 3 and improves the general upper bound.
 
 ## Notation and the two restrictions on later jobs
 
