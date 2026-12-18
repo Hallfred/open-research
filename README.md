@@ -7,7 +7,12 @@ with both activities one.
 
 ## Reproduce locally
 
-Run `bash verify.sh` from this directory. Linux or WSL with Bash, GCC
+Run `bash verify-cylinders.sh` for the tightest local candidate. The
+[cylinder proof](problems/honeycomb/cylinders.md) bounds the bulk entropy
+directly from strips of heights 22 and 24. Two implementations check the
+same integer certificate in about 55 s total with 516 MiB peak memory.
+
+Run `bash verify.sh` for the separate moment programme. Linux or WSL with Bash, GCC
 supporting C++20 and unsigned `__int128`, diff and Python 3.10+ suffices.
 No packages or network are needed. The full default run took about 132 s
 locally. It builds in a temporary directory and leaves references untouched.
@@ -28,7 +33,8 @@ locally. It builds in a temporary directory and leaves references untouched.
 - The [maintenance audit](problems/honeycomb/audit-report.md) records
   documentation, arithmetic and implementation cross-checks.
 
-For a quick replay trusting stored moments, use
+For just the rational endpoint calculation trusting stored cylinder ratios,
+run `python3 problems/honeycomb/cylinders.py`. For a quick replay trusting stored moments, use
 `python3 problems/honeycomb/run.py` for the original candidate,
 `python3 problems/honeycomb/radau.py` for the comparison through order 42,
 `python3 problems/honeycomb/extended.py` through order 48, or

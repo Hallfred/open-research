@@ -5,6 +5,32 @@ K counts moments of x = z² through order K, including M_0 = 1, so the
 largest adjacency power is 2K. The target is dimensionless entropy per
 honeycomb vertex in natural-log units at both activities one.
 
+## Direct cylinder bounds
+
+| Heights | Lower | Upper |
+|---|---:|---:|
+| 8, 10 | 0.581700360495647656257613 | 0.581700366398702581629692 |
+| 10, 12 | 0.581700366285467678146531 | 0.581700366379830097715832 |
+| 20, 22 | 0.581700366379569565839781 | 0.581700366379569565962557 |
+| **22, 24** | **0.581700366379569565960268** | **0.581700366379569565962367** |
+
+The [cylinder argument](cylinders.md) uses counts of all matchings at
+unit activity directly. Heights 10 and 12 improve both quoted ACH
+endpoints and reduce the width by a factor of 33.06. Heights 22 and 24
+give width **2099/10^24**, strictly inside the best order-58 interval
+and 17.64 times narrower. Both endpoints round to
+**0.58170036637956956596** at 20 places. This provides an independent
+route to the observable. Individual high moments still need checking.
+
+Run `bash verify-cylinders.sh` from the repository root. Two integer
+implementations check the [component ratios](cylinder-ratios.txt).
+The [rational replay](cylinders.py) and exponential tests check the
+[endpoints](expected-cylinders.txt). The total was about 55 s and
+516 MiB peak locally. No moments enter this script. The separate
+`python3 problems/honeycomb/cylinders.py` trusts the stored ratios.
+
+## Moment bounds
+
 | Evidence | K | Lower | Upper |
 |---|---:|---:|---:|
 | [ACH hex row](literature.md), quoted rigorous interval | 24 | 0.58170036482 | 0.58170036794 |
@@ -16,9 +42,9 @@ honeycomb vertex in natural-log units at both activities one.
 | Radau with support [0,8] | 48 | 0.58170036637956954093 | 0.58170036637956959396 |
 | Prior local candidate with support [0,7.78] | 48 | 0.58170036637956954093 | 0.58170036637956959149 |
 | Radau with support [0,8] | 58 | 0.581700366379569565943972 | 0.581700366379569565982950 |
-| **Current candidate with support [0,7.774]** | **58** | **0.581700366379569565943972** | **0.581700366379569565980995** |
+| **Best moment candidate with support [0,7.774]** | **58** | **0.581700366379569565943972** | **0.581700366379569565980995** |
 
-The current width is exactly 37023/10^24, about 1,366 times smaller
+The best moment width is exactly 37023/10^24, about 1,366 times smaller
 than the previous 5056/10^20. Both order-58 intervals round to
 **0.581700366379569566** at 18 places. The printed numerical estimate
 of [Li, Liu and Wang](literature.md) lies below the interval, within
@@ -36,7 +62,7 @@ self-avoiding path tree. The memory-24 relaxation has the separate
 lower bound 7.772 < ρ(T_24)². At order
 58 replacing support [0,8] by [0,7.774] reduces the width by about 5%.
 
-## Evidence and reproduction
+## Moment evidence and reproduction
 
 From the repository root, run `bash verify.sh`. The existing CI job runs
 the same command. The default checks cover the following calculations.

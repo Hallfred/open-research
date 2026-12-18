@@ -224,3 +224,41 @@ lattice with existing published data before generalizing the code.
 The binary product bound fails at k=59. The older Chebyshev lift has
 a different threshold. Budget for the state graph and series storage
 before increasing any order. A longer run needs checkpoints by box.
+
+## 2026-12-18 · Periodic strips without moments
+
+The user supplied a prior agent's proposed strip direction after the
+maintenance audit. Codex developed the alternating-row argument, ran
+the calculations and prepared the [proof and replay](cylinders.md).
+The trace inequalities have [precedent](literature.md#periodic-strips--2026-12-18).
+The other proposed approaches remain open.
+
+- Charging each wrap independently gives a limiting allowance of
+  (log 2)/(2H), over 0.014 at H=24. This rules out the desired precision
+  from that estimate alone. Alternating rows instead give a positive
+  semidefinite two-row transfer, allowing a difference of pressures.
+- A scratch Python probe using unscaled two-column powers and decimal
+  logs suggested the change from heights 8,10 to 10,12 would beat ACH.
+  The fixed integer replay confirms it. At 8,10 only the upper endpoint
+  improves. At 10,12 the interval lies strictly inside ACH. The observed
+  rapid decrease motivated testing through H=24 within the 128-bit bound.
+  No extrapolation enters a certificate.
+- The rotated column trace fails on a 4 by 6 torus. Requiring a common
+  multiple of the two heights closes both rotations and suffices for
+  the limiting inequality. Direct deletion and explicit row counts
+  agree on all five tested boxes.
+- Stored the raw extrema from 36 normalized columns and one exact
+  column at each selected height, then the outward decimal endpoints.
+  The second implementation checked all fractions by subset sums and
+  Euclidean division. Both scripts passed locally, including six new
+  cylinder tests and all prior tests in the unchanged `bash verify.sh`.
+  See [results](results.md) for exact comparisons. The new route uses
+  no moment data and leaves the audit of orders 49–58 open.
+
+### Next session
+
+Review the two-row argument and rotated closure independently. Investigate
+a quantitative convergence rate beyond the elementary inverse-height
+bound. Compare against other honeycomb transfer work before judging
+novelty. Keep larger runs separate pending a new arithmetic and memory
+budget. The local checks do not constitute external review or acceptance.

@@ -122,3 +122,26 @@ No priority is asserted for the marked correction, its algorithmic use,
 the state reduction, or the numerical enclosure. The comparison above
 covers the cited passages only. A deeper review should include inverse
 hard-core models on line graphs and series for the kagome gas.
+
+## Periodic strips · 2026-12-18
+
+- S. Friedland and U. N. Peled, [*Theory of Computation of Multidimensional
+  Entropy with an Application to the Monomer-Dimer Problem*](https://arxiv.org/pdf/math/0402009),
+  Theorem 3.1, Eq. (3.2) and the trace proof on pp. 6–7. See also
+  their [pressure formulation](https://arxiv.org/pdf/0906.5176),
+  Theorem 3.1. The upper bound from a periodic strip and the lower
+  bound from a difference of strip pressures are established techniques.
+  Here the honeycomb alternation gives a Gram matrix across two rows.
+  We derive its trace bounds and the rotated column calculation
+  [directly](cylinders.md).
+- A.-T. Le, [*Matrix Product Operators for Honeycomb Matchings*](https://ymc.osu.edu/sites/default/files/2025-07/2025-07-29%20Young%20Mathematicians%20Conference%202025%20Abstract%20Book.pdf#page=16),
+  Young Mathematicians Conference 2025, abstract 13, p. 16. The abstract
+  reports rapid numerical convergence for honeycomb monomer–dimers and
+  discusses boundary conditions for perfect matchings. It gives no
+  rational enclosure for the all-matchings quantity. Only the abstract
+  was examined.
+
+Searches for the longer entropy prefix and rigorous honeycomb transfer
+bounds found no tighter certified comparison in the material examined.
+The full extent of overlap with earlier transfer constructions remains
+open, including Le's work and Chung et al. No priority claim follows.
