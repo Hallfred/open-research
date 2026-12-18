@@ -77,10 +77,15 @@ LOWER_24 = Q(7772,1000)
 
 def exclude_bound(rows, bound, steps, scale):
     """Disprove feasibility for this finite-memory tree by rounding down."""
+    if not rows or not rows[0] or bound <= 0 or steps < 1 or scale < 1:
+        raise ValueError("invalid certificate parameters or state graph")
+    if any(len(row) > 2 for row in rows[1:]):
+        raise ValueError("nonroot state has more than two children")
+    if any(not isinstance(child, int) or not 0 <= child < len(rows)
+           for row in rows for child in row):
+        raise ValueError("invalid state reference")
     num, den = bound.numerator, bound.denominator
     pairs = [tuple((row+[0,0])[:2]) for row in rows[1:]]
-    if any(len(row)>2 for row in rows[1:]):
-        raise ValueError("unexpected branching")
     lower = [0]*len(rows)
     target = den*scale**2
     for _ in range(steps):

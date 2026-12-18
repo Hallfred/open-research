@@ -29,7 +29,8 @@ def radau(m, endpoint, terms=84, *, support=8):
     if not isinstance(support, (int,Q)) or not 0 < support <= 8:
         raise ValueError("expected a rational support bound in (0,8]")
     if (not isinstance(endpoint, (int,Q)) or endpoint not in (0,support)
-            or len(m)%2 != 1 or m[0] != 1 or terms < len(m)):
+            or len(m)%2 != 1 or m[0] != 1
+            or not isinstance(terms, int) or terms < len(m)):
         raise ValueError("invalid moment or series parameters")
     h = annihilator(m, endpoint)
     # All higher moments of the Radau measure follow from h(x)=0 on its support.

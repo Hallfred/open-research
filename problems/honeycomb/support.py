@@ -48,6 +48,12 @@ def suffix_graph(memory):
 
 def upper_certificate(rows, bound, steps, scale):
     """Construct fixed-precision edge weights, then check all inequalities."""
+    if (not rows or not rows[0] or bound <= 0 or steps < 1 or scale < 1
+            or any(not isinstance(child, int) or not 0 <= child < len(rows)
+                   for row in rows for child in row)):
+        raise ValueError("invalid certificate parameters or state graph")
+    if any(len(row) > 2 for row in rows[1:]):
+        raise ValueError("nonroot state has more than two children")
     num, den = bound.numerator, bound.denominator
     # Vertex zero is the root. Padding with its zero weight handles leaves.
     pairs = [tuple((children+[0,0])[:2]) for children in rows[1:]]
@@ -76,12 +82,16 @@ def check_upper():
 
 def check_lower(m, bound=LOWER):
     """Construct p with integral x (bound-x) p(x)^2 strictly negative."""
+    if len(m) < 3 or len(m)%2 != 1 or bound <= 0:
+        raise ValueError("expected an odd moment sequence and positive bound")
     n = (len(m)-1)//2
     u = [bound*a-b for a,b in zip(m[1:],m[2:])]
     rows = [u[i:i+n] for i in range(n)]
     # Make a monic polynomial orthogonal to the first n-1 monomials.
     for i in range(n-1):
         pivot = rows[i][i]
+        if not pivot:
+            raise ArithmeticError("singular lower-witness system")
         rows[i] = [x/pivot for x in rows[i]]
         for j in range(n-1):
             if j != i:

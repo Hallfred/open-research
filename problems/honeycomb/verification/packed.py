@@ -7,6 +7,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def strips(width, length, horizontal, phase, order):
+    if (not isinstance(width, int) or not isinstance(length, int)
+            or width < 1 or length < 1 or phase not in (0, 1)
+            or not isinstance(order, int) or order < 0):
+        raise ValueError("invalid strip parameters")
     # Pack each coefficient in a digit large enough for ANY subset of k edges.
     edges = 3*width*length//2
     bits = comb(edges, min(order,edges//2)).bit_length()

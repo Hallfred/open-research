@@ -196,6 +196,24 @@ settings as the earlier record.
   `bash verify.sh` passed in 131.78 s, 285 MB peak, with 11 unit tests.
   No external review or submission took place.
 
+## 2026-12-18 · Maintenance and regression audit
+
+Replayed `bash verify.sh` before edits; all stored references and order-58
+checks passed. Checked every Markdown file for local links, recomputed all
+three recorded moment-file SHA-256 hashes, and verified the order-58 widths,
+improvement factors and 18-place rounding with exact integer arithmetic.
+Reviewed all C++ implementations against their order and state bounds; no
+concrete overflow, indexing error or undefined behavior was found.
+
+Added fail-closed checks for malformed series and certificate parameters,
+plus regressions for insufficient moduli and singular lower-witness input.
+The final `bash verify.sh` passed, including all 13 unit tests. No reference
+output or mathematical candidate was changed. The orders
+49–58 remain unverified by a distinct enumeration; see the concise
+[audit report](audit-report.md) for details and the precise proof hinge
+recommended for independent review. This maintenance pass does not
+constitute an independent mathematical review or external acceptance.
+
 ### Next session
 
 Check the last ten moments via an alternative expansion. Start with

@@ -5,6 +5,8 @@ MODULUS = 1 << 64
 
 
 def collect(lines, order):
+    if not isinstance(order, int) or order < 1:
+        raise ValueError("invalid series order")
     # Remove proper subboxes in each translation phase, before summing.
     exact = {}
     totals = [[0]*order for _ in range(3)]
@@ -12,7 +14,14 @@ def collect(lines, order):
         for n in range(1,order//2+3-m):
             for phase in (0,1):
                 for axis in range(3):
-                    row = list(map(int,next(lines).split()))
+                    try:
+                        line = next(lines)
+                    except StopIteration:
+                        raise ValueError("missing finite series") from None
+                    try:
+                        row = list(map(int,line.split()))
+                    except ValueError:
+                        raise ValueError("invalid finite series") from None
                     if len(row)!=order or any(not 0<=a<MODULUS for a in row):
                         raise ValueError("invalid finite series")
                     for a in range(1,m+1):

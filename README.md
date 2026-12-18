@@ -25,6 +25,8 @@ locally. It builds in a temporary directory and leaves references untouched.
   benchmark from numerical estimates and open priority questions.
 - [Research log and hypotheses](problems/honeycomb/research-log.md) and
   [roadmap](docs/roadmap.md) describe what to try next.
+- The [maintenance audit](problems/honeycomb/audit-report.md) records
+  documentation, arithmetic and implementation cross-checks.
 
 For a quick replay trusting stored moments, use
 `python3 problems/honeycomb/run.py` for the original candidate,

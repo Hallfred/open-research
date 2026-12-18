@@ -3,6 +3,8 @@ import sys
 
 
 def lift(residues, bits=64):
+    if not isinstance(bits, int) or bits < 1:
+        raise ValueError("modulus width must be a positive integer")
     modulus = 1 << bits
     if not residues or residues[0] != 1 or any(not 0 <= r < modulus for r in residues):
         raise ValueError("invalid residues")

@@ -57,6 +57,10 @@ class Audit(unittest.TestCase):
     def test_fail_closed(self):
         with self.assertRaises(ValueError):
             radau([1,3],0)
+        with self.assertRaises(ValueError):
+            radau([1,3,15],0,terms=2)
+        with self.assertRaises(ValueError):
+            radau([1,3,15],0,support=0)
         with self.assertRaises(ArithmeticError):
             radau([1,3,25],8)
 
@@ -67,8 +71,21 @@ class Audit(unittest.TestCase):
             self.assertEqual(lift([a % 2**64 for a in m]),m)
         with self.assertRaises(ValueError):
             lift([1,3,15],bits=4)
+        self.assertEqual(lift([1,3],bits=4),[1,3])
+        with self.assertRaises(ValueError):
+            lift([1,3],bits=3)
+        with self.assertRaises(ValueError):
+            lift([1],bits=0)
+        with self.assertRaises(ValueError):
+            lift([1,16],bits=4)
         with self.assertRaises(ArithmeticError):
             lift([1,9])
+
+    def test_strip_arguments(self):
+        for args in [(0,2,True,0,1),(2,0,True,0,1),
+                     (2,2,True,2,1),(2,2,True,0,-1)]:
+            with self.assertRaises(ValueError):
+                list(strips(*args))
 
     def test_memory(self):
         # Include paths long enough that old sites can be revisited.

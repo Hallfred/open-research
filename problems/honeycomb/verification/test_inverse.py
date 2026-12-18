@@ -3,8 +3,10 @@ from fractions import Fraction as Q
 import unittest
 
 from cycles import cycle_graph, exclude_bound, quotient
-from support import suffix_graph
-from verification.revert import MODULUS, bounded_monic, moments, multiply, recover
+from support import check_lower, suffix_graph, upper_certificate
+from verification.revert import (
+    MODULUS, bounded_monic, collect, moments, multiply, recover,
+)
 
 
 def hexagon(order):
@@ -63,6 +65,20 @@ class Inverse(unittest.TestCase):
         exclude_bound(rows,Q(9,10),1,100)
         with self.assertRaises(ArithmeticError):
             exclude_bound(rows,Q(1),5,100)
+        with self.assertRaises(ValueError):
+            exclude_bound([[1],[]],Q(1),0,100)
+
+    def test_invalid_certificates_and_input(self):
+        with self.assertRaises(ValueError):
+            upper_certificate([[1],[1,1,1],[]],Q(1),1,100)
+        with self.assertRaises(ValueError):
+            upper_certificate([[1],[]],Q(1),0,100)
+        with self.assertRaises(ArithmeticError):
+            check_lower([1,0,0,0,0])
+        with self.assertRaises(ValueError):
+            collect(iter(()),6)
+        with self.assertRaises(ValueError):
+            collect(iter(["not a series"]),6)
 
 
 if __name__ == "__main__":
