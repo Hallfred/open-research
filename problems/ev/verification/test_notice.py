@@ -4,7 +4,8 @@ import unittest
 
 from preview import Dispatcher, _witness, minimum_preview, obstruction, requirements
 from verification.calendars import attainable, calendars, plans
-from verification.check import conflict
+from verification.common_prefix import common_prefix_allocation
+from verification.check import commands, conflict
 from verification.game import fleets
 
 
@@ -37,10 +38,25 @@ class TestNotice(unittest.TestCase):
                 events = requirements(jobs)
                 least = expand(events, horizon)
                 actions = plans(jobs)
+                extreme = {
+                    (k, d): tuple(d-1 if t <= k else horizon
+                                  for t in range(1, horizon+1))
+                    for k, d in events
+                }
+                for f in extreme.values():
+                    self.assertTrue(all(t <= end for t, end in enumerate(f, 1)))
+                    self.assertTrue(all(a <= b for a, b in zip(f, f[1:])))
+                    self.assertFalse(attainable(actions, f), (jobs, f))
                 for f in calendars(horizon):
                     ok = attainable(actions, f)
                     predicted = all(f[k-1] >= d for k, d in events)
                     self.assertEqual(ok, predicted, (jobs, f))
+                    for k, d in events:
+                        if f[k-1] < d:
+                            self.assertTrue(all(
+                                end <= maximal
+                                for end, maximal in zip(f, extreme[k, d])
+                            ), (jobs, f, (k, d)))
                     # In a block calendar every announcement lasts to its end.
                     if all(f[end-1] == end for end in f):
                         boundaries = {s for s in range(1, horizon) if f[s-1] == s}
@@ -60,6 +76,45 @@ class TestNotice(unittest.TestCase):
                     self.assertEqual(policy.window_size, 0)
                     traces += 1
         print(f"Calendars checked {games} games, {winning} feasible, {traces} policy runs")
+
+    def test_common_labeled_prefix(self):
+        jobs = [(6, 4), (3, 2)]
+        first = (1, 2, 0, 1, 1, 1)
+        second = (1, 2, 2, 1, 0, 0)
+        self.assertIsNotNone(common_prefix_allocation(jobs, first, first, 1))
+        self.assertIsNotNone(common_prefix_allocation(jobs, second, second, 1))
+        self.assertIsNone(common_prefix_allocation(jobs, first, second, 1))
+
+        jobs = [(2, 1), (4, 2), (4, 1)]
+        witness = obstruction(jobs)
+        profiles_for_witness = [commands(jobs, plan) for _, plan in witness]
+        self.assertIsNone(common_prefix_allocation(
+            jobs, *profiles_for_witness, 1
+        ))
+
+        jobs = [(2, 1), (3, 1), (5, 3)]
+        witness = obstruction(jobs, by=2)
+        profiles_for_witness = [commands(jobs, plan) for _, plan in witness]
+        self.assertIsNotNone(common_prefix_allocation(
+            jobs, *profiles_for_witness, 1
+        ))
+        self.assertIsNone(common_prefix_allocation(
+            jobs, *profiles_for_witness, 2
+        ))
+
+    def test_overlapping_irregular_notice(self):
+        jobs = [(2, 1), (3, 1), (5, 3)]
+        events = requirements(jobs)
+        self.assertEqual(events, ((1, 2), (2, 3)))
+        calendar = (3, 3, 4, 5, 5)
+        actions = plans(jobs)
+        for profile in actions:
+            dispatcher = Dispatcher(jobs, flexible=True)
+            history = []
+            for t, end in enumerate(calendar):
+                bits = dispatcher.step(profile[t:end])
+                history.append(sum(x << i for i, x in enumerate(bits)))
+            self.assertIn(tuple(history), actions[profile])
 
     def test_all_filler_types(self):
         # Pin the target pair even when another pair imposes a larger bound.

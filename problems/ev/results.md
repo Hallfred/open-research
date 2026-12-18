@@ -74,8 +74,8 @@ determination.
 
 ### Additional checks after desk review
 
-The [five additional tests](verification/test_notice.py) run under the
-same command. Counts below overlap the original fleets.
+The [seven notice tests](verification/test_notice.py) run under the same
+command. Counts below overlap the original fleets.
 
 - A [labeled schedule solver](verification/calendars.py) tested every
   nondecreasing calendar for every multiset with two or three cars
@@ -100,6 +100,34 @@ same command. Counts below overlap the original fleets.
 - Named cases test merging adjacent requirements, missing an announcement,
   extra notice, withdrawal of promised entries, and computing requirements
   with deadlines as large as 10⁴⁰+2 without expanding the horizon.
+
+### New independent checks and structural exploration
+
+- [common_prefix.py](verification/common_prefix.py) searches for one
+  **labeled** allocation of the first `k` columns that works for both
+  profiles. It enumerates prefix row choices, then checks each complete
+  suffix separately by integral bipartite max flow. It uses neither the
+  preview formula nor the production dispatcher. Tests include the exact
+  Mo et al. Proposition 11 profiles, a three-job witness that admits a
+  common one-slot prefix but not a common two-slot prefix, and additional
+  pair witnesses.
+- For each retained `(k,d)`, the calendar tests form
+  `F(t)=d-1` through `k` and `F(t)=T` afterwards. They check admissibility,
+  failure, and pointwise domination of every enumerated calendar violating
+  that requirement. The general reduction from all violators to this
+  maximal one is proved in [notice.md](notice.md); finite replay only
+  checks the implementation on the tested fleets.
+- The overlapping irregular calendar `(3,3,4,5,5)` is sufficient for
+  `(2,1),(3,1),(5,3)` and is replayed through the flexible dispatcher for
+  every feasible profile in that small instance.
+- [experiments/structure.py](experiments/structure.py) is an exploratory
+  search and is not part of `verify-ev.sh`. It enumerates all unordered
+  fleets with `n=2,3,4` and `T=4,...,8`, deriving retained lists from a
+  direct pair formula. The maximum count agrees with the proposed sharp
+  bound `min(n-1,max(0,T-3))`. It also finds that not every abstract
+  increasing list is attainable. See [structure.md](structure.md) for
+  the conditional proof, explicit extremal fleet, counts and a
+  counterexample to the naive list conjecture.
 
 ### Why the labeled solver tests the policy quantifiers
 

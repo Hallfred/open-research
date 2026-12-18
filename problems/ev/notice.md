@@ -55,6 +55,27 @@ admissible winning calendar dominates it by monotonicity. In particular
 the same controller works from the current prefix without needing to
 know future announcement times.
 
+### Maximal calendar violating one requirement
+
+For a retained requirement `(k,d)`, define
+
+    F_bar(t) = d−1    if t ≤ k
+              T      if t > k.
+
+Since `k<d`, this is an admissible nondecreasing calendar and `t≤F_bar(t)`
+at every slot. The two profiles witnessing `(k,d)` agree through `d−1`,
+so their observations agree through decision `k` under `F_bar`. The
+common-prefix obstruction therefore makes `F_bar` losing.
+
+Moreover, it is the pointwise most informative admissible calendar that
+violates this requirement. If `G(k)<d`, integrality gives
+`G(k)≤d−1`; monotonicity implies `G(t)≤d−1` for `t≤k`, while the horizon
+bound gives `G(t)≤T` for `t>k`. Thus `G≤F_bar` pointwise. Any policy that
+wins with the less informative `G` could be emulated under `F_bar` by
+ignoring extra announcements. Consequently `F_bar` losing implies every
+admissible calendar violating `(k,d)` is losing. This reduces the
+necessity check for that requirement to its single maximal violator.
+
 ### Removing redundant requirements
 
 Sort by increasing k and, for each k, decreasing d. Keep the first

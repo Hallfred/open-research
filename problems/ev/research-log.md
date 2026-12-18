@@ -193,3 +193,113 @@ has reviewed them here.
    break the overlap used by the exchanges. Adaptive disclosure could
    convey information by its timing. Consult the owner before pursuing
    either model.
+
+## Literature, proof and structure follow-up · 18 December 2026
+
+The original `bash verify-ev.sh` baseline (11 tests) and `bash verify.sh`
+were reproduced before the current implementation edits. No reference
+outputs were changed. The current targeted `verification.test_notice`
+suite passes all seven tests. An initial attempt to run that module from
+the repository root failed because its package path is relative to
+`problems/ev`; rerunning from that directory passed. This was a working
+directory error, not a missing dependency or code failure.
+
+### Literature and priority
+
+- Read the primary-source HTML for Mo et al. v1, including Section 5,
+  Proposition 11. It confirms the exact same common-start two-job fleet
+  and both six-slot supply profiles used in our obstruction. Their
+  conclusion is impossibility of a policy seeing only current supply;
+  since the two profiles agree through slot 2, the same example also
+  excludes one future command. It does not state the all-fleet threshold
+  or a sufficient preview rule. This is substantial prior art, not a
+  novelty claim.
+- Read the structure-tensor paper through Theorem 10: it is static
+  completion with all row and column sums known. The cited staircase
+  paper's Theorem 4.1 is likewise a static margin-feasibility result.
+  The Brualdi-Dahl chapter's bibliographic identity and pages were
+  confirmed, but Springer returned 406 and no chapter-level theorem was
+  inferred.
+- Read the original formulations for Mukhi et al. Theorem 7, Li et al.'s
+  closed-loop feedback model, Wang-Li-Yu's 2022 variable-lookahead
+  batch-scheduling model and Feng et al.'s 2026 online convex matching
+  model. Their full-profile disaggregation, feedback optimization,
+  arriving-job makespan and competitive matching quantifiers differ
+  from a fixed calendar of exact aggregate column degrees.
+- Searches covered source citations, arXiv/OpenAlex terms, preprints and
+  repository/pull-request screens. Searches were incomplete/noisy; they
+  establish neither absence of an equivalent nor priority. See
+  [literature.md](literature.md) for precise comparisons, links and
+  source-access limits.
+
+### Proof audit and new verification
+
+- The local adversarial reconstruction found no fatal gap. It spells out
+  the three `delta=b-a` cases, proves the filler ordering for deadlines
+  cutting through either hidden set, derives the one-unit prefix
+  contradiction, and checks that profiles and labeled schedules agree
+  up to the exact conflict slot `k`. The alternative upper bound checks
+  every suffix cut and preserves each feasible continuation separately.
+  See [proof-audit.md](proof-audit.md). This remains same-session AI
+  review, not independent mathematical review.
+- Proved the maximal-violating-calendar comparison: if `G(k)<d`, then
+  `G` is pointwise dominated by `F_bar(t)=d-1` through `k` and `T`
+  afterwards. The two witness profiles agree through `d-1`, so this
+  maximal violator loses. This argument is now in
+  [notice.md](notice.md).
+- Added [common_prefix.py](verification/common_prefix.py), a labeled
+  prefix search with independent integral max-flow suffix checks. The
+  tests pin the Mo et al. witness, verify a three-job common prefix of
+  length one but no common prefix of length two, replay maximal
+  violators, and exercise an irregular sufficient calendar with
+  overlapping requirements. All seven notice tests pass; the finite
+  fleet/calendar replay still checks 33,987 games and 29,871 dispatcher
+  profile runs. These are local computational results only.
+
+### Structural exploration
+
+- Proved, conditional on the retained-requirement theorem, the sharp
+  maximum count `min(n-1,max(0,T-3))`. The attaining fleet uses
+  `(2,1),...,(m+1,1)` and terminal `(T,T-2)`, with repeated terminal
+  jobs if needed; it yields consecutive requirements
+  `(1,2),...,(m,m+1)`. A list of `q` distinct retained deadlines needs
+  at least `q+1` jobs.
+- Corrected a bad construction suggestion from the earlier handoff:
+  terminal demand 2 makes the one-unit early jobs' requirements share
+  decision 1, so only one survives retention. The correct terminal
+  demand for the consecutive extremal family is `T-2`. This invalidates
+  that proposed construction, not the bound.
+- Added isolated exploratory enumeration in
+  [experiments/structure.py](experiments/structure.py). All unordered
+  fleets with `n=2,3,4` and `T=4,...,8` were checked against all abstract
+  strictly increasing lists within the elementary coordinate/length
+  bounds. The maximum agrees with the formula in every case, but some
+  lists are unattainable. For example, with three jobs and `T=7`,
+  `((2,3),(3,5))` is not a retained list: a fleet can generate both raw
+  events, but also generates `(1,3)`, which dominates `(2,3)`. This is
+  a counterexample to the naive list conjecture and illustrates
+  cross-pair redundancy. No general list characterization is claimed.
+
+### Final replay
+
+`bash verify-ev.sh` passed all 13 EV tests. It reported 5,497 game
+fleets, 1,251 positive bounds, 33,678 fleet/profile replays, 462
+selected-pair filler cases with 66 extra job types each, 33,987
+fleet/calendar games, 29,871 dispatcher profile runs and 19,062 sweep
+comparisons. `python3 -B -m experiments.structure` reproduced the
+enumeration table above. The separate repository command
+`bash verify.sh` also passed. `git diff --check` passed; reference
+outputs remain unchanged.
+
+### Current status and next work
+
+The pair and calendar theorems remain candidates. Local replay, an
+adversarial AI audit and primary-source comparisons are recorded
+separately; independent mathematical review, external acceptance,
+novelty and priority remain unresolved. Next priorities are (1) obtain
+independent scrutiny of the filler lemma and all-continuations invariant,
+without contacting anyone absent authorization; (2) continue the
+Brualdi-Dahl and online degree-sequence citation trail when full text is
+accessible; and (3) investigate exact realizability/minimum-fleet
+conditions for a prescribed requirement list. Do not expand the physical
+model or use experimental output as fixed reference data.

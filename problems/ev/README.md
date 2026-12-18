@@ -12,8 +12,10 @@ hours must stay together when the operator announces commands in blocks.
 Both calculations use a single O(n log(n+1)) sweep over n jobs.
 
 The [results and audit](results.md) describe the tests and scope. See
-also [prior work](literature.md) and the [log and next steps](research-log.md).
-No external acceptance, priority or independent review is claimed.
+the [adversarial proof audit](proof-audit.md), [structural exploration](structure.md),
+and [prior work](literature.md). The [log and next steps](research-log.md)
+record remaining work. No external acceptance, priority or independent
+review is claimed.
 
 ## Example
 

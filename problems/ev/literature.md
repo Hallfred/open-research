@@ -188,12 +188,17 @@ from exact command fulfillment. A full-text check remains outstanding.
 
 ### Algorithms and variable notice
 
-- [Online batching with variable lookahead](https://www.ort.shu.edu.cn/EN/10.15960/j.cnki.issn.1007-6093.2022.01.010)
-  already considers a changing length of preview. There the length
-  scales with observed processing times and reveals arriving jobs for
-  makespan minimization. Our [calendar](notice.md) fixes prefix lengths
-  before any command is seen and asks which lengths suffice for
-  universal feasibility.
+- [Wang, Li and Yu, “Online scheduling on single batch machine with
+  variable lookahead interval”](https://www.ort.shu.edu.cn/EN/10.15960/j.cnki.issn.1007-6093.2022.01.010),
+  Operations Research Transactions 26(1), 134–140 (2022), study jobs
+  arriving over time on an unbounded parallel-batch machine, with
+  lookahead length `Delta(t)=beta p_max(t)`, and minimize makespan.
+  Their information window changes with the processing times already
+  observed. Our [calendar](notice.md) is fixed before a profile is
+  chosen, announces a prefix of an already-defined aggregate command
+  sequence, and asks for universal exact feasibility of known jobs.
+  The abstract establishes this model distinction; it is not evidence
+  that no other scheduling result overlaps.
 - [Murhekar et al., SPAA 2025](https://doi.org/10.1145/3694906.3743338)
   use time-varying capacity as a parallelism limit with nonpreemptive
   profit maximization. We require preemptible jobs, an exact column
@@ -215,3 +220,192 @@ and sufficient prefix announcements for **each** common-start fleet.
 The calendar theorem is a consequence of the same pair construction,
 so any prior result locating the exact conflicting decision would also
 be particularly relevant. Priority remains unresolved.
+
+## Focused equivalence review · 18 December 2026
+
+The comparison below prioritizes exact information and quantifiers over
+shared terminology. Sources were checked in their original arXiv HTML or
+publisher abstract where noted. A failed search is not evidence of
+novelty.
+
+### Strongest direct overlap: Mo et al., Proposition 11
+
+The full [version 1 source, Section 5, Proposition 11](https://arxiv.org/html/1906.02904v1)
+defines a policy that sees the current supply but not future supplies and
+asks whether it can allocate every adequate profile. Its two jobs have
+deadlines and demands `(6,4)` and `(3,2)`, with common start at slot 1.
+The two adequate supply profiles are exactly
+
+    (1,2,0,1,1,1) and (1,2,2,1,0,0).
+
+Both have total supply six, equal to total demand. Although their model
+only requires allocated supply to be at most the available amount, every
+column is therefore filled in any feasible allocation for these
+profiles. The full allocations are unique and have different first
+columns. The profiles agree through slot 2. Thus Proposition 11 is the
+same two-job obstruction as the candidate's pair `(k,d)=(1,3)`: it
+establishes impossibility with zero preview, and its displayed profiles
+also rule out one future slot by direct inspection. The candidate formula
+returns a minimum fixed preview of 2 for this instance.
+
+This is not merely a generic causality precedent; it is exact instance
+overlap and the same two-profile proof idea. Its ambient
+multiple-arrival, multiple-deadline service model is broader, but the
+witness itself has a common start. Its conclusion is only that a fully
+causal policy need not exist. It does not quantify the minimum positive
+lookahead for each fleet, prove sufficiency at that threshold, or
+characterize which future commands must be announced. Its earlier
+duration-deadline conference treatment establishes adequacy by flow and
+discusses causal allocation, but the inspected
+[IFAC 2017 text](https://doi.org/10.1016/j.ifacol.2017.08.035) did not
+state this exact Proposition 11 witness.
+
+The proposition is in the public v1 of
+[*Market Implementation of Multiple-Arrival Multiple-Deadline
+Differentiated Energy Services*](https://arxiv.org/abs/1906.02904v1).
+The later v2/published revision does not contain the inspected causal
+section. That revision history does not remove v1 as prior public work.
+Do not claim the no-preview obstruction, this example, or its
+two-profile method as new.
+
+### Static constrained matrices: Brualdi–Dahl and descendants
+
+The relevant chapter is R. A. Brualdi and G. Dahl, “Constructing
+(0,1)-Matrices with Given Line Sums and Certain Fixed Zeros,” pp. 113–123,
+[DOI 10.1007/978-0-8176-4543-4_6](https://doi.org/10.1007/978-0-8176-4543-4_6).
+It is the closest foundational source for binary matrix completion with
+fixed forbidden entries. The bibliographic record and citation trail
+identify the subject, but the Springer chapter page returned HTTP 406 and
+the linked chapter PDF was not text-extracted in this review. No
+chapter-level theorem number or detailed implication is claimed.
+
+W. Chen, Y. Mo, L. Qiu and P. Varaiya,
+[*Constrained (0,1)-Matrix Completion with a Staircase of Fixed
+Zeros*](https://doi.org/10.1016/j.laa.2016.08.020), Theorem 4.1, gives a
+static feasibility characterization for prescribed row and column sums
+under a staircase zero pattern. Deadline eligibility is a nested
+special case of such a pattern. All margins are specified for the
+completion problem; there is no sequence of decisions required to be
+consistent as the column sums are progressively revealed.
+
+Y. Mo, W. Chen, S. Z. Khong and L. Qiu,
+[*A Structure-Tensor Approach to Integer Matrix Completion with
+Applications to Differentiated Energy Services*](https://arxiv.org/abs/1905.07532),
+Theorem 10, gives a necessary-and-sufficient static completion test for a
+binary matrix with fully specified row/column sums and a prescribed
+zero-pattern whose columns are piecewise constant (including nested
+deadline eligibility). The differentiated-energy application also
+treats adequacy of a complete supply vector. This supplies a static
+feasibility test for each individual continuation, not a single online
+allocation common to indistinguishable continuations. The paper's inputs
+already include all column margins, so it does not imply the preview
+threshold.
+
+The distinction is the quantifier order, not whether one can solve a
+matrix completion after seeing a complete profile:
+
+    for every feasible full profile, choose a schedule
+
+is a static existence statement. The candidate requires
+
+    choose one action from each observed prefix so that
+    every feasible continuation remains schedulable.
+
+The latter is an online policy/game condition. Static theorems are
+essential background and may help verify each tail, but do not by
+themselves establish this policy condition.
+
+The citation trail in the structure-tensor paper identifies the classical
+static line-sum sequence: Gale–Ryser for unrestricted binary matrices,
+Anstee's case with at most one fixed zero per column, triangular and
+fixed-corner zero patterns, and the authors' staircase-zero result.
+These are useful foundations for the offline completion problem. The
+Brualdi–Dahl chapter is part of this static fixed-zero lineage; because
+its text was inaccessible here, this pass does not attribute a more
+specific theorem or online implication to it.
+
+### Aggregate flexibility and disaggregation
+
+K. Mukhi, G. Loho and A. Abate,
+[*Exact Characterization of Aggregate Flexibility via Generalized
+Polymatroids*](https://arxiv.org/abs/2503.23458), characterize exact
+aggregate profile sets for a broad class of continuous device models.
+For charging-only EVs they recover an exact aggregate flexibility set;
+their Theorem 7 gives a vertex-based disaggregation for any complete
+aggregate profile in that set. The statement concerns decomposition of
+the supplied full profile into device profiles. It does not require the
+same irreversible device action for all full profiles sharing a revealed
+prefix, nor does it seek a minimum notice calendar. Its wider model
+(including continuous power and heterogeneous arrivals/departures) is
+not the binary exact-energy common-start model here.
+
+T. Li et al.,
+[*Learning-Based Predictive Control via Real-Time Aggregate
+Flexibility*](https://arxiv.org/abs/2012.11261), formulate a closed-loop
+online system: an operator sends actions to an aggregator, which sends
+real-time maximum-entropy flexibility feedback based on its state.
+Their objective is online control/optimization with feedback that
+summarizes feasible actions, including EV applications. This is a
+genuinely online information model, but it does not state the
+deterministic all-continuations exact-labeled-realization guarantee or
+the instancewise minimum prefix notice studied here. It should be
+compared as feedback-control work, not dismissed as merely offline
+aggregation.
+
+### Scheduling and online matching neighbors
+
+The scheduling translation is a unit-time preemptive single-machine
+feasibility problem: jobs and deadlines are known at time zero, while
+exact per-slot capacities are revealed through a fixed preview. Every
+offline-feasible capacity sequence must be used exactly and every job
+must finish. This differs from online-job-arrival scheduling, machine
+breakdown objectives that maximize throughput, and competitive-ratio
+formulations where some jobs may be rejected.
+
+As a concrete nearby preprint, Y. Feng et al.,
+[*Online Matching in Convex Bipartite Graphs*](https://arxiv.org/abs/2609.05057)
+(2026), know offline resources and receive interval-neighborhood
+requests online. They irrevocably match or reject each request and
+optimize competitive cardinality. Our matrix has known job rows and
+time-slot columns with evolving exact column degrees; every column
+degree must be realized and all row degrees met. The graph structure is
+related, but the request arrival and objective quantifiers differ.
+
+The 2022 variable-lookahead batch scheduling paper described above is
+another relevant model to screen because preview length is time-varying.
+Its online jobs arrive during scheduling and its lookahead length is
+derived from observed processing times; it does not specify an
+ex-ante calendar of aggregate command announcements.
+
+### Search scope, access limits and priority assessment
+
+This pass checked the original MAMD v1 causal section and its v2
+version trail; the 2016 staircase-zero source and its Theorem 4.1
+citation; the structure-tensor paper and Theorem 10; the Brualdi–Dahl
+bibliographic record; and primary-source formulations for aggregate
+flexibility, real-time feedback, variable-lookahead scheduling and
+interval online matching. Search terms included online bipartite degree
+sequence realization, progressive matrix margins, known-job scheduling
+with unknown machine availability, variable processor availability,
+universal disaggregation and causal allocation. OpenAlex/arXiv
+searches and citation-index results were incomplete and noisy; searches
+for an exact online-degree-sequence formulation did not surface a
+direct match. This does not establish that none exists.
+
+Access limitations: the Brualdi–Dahl chapter was not readable in this
+pass; the 2016 author PDF was not machine-extracted for a line-by-line
+theorem comparison; the 2025 storage paper was available only through
+its indexed abstract/introduction; and no exhaustive thesis, non-English,
+repository-history or forward-citation survey was completed. These
+limitations restrict the conclusions; they are not evidence of novelty.
+
+**Assessment:** the exact minimum-preview and calendar characterization
+remain potential contributions under the stated common-start model, but
+novelty and priority are unresolved. The closest direct precedent already
+contains the same sharp two-job obstruction and excludes both zero and
+one-slot preview for that instance. Classical matrix completion provides
+the static feasibility foundation, while newer aggregate methods address
+full-profile disaggregation and real-time feedback uses a different
+control objective. No source reviewed states the candidate's full
+necessary-and-sufficient instancewise notice rule; the present search
+does not justify a novelty claim.
