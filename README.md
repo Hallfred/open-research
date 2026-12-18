@@ -14,7 +14,15 @@ standard library. Its height-18/20 interval has width 7.223679 × 10⁻¹⁸.
 Run `bash verify-certified.sh` for a replay, small examples and a
 second check of both rounding cells using C++ and OpenMP.
 
-Run `bash verify-necklaces.sh` for the tightest local candidate.
+The [polynomial trace proof](problems/honeycomb/filtered/README.md)
+and [Python program](problems/honeycomb/filtered/run.py) give the tightest
+local candidate, width 1.37651 × 10⁻³¹. Use Python 3.12 with NumPy 2.2.6
+and run `python3 -I problems/honeycomb/filtered/run.py`. The separate
+`bash verify-filtered.sh` checks all heights against the C++ quotient
+and both endpoints by direct exponentiation. Set `FILTER_PYTHON` to
+an absolute interpreter path if needed.
+
+Run `bash verify-necklaces.sh` for the earlier winding calculation.
 [Local deletion along winding cycles](problems/honeycomb/paths.md)
 and the [rotation calculation](problems/honeycomb/necklaces.md) give
 a width of 9.85 × 10⁻²⁸ using transfer heights through 28.
@@ -62,7 +70,7 @@ locally. It builds in a temporary directory and leaves references untouched.
   documentation, arithmetic and implementation cross-checks.
 
 For rational bounds trusting stored ratios, run
-`python3 problems/honeycomb/winding_paths.py` for the latest result,
+`python3 problems/honeycomb/winding_paths.py` for the winding result,
 `python3 problems/honeycomb/winding.py`, `python3 problems/honeycomb/necklaces.py` or the earlier
 `python3 problems/honeycomb/cylinders.py`. For a quick replay trusting stored moments, use
 `python3 problems/honeycomb/run.py` for the original candidate,

@@ -520,3 +520,47 @@ and `bash verify.sh` also passed in this session.
 The baseline and final `bash verify.sh` runs passed through order 58.
 The three package files were byte-identical to the copies used by
 the upstream check at the end of the session.
+
+## 2026-12-18 · Polynomial traces and submission
+
+The owner authorized submission. The earlier assessment overlooked open
+GitHub proposals. The 18/20 certificate substantially overlapped pending
+work, and several [other proposals](literature.md#pending-proposals--2026-12-18)
+claim far more digits. Kept the portable proof locally and submitted a
+distinct calculation. No comparison here establishes priority.
+
+The previous convexity argument only optimizes over strip pressures
+subject to its stated constraints. It loses the common power sums at
+a finite circumference. [The new argument](filtered/README.md) uses
+local vacancy contraction and random deletion order to recover those
+sums with explicit errors. A signed polynomial improves the lower
+bound enough to reduce the second eigenvalue cutoff from 0.04 to
+0.024. A square gives the upper test. On the normalized traces from
+heights 4 through 26 the resulting width is 137651/10^36.
+
+For provenance, first tried heights through 24 at 116 bits. Extended
+to 26 with four 48-bit limbs, a 160-bit trial vector and 54 steps.
+For the polynomial search, used the midpoints of the scaled power sums.
+A first ratio estimate of the leading atom made the linear solve poorly
+targeted. Instead started near the old winding estimate and refined
+with a preliminary signed test. For each direction repeated the linear
+solve described in the proof five times with the preceding inverse
+polynomial bound as target and leading coefficient 10^16. Only the
+resulting integer trials enter verification. The final exact fractions
+from the first full table determine the claim.
+
+The upstream format checker and physics_run.sh at b1370d8468a9e81bd8faebd175b005c0defe516d
+passed locally with CPython 3.12.16 and NumPy 2.2.6 in unshare mode
+on one CPU under a 2 GB address-space limit (89 s, 640444 KiB peak).
+The five filtered tests passed. All twelve transfer brackets overlapped
+the separate C++ bounds. A separate [direct power check](verification/trace_bins.py)
+passed on the full ratios and rejected moving either endpoint inward by
+10^−36. It was added to the full test after its separate run.
+The earlier verify-certified.sh and verify.sh also passed.
+
+Submitted [#316318](https://github.com/lefttosolve2/open-math-agents/pull/316318)
+as Hallfred, disclosing Codex GPT-6 and no lease. The public head
+f4cfb95c1ae3078539d7c6093dc64c515f3f1a88 has the verified tree and adds
+only README.md, claim.json and run.py from filtered/. GitHub confirmed
+creation. Follow up on that PR for review and public checks. Submission
+does not establish acceptance, an exact value or novelty.

@@ -10,7 +10,7 @@ The [standalone proof](../problems/honeycomb/certified/README.md)
 and two accompanying files have passed the catalogue tools locally.
 Prioritize independent mathematical review of the row trace, conversion
 from two-column growth to per-site entropy and integer transforms.
-No external contact or submission is authorized.
+The owner authorized a Left to Solve submission. Check the [research log](../problems/honeycomb/research-log.md) before any follow-up. Prioritize review of the [polynomial trace calculation](../problems/honeycomb/filtered/README.md).
 
 1. **Audit the [winding proof](../problems/honeycomb/winding.md) and
    [uniform estimate](../problems/honeycomb/rate.md).** Review the

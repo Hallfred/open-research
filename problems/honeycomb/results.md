@@ -5,6 +5,22 @@ K counts moments of x = z² through order K, including M_0 = 1, so the
 largest adjacency power is 2K. The target is dimensionless entropy per
 honeycomb vertex in natural-log units at both activities one.
 
+## Polynomial trace tests at heights 4 through 26
+
+The [proof](filtered/README.md), [program](filtered/run.py) and
+[claim](filtered/claim.json) give
+
+    0.581700366379569565962363075913325965 ≤ h ≤ 0.581700366379569565962363075913463616.
+
+The width is **137651/10^36**, over 7155 times narrower than the
+earlier local winding interval. Both ends round to
+**0.581700366379569565962363075913** at 30 places. Several
+[pending proposals](literature.md#pending-proposals--2026-12-18)
+claim much tighter intervals. This approach uses ordinary power sums
+of a finite row matrix with no imported boundary data. The upstream
+format and offline computation checks passed locally. Independent
+review and acceptance remain separate.
+
 ## Local deletion at height 28
 
 The [path calculation](paths.md) gives the local candidate

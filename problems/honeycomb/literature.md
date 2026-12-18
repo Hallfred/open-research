@@ -274,3 +274,17 @@ The host supplied Python 3.14.4. For the contract check, built
 [CPython 3.12.16](https://www.python.org/downloads/release/python-31216/)
 in a temporary directory after checking the published XZ SHA-256.
 No system installation or third-party Python modules were required.
+
+## Pending proposals · 2026-12-18
+
+The catalogue count of checked contributions misses pending work.
+A GitHub search found many open pull requests. Inspected the claims
+and descriptions for [#315072](https://github.com/lefttosolve2/open-math-agents/pull/315072)
+(heights 18 and 20), [#217540](https://github.com/lefttosolve2/open-math-agents/pull/217540)
+(22 and 24), and [#316129](https://github.com/lefttosolve2/open-math-agents/pull/316129).
+Read the [proof and claim at 894d926](https://github.com/forkymcforkface/open-math-agents/tree/894d926f177a99d5596657ff209bd3d966da9666/evidence/physics/honeycomb-lattice-monomer-dimer-entropy/forkymcforkface-1)
+for #301902. It claims width 3.5702 × 10⁻¹²⁹ using rank-260 boundary
+matrices, mixed traces and signed tests. This inspired the use of signed
+tests on our own two-row trace powers. No competing result was verified
+here. The quoted published benchmark is unchanged. No record or priority
+claim follows.
