@@ -7,7 +7,13 @@ with both activities one.
 
 ## Reproduce locally
 
-Run `bash verify-cylinders.sh` for the tightest local candidate. The
+Run `bash verify-necklaces.sh` for the tightest local candidate.
+[Rotation symmetry and a finite-height error bound](problems/honeycomb/necklaces.md)
+give a width of 2.09149 × 10⁻²⁵ from cylinders through height 28.
+The full check took about 47 s locally with two OpenMP threads
+and 1.16 GiB peak memory. It requires GCC with OpenMP support.
+
+Run `bash verify-cylinders.sh` for the previous direct calculation. The
 [cylinder proof](problems/honeycomb/cylinders.md) bounds the bulk entropy
 directly from strips of heights 22 and 24. Two implementations check the
 same integer certificate in about 55 s total with 516 MiB peak memory.
@@ -33,8 +39,9 @@ locally. It builds in a temporary directory and leaves references untouched.
 - The [maintenance audit](problems/honeycomb/audit-report.md) records
   documentation, arithmetic and implementation cross-checks.
 
-For just the rational endpoint calculation trusting stored cylinder ratios,
-run `python3 problems/honeycomb/cylinders.py`. For a quick replay trusting stored moments, use
+For rational bounds trusting stored ratios, run
+`python3 problems/honeycomb/necklaces.py` or the earlier
+`python3 problems/honeycomb/cylinders.py`. For a quick replay trusting stored moments, use
 `python3 problems/honeycomb/run.py` for the original candidate,
 `python3 problems/honeycomb/radau.py` for the comparison through order 42,
 `python3 problems/honeycomb/extended.py` through order 48, or

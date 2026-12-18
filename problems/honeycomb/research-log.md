@@ -262,3 +262,49 @@ a quantitative convergence rate beyond the elementary inverse-height
 bound. Compare against other honeycomb transfer work before judging
 novelty. Keep larger runs separate pending a new arithmetic and memory
 budget. The local checks do not constitute external review or acceptance.
+
+## 2026-12-18 · Rotation classes and exponential bounds
+
+The user suggested diagnosing the width, testing symmetry and twists,
+and proving multi-height and convergence inequalities. Codex developed
+the [proof](necklaces.md), implemented the replay and ran the checks.
+The earlier cylinder and moment baselines passed before the new result
+was recorded. All existing references were preserved.
+
+- **Bottleneck resolved.** The ideal 22,24 height gap is at least
+  2.097326880 × 10^−21. Removing all ratio uncertainty recovers less
+  than 0.016% before display rounding. The next calculation therefore
+  prioritized height.
+- **Symmetry tested.** Rotation works through the horizontal and vertical
+  passes when the fixed word changes. Reflection of the exact column
+  does not justify identifying reflected entries of the scaled witness.
+  Masks 1 and 2 differ by one at H=8 after 40 steps. Long-direction
+  twists give the same infinite-length pressure by positivity, despite
+  changing finite counts. Short-direction twists remain open.
+- **Certificate provenance.** Ran the fixed 40-step recipe on all even
+  heights 4–24, tested against full Python vectors through 14, then used
+  the same recipe at 26 and 28. Stored the ten integer fields from each
+  run. A second implementation checks the final scaled column and both
+  ratio inequalities. The 114-bit input cap leaves exactly 14 bits for
+  a pass. The proof stops at H=28.
+- **Multi-height bound.** Derived the winding cutoff and geometric tail
+  before comparing integer increments k=0 through 39 in a scratch
+  calculation. Retained k=6,6,7 at H=24,26,28. The replay checks
+  feasibility at both extremes for the entire infinite sequence of
+  inequalities. This establishes optimality in that relaxation without
+  any search during verification. The [reference](expected-necklaces.txt)
+  came from the first rational replay. The direct strip comparison is
+  retained separately.
+- **Local evidence.** The new replay passed, as did the unchanged
+  `bash verify-cylinders.sh` and `bash verify.sh`. The strongest interval
+  shares a general identity with the moment programme but uses none of
+  its enumerated coefficients. See [results](results.md) for the widths.
+
+### Next session
+
+Audit the short winding argument and the fixed-word changes independently.
+Investigate whether one can bound the number or weight of paths with a
+winding segment to sharpen the polynomial tail. Fitting a decay rate
+would not justify such a bound. Compare with published cylinder work
+before assessing novelty. No larger run or external submission is planned
+without review.

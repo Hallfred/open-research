@@ -5,7 +5,29 @@ K counts moments of x = z² through order K, including M_0 = 1, so the
 largest adjacency power is 2K. The target is dimensionless entropy per
 honeycomb vertex in natural-log units at both activities one.
 
-## Direct cylinder bounds
+## Rotation classes and exponential error bound
+
+| Measured heights | Bound | Lower | Upper |
+|---|---|---:|---:|
+| 22, 24 | With error bound at 36 | 0.581700366379569565961655181874 | 0.581700366379569565962366123382 |
+| 24, 26 | With error bound at 38 | 0.581700366379569565962351063064 | 0.581700366379569565962363124377 |
+| 26, 28 | Direct | 0.581700366379569565962362456769 | 0.581700366379569565962363076737 |
+| **26, 28** | **With error bound at 42** | **0.581700366379569565962362867588** | **0.581700366379569565962363076737** |
+
+The [new argument](necklaces.md) reduces the previous 22,24 width
+by a factor of about 10,036 to **209149/10^30**. Both endpoints round
+to **0.581700366379569565962363** at 24 places. The direct result uses
+only transfer matrices. The stronger lower bound also uses the path-tree
+identity and a polynomial tail estimate. Neither uses enumerated moments.
+The largest computed height is 28. The bound at 42 follows analytically.
+
+Run `bash verify-necklaces.sh` to recompute the [ratios](necklace-ratios.txt)
+and check the [endpoints](expected-necklaces.txt). This took about 47 s
+and 1.16 GiB peak locally. The [quick calculation](necklaces.py) trusts
+the stored ratios. The implementation checks and the proof await independent
+review. The results give no separate verification of moments 49–58.
+
+## Earlier direct cylinder bounds
 
 | Heights | Lower | Upper |
 |---|---:|---:|

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/problems/honeycomb"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+export OMP_NUM_THREADS=2
+export NECKLACES="$tmp/necklaces"
+g++ -O3 -Wall -Wextra -std=c++20 -fopenmp verification/necklaces.cpp -o "$NECKLACES"
+python3 -m unittest verification.test_necklaces
+for h in {4..28..2}; do
+    "$NECKLACES" "$h"
+done > "$tmp/ratios"
+diff -u necklace-ratios.txt "$tmp/ratios"
+python3 necklaces.py | tee "$tmp/result"
+diff -u expected-necklaces.txt "$tmp/result"

@@ -2,14 +2,17 @@
 
 The [honeycomb audit](../problems/honeycomb/results.md) now covers
 orders through 42 by walks, 48 by log derivatives, and 58 by edge
-marginal inversion. A [separate cylinder calculation](../problems/honeycomb/cylinders.md)
-gives the tightest local candidate without moments.
+marginal inversion. The [cylinder calculation](../problems/honeycomb/cylinders.md)
+and [rotation quotient](../problems/honeycomb/necklaces.md) give a
+separate route without enumerated moments.
 
-1. **Review the cylinder bound.** Challenge the alternating-row transpose,
-   closure of the rotated trace and passage to the free limit. Compare
-   existing honeycomb transfer work before assessing priority. Investigate
-   a proof of the observed rapid convergence. Budget for memory and
-   revisit the integer bound before attempting any larger heights.
+1. **Review the cylinder bound.** Check the path lifting cutoff, the
+   exponential tail and the propagation of intermediate shifts in the
+   height-28 certificate. Compare existing transfer work before assessing
+   priority. Seek a sharper bound on winding contributions or additional
+   constraints beyond convexity and the present error bound. At height
+   30 the current integer proof fails and memory requirements rise.
+   Reassess both before any larger runs.
 2. **Challenge the moment extension.** Review the [attachment lemma](../problems/honeycomb/inverse.md)
    and the coefficientwise infinite-volume substitution. Verify orders
    49–58 by a distinct route. Keep earlier replays and compare every

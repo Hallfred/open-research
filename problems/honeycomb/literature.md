@@ -145,3 +145,28 @@ Searches for the longer entropy prefix and rigorous honeycomb transfer
 bounds found no tighter certified comparison in the material examined.
 The full extent of overlap with earlier transfer constructions remains
 open, including Le's work and Chung et al. No priority claim follows.
+
+## Symmetry and convergence · 2026-12-18
+
+- Revisited Friedland and Peled, [*Theory of Computation of Multidimensional
+  Entropy*](https://arxiv.org/pdf/math/0402009), §7, especially the orbit
+  construction and Proposition 7.1. Reducing a nonnegative transfer by
+  automorphisms is established. The [implementation here](necklaces.md)
+  changes the fixed word between three passes and keeps some duplicate
+  entries for periodic words.
+- Revisited [ACH](https://arxiv.org/pdf/1405.6740), §3.1, on using a
+  uniform polynomial approximation for the matching integral. Here we
+  cancel the common polynomial part between the cylinder and the bulk
+  by lifting paths. This needs no numerical evaluation of that part.
+- B. Marcus and R. Pavlov, [*Approximating entropy for a class of
+  ℤ² Markov random fields and pressure for a class of functions on ℤ²
+  shifts of finite type*](https://personal.math.ubc.ca/~marcus/pubs_electronic/Marcus_Pavlov_pub.pdf),
+  Ergodic Theory Dynam. Systems **33** (2013), 186–220. Examined the
+  introduction, especially pp. 188–189. Exponential convergence of
+  strip-pressure differences under appropriate hypotheses has precedent.
+  We do not invoke those hypotheses for honeycomb matchings. Equation
+  (1) in the rotation proof bounds the periodic pressure itself.
+
+A full review of finite-size bounds from polynomial approximation and
+of fast symmetry-reduced tensor transforms remains open. The material
+examined does not settle priority for either the bound or the algorithm.
