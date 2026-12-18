@@ -417,3 +417,20 @@ or novelty claim has been obtained.
   here. The argument depends on the earlier winding and contact proof.
   See [sources](literature.md) for precedents. Same-agent local replays
   do not establish independent review, novelty or acceptance.
+
+## 2026-12-18 · Full path sum replay
+
+The second [implementation](verification/path_audit.py) reproduced all
+nine monotone count and weight triples by reversed enumeration with
+reflected coordinates. It also matched the one-descent sums through t=19,
+the walk tables through length 192, both rational probabilities, the
+column pressure grid and the final interval. `bash verify-paths.sh`
+took about 37 s and 227392 KiB peak. It shares the proof and reads the
+stored ratio certificate. The reference and original producer are unchanged.
+
+For planning, the approximate contributions to the width in units of
+10^−30 are 335 from local monotone intervals, 385 from one descent,
+167 from remaining walks and 51 from late monotone cycles, before the
+pressure uncertainty, remainders and rounding. Thus improving the
+monotone recursion alone would leave most of the current uncertainty.
+The largest single term is the upper estimate on one descent.

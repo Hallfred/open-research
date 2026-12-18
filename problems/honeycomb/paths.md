@@ -131,8 +131,9 @@ The unrooted sum of 2B^L is N times the rooted sum of B^L. Hence
 
 ## One downward step
 
-Root at the unique downward edge, from (0,0) to (0,−1) in
-(column,row) coordinates. Four successive runs s,u,v,r traverse
+Use local coordinates centered at the top of the unique downward edge.
+This translates an odd-parity site to the origin. The downward edge
+goes from (0,0) to (0,−1) in these coordinates. Four successive runs s,u,v,r traverse
 the two exceptional rows. The downward edge occurs between u and v.
 The horizontal intervals, including endpoints, are
 
@@ -193,6 +194,48 @@ the uniform upper weight J^max(0,2H−2t) W^(2H) B^(2t).
 deletions with explicit torus coordinates, full history and finer
 rounding. They enumerate simple one-descent cycles directly at height
 six and compare the filter with unpacked counts tracking visited sites
-at height four. They do not independently reproduce the full weighted
-sum. The [stored endpoints](expected-paths.txt) are from the initial
+at height four. The [stored endpoints](expected-paths.txt) are from the initial
 fixed-parameter replay. See [results](results.md) for status.
+
+## Second implementation of the path calculation
+
+Run `bash verify-paths.sh` for [a separate reconstruction](verification/path_audit.py).
+It reads the stored height-28 pressure certificate. Run
+`bash verify-necklaces.sh` to regenerate that input.
+
+- Build words from the last run back to the first, requiring a negative
+  first run. Under reflection the two known deleted columns across the
+  seam are now the starting column and its left neighbor. When prepending
+  run i, settle the weight of run i+3. Its three predecessors are now
+  known, and closure places the origin relative to that row at the sum
+  of all runs from i+3 onward. Earlier states merge only when the remaining
+  displacement, budget used and three pending runs agree. Settle the
+  first three rows after closing. This gives exactly the original
+  deletion order within each weight, despite the reverse enumeration.
+- The [grid recursion](verification/row_grid.cpp) marks and restores
+  coordinates directly. Three previous runs span at most 19 columns,
+  the origin is at most 44 columns away, and the search from a site
+  of the current run extends at most 11 steps. Vertical distance seven
+  is unreachable. The grid covers ±64 columns and ±12 rows. Four times
+  the fixed scale and its square plus four scales fit in 32 and 64
+  unsigned bits respectively. Python handles the products over sites.
+- For each of the two-row blocks trace the four signed runs. The four
+  indices i<j<k<m chosen in 0,…,19 encode extra pairs i, j−i−1,
+  k−j−1 and m−k−1. Check the cardinality of the vertex set and count
+  all induced edges less the 2m+3 traversed edges. Count regular runs
+  by prepending one signed length at a time.
+- Filter walks by forbidden direction strings. The rotations of URRDLL
+  and ULLDRR traverse every oriented elementary hexagon, where U, R,
+  D, L denote up, right, down, left. Also exclude immediate reversals.
+  The longest suffix that is a proper prefix of a forbidden string
+  determines all future exclusions. Pack heights −96,…,96 in base
+  2^192, with at most 2^191 walks. Vertical steps cannot be consecutive.
+- Reconstruct the pressure grid by bisection using the exponential
+  series through degree 120 and twice the first omitted term as a tail
+  bound (the argument is between 16 and 17). Convert whole-torus log
+  counts to per-vertex bounds at the end. Compare the class sums,
+  both full rational probability bounds and the pressure grid before
+  comparing the rounded interval.
+
+This checks two implementations of the same inequalities. It inherits
+the assumptions of the contact estimate, root counting and double cover.

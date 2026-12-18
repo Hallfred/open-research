@@ -9,9 +9,8 @@ separate route without enumerated moments.
 1. **Audit the [winding proof](../problems/honeycomb/winding.md) and
    [uniform estimate](../problems/honeycomb/rate.md).** Review the
    conditional monomer estimates, root multiplicities, horizontal sign
-   bound and extraction of the vertical generating function. Replicate
-   the [weighted sum](../problems/honeycomb/paths.md) by a separate
-   implementation. Scrutinize the [rate identity](../problems/honeycomb/bridges.md),
+   bound and extraction of the vertical generating function. The [weighted sum](../problems/honeycomb/paths.md)
+   now has two local implementations. Scrutinize the [rate identity](../problems/honeycomb/bridges.md),
    especially the cut selection, the comparison of vacancy weights across
    volumes and summability of the path tails. Seek an upper bound closer
    to the new lower bound from reflection. Compare prior

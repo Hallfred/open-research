@@ -13,6 +13,8 @@ and the [rotation calculation](problems/honeycomb/necklaces.md) give
 a width of 9.85 × 10⁻²⁸ using transfer heights through 28.
 The full check took about 62 s locally with two OpenMP threads
 and 1.16 GiB peak memory. It requires GCC with OpenMP support.
+Run `bash verify-paths.sh` for a second implementation of the full
+weighted sum using the stored height-28 ratios.
 
 The [two-sided finite-height estimate](problems/honeycomb/rate.md)
 covers every even height from 28 onward. Check its rational constants

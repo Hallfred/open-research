@@ -22,8 +22,10 @@ Run `bash verify-necklaces.sh` to recompute the pressures, the
 below. The total was about 62 s and 1.16 GiB peak locally.
 `python3 problems/honeycomb/winding_paths.py` trusts the stored ratios.
 The [tests](verification/test_winding_paths.py) check the main steps
-separately. Independent review and replication of the full sum remain
-open.
+separately. The [second implementation](verification/path_audit.py)
+matched both rational winding probabilities before rounding. Run
+`bash verify-paths.sh` using the stored ratios (37 s and 223 MiB locally).
+Independent review remains open.
 
 ## All even heights H ≥ 28
 
