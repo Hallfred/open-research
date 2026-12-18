@@ -80,7 +80,7 @@ response to the user's research brief. Prior authorship is unverified.
 - **Open.** Priority for these coefficients and bounds, a distinct route to
   K>32, and sharper constraints specific to the honeycomb measure.
 
-## Next session
+## Follow-up proposed after the first session
 
 First scrutinise the connected-support cutoff and phase averaging with
 fresh eyes. For K>32 investigate caching path subtrees by the forbidden
@@ -91,3 +91,15 @@ An upper bound needs a proved domination of all paths. The growth rate
 alone is insufficient justification. Before increasing K past 42 replace
 the modular lifting bound, estimate memory and time, and plan checkpointed
 per-box jobs. See the literature file for outstanding priority checks.
+
+## 2026-12-18 · Cached walk replication
+
+The working tree now had usable Git metadata at 2a93187 and started clean.
+The baseline replay passed again. Caching by the two reachable vertex
+masks in the ancestor-deleted lattice reproduced all entries through
+K=36 in 2.48 s and K=42 in 91.81 s (about 88 MB, one process, GCC -O3).
+Thus a mathematically distinct route now covers M_33 through M_42 too.
+The proof explains the key and a stronger integer bound. An extra cache
+at remaining depth 8 took 2.21 s versus 2.47 s at K=36 with about 17 MB
+extra in an instrumented trial. Retained the simpler two-cache version.
+Use the optional full check locally to avoid relying on CI runner speed.

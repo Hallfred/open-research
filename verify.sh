@@ -23,3 +23,11 @@ python3 -m unittest verification.test_audit
 g++ -O3 -std=c++20 verification/symmetric_walks.cpp -o "$tmp/symmetric"
 "$tmp/symmetric" > "$tmp/walks.txt"
 head -n 33 "$tmp/finite.txt" | diff -u - "$tmp/walks.txt"
+
+# The complete depth-42 walk check is slower on a single core.
+walk_order=${WALK_ORDER:-36}
+case "$walk_order" in 36|42) ;; *) echo "Use WALK_ORDER=36 or 42" >&2; exit 1 ;; esac
+g++ -O3 -std=c++20 -DORDER="$walk_order" verification/cached_walks.cpp -o "$tmp/cached"
+"$tmp/cached" > "$tmp/cached.txt"
+head -n "$((walk_order+1))" "$tmp/finite.txt" | diff -u - "$tmp/cached.txt"
+echo "Cached walk audit passed through order $walk_order"

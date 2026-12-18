@@ -40,13 +40,14 @@ the same command. The default checks cover the following calculations.
    [small cases](verification/test_audit.py) including edge-subset counts,
    both phases, a known three-atom measure and invalid inputs.
 5. A [symmetry-reduced walk count](verification/symmetric_walks.cpp)
-   through K = 32, including four coefficients of the extension.
+   through K = 32 and a [cached walk count](verification/cached_walks.cpp)
+   through K = 36. Run `WALK_ORDER=42 bash verify.sh` for the full check.
 
 For the full second implementation run
 `python3 problems/honeycomb/verification/packed.py 42` (about 97 s locally).
 It agreed on all 43 integers. The two box implementations share the
-connected-support argument. Only through K = 32 is there also a
-mathematically distinct walk enumeration. Both endpoint implementations
+connected-support argument. The cached walk enumeration agreed through K = 42 in a separate run
+(92 s for the count), independent of both box expansions. Both endpoint implementations
 share the matching-measure identity and interpolation sign theorem.
 
 The appended integers came from compiling `verification/rectangles.cpp`

@@ -144,6 +144,44 @@ the prefix are caught by the visited array. Each coordinate stays within
 each child series is read. The earlier integer argument applies with
 3^64 < 2^128, including multiplicities.
 
+### Reachable regions through K = 42
+
+[cached_walks.cpp](verification/cached_walks.cpp) retains the symmetry
+and excursion recurrence above, with a bounded cache when R = 10 or 6
+steps remain. These cuts occur on layer 0 for the even orders used.
+Fix the tip at the origin by translating on that layer. Delete **all**
+strict ancestors, then take the vertices reachable from the tip within
+R steps. The induced subgraph on this set determines the truncated
+descendant tree. Every admissible extension stays inside by its own
+prefix distances. Conversely any simple extension in this induced graph
+avoids all ancestors. Lattice adjacency is fixed by the coordinates.
+The reached set therefore suffices as a cache key even if two prefixes
+block different sites outside it. Storing only the most recent R steps
+of the prefix would lack this justification.
+
+The implementation encodes (a,b) by 64a+b and stores the layer separately.
+Each coordinate changes by at most K/2 ≤ 21 in either direction, so the
+offset 32 keeps both in [0,63]. Differences used in the lookup also have
+magnitude at most 21 in each coordinate since both sites lie on one path.
+There is no alias between different offsets. In local coordinates each
+axis lies in [−R/2,R/2] throughout R steps. Pack this square in row order,
+one mask per layer. At even distances through R−2 neither coordinate can
+exceed R/2−1, so left shifts by 1 and R+1 add one to b and a respectively
+without crossing the boundary. At odd distances through R−1 neither
+coordinate can fall below 1−R/2, so the right shifts are safe as well.
+The third direction keeps both coordinates. Alternating dilation with
+the appropriate forbidden sites removed gives exactly the two reachable
+sets. Each mask uses at most 121 bits.
+
+The two caches compare both full masks at their respective fixed R.
+Empty entries have no root bit. Hash collisions only replace entries.
+At every node the descendant tree has maximum degree three, so the
+adjacency norm estimate above gives at most 8^k returns at order k,
+including in each subtree. Thus cached values fit in 32 bits through
+k=10. The child sums fit in 3·8^41, and each nonnegative convolution
+term and partial sum is bounded by the complete count ≤ 8^42 = 2^126.
+The earlier 3^(2K) bound alone would no longer suffice.
+
 ## Extracting moments from rectangles
 
 This is an application of the [finite-lattice method](literature.md).
