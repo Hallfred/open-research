@@ -13,8 +13,9 @@ schedule. The [candidate proof](problems/ev/proof.md) reduces this to
 pairs of cars when all are connected from the start. The
 [variable notice result](problems/ev/notice.md) gives the latest time
 to announce each command and the finest feasible announcement blocks.
-See the [proof audit](problems/ev/proof-audit.md) and
-[structural exploration](problems/ev/structure.md) for the current review.
+The [inverse problem](problems/ev/inverse.md) asks which calendars arise
+and how few cars can require them. See the [proof audit](problems/ev/proof-audit.md)
+and [structural exploration](problems/ev/structure.md) for background.
 Run `bash verify-ev.sh` for the game, dispatcher and witness checks.
 See the [research survey](discovery/README.md) for the original motivation.
 

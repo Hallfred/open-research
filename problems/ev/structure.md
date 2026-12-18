@@ -2,6 +2,11 @@
 
 Exploratory result · 18 December 2026
 
+**Update · 19 December 2026.** The [inverse analysis](inverse.md) now
+gives a candidate proof of the two-entry conjecture and a broader
+classification that includes the five-job example below. The original
+search and its hypotheses are preserved here.
+
 This note keeps the original model: `n` nonempty jobs `(D,e)` with
 `1<=e<=D`, all available from slot 1, unit binary charging, exact energy,
 and horizon `T=max D`. The results below are consequences of the candidate
@@ -213,7 +218,7 @@ through T=9, and no two-entry counterexample through T=16. These are
 bounded searches, not global minimality claims about other list lengths
 or horizons.
 
-## Open structural questions
+## Structural questions after the first search · 18 December 2026
 
 - Characterize exactly which increasing requirement lists are realizable;
   the enumeration identifies small missing lists but does not yet yield

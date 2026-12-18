@@ -389,3 +389,84 @@ mathematical review. The length-two three-job claim and any global
 minimum-fleet characterization remain conjectural. No literature or
 novelty claim was added; the EV scheduling theorem's independent review,
 novelty, priority and external acceptance remain unresolved.
+
+## Inverting the notice rule · 19 December 2026
+
+The user requested continuation after the handoff. Codex started at
+4ebba7b on a clean main branch. Replayed all 13 EV tests, the inverse
+witness search, the original structure enumeration and the separate
+repository verification before editing. The horizon is always the last
+actual deadline. The arrival, binary power and exact-energy assumptions
+are unchanged.
+
+### Derivations and failed shortcuts
+
+- **Two entries advanced to a candidate theorem.** A retained (k,d)
+  with k ≥ 2 constrains every eligible later row, including both
+  endpoints of a later witness when the gap permits. Bounding the sum
+  of the two thresholds gives a necessary inequality. Two explicit
+  three-row fleets and removal of an initial slot-1 decision give
+  sufficiency. See [inverse.md](inverse.md).
+- **Pairwise compatibility fails.** Exploratory screening found
+  (2,4),(3,6),(5,7) among the lists that pass all subpair checks yet
+  fail the witness search at T = 9. A demand case split now excludes
+  this triple for every horizon. This rules out a characterization by
+  the two-entry condition alone.
+- **A class of arbitrary lengths.** For k > d−k, one of the two
+  thresholds excludes interior partners altogether in that orientation.
+  The remaining partners occupy at most two consecutive deadlines.
+  This yields a minimum construction and subsumes the earlier extremal
+  propagation result. A later demand-one job cannot be used as an
+  interior partner. The separate treatment of d+1 avoids applying the
+  two-slot gap assumption too early.
+- **Horizon effects.** The handoff's five-job example needs six jobs
+  from T = 11 onward. Feasibility alone transfers both ways between
+  admissible horizons by splitting a shared witness if needed.
+  This does not establish monotonicity of the minimum. A separate
+  argument proves stabilization by 2L+1 for last retained deadline L.
+- **General lists.** The [symbolic experiment](symbolic.md) labels
+  early witnesses, branches on violated inequalities and projects
+  integer bounds. A binary fallback avoids rounding a real interval
+  with two fractional endpoints as though it contained an integer.
+  Complexity is polynomial in horizon bit length for fixed q.
+  Growth in q limits practical use. The algorithm remains separate
+  from replay.
+
+### Local evidence and priority
+
+- `bash verify-ev.sh` passed 16 tests (3.05 s, 84,992 KiB peak).
+  The [coverage record](results.md#inverse-results--19-december-2026)
+  includes the three-job demand enumeration. All README examples ran.
+  `bash verify.sh` passed again (109.68 s, 284,444 KiB peak).
+  No reference outputs changed.
+- From this directory `python3 -B -m experiments.check_inverse` took
+  10.41 s and 16,076 KiB on one run. It reproduced all 4,352 closed
+  cases and 480 symbolic comparisons with the prior witness search.
+  Its 600 arithmetic systems use seed 7351. All test instances and
+  schedules are regenerated from the documented domains.
+- For the targets (2,4),(3,6),(5,7) and (3,5),(5,7),(7,8), and
+  separately (2,5),(3,7),(5,8) and (2,5),(3,7),(4,8), ran
+  `experiments.symbolic.realize` at L+2, L+3, 2L+1 and 10⁴⁰.
+  Respectively the searches returned no fleet at any horizon,
+  sizes (5,6,6,6), (5,6,6,6) and (4,4,4,4). Forward requirements
+  and exact horizon checked for each witness. These are exploratory
+  results. The first two targets also have direct proofs.
+- Corrected the scheduling translation to variable parallel capacity
+  with at most one processor per job per slot. A
+  [targeted literature screen](literature.md#inverse-problem-and-algorithms)
+  covers aggregate flexibility, inverse modeling and the algorithmic
+  ingredients. No independent mathematical review, external acceptance,
+  novelty or priority is claimed.
+
+### Next steps
+
+1. Audit the sufficiency constructions, the adjacent-deadline case,
+   horizon transformations and symbolic branch completeness alongside
+   the original scheduling proof. No external contact without permission.
+2. Investigate the remaining boundary k = d−k after slot-1 removal.
+   Both orientations of later partners may survive. Look for a
+   classification of triples and additional forbidden sublists.
+3. Determine the largest possible minimum fleet for q entries and
+   whether it can decrease with T. The known q+3 examples give a
+   lower bound for q ≥ 3 by extending the constant-lead segment
+   before the final drop. Compare with the general 2q+1 bound.

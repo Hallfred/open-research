@@ -119,9 +119,9 @@ audited for the specific Proposition 11 result.
 - [Li et al.](https://arxiv.org/abs/2012.11261) study real-time aggregate
   flexibility feedback for online control, not exact per-car realization
   of every prescribed integer column sum by a guaranteed policy.
-- In the scheduling translation, all unit-work jobs and deadlines are
-  known at time zero; only the per-slot machine capacity is revealed, with
-  fixed lookahead. Every feasible capacity sequence must be used exactly
+- In the scheduling translation, job sizes and deadlines are known
+  at time zero. Available parallel capacity is revealed with fixed
+  lookahead. Every feasible capacity sequence must be used exactly
   and every job completed. General online hard-deadline scheduling,
   [machine-breakdown scheduling](https://doi.org/10.1016/S0166-218X(00)00266-3),
   semi-online matching (for example
@@ -354,9 +354,10 @@ aggregation.
 
 ### Scheduling and online matching neighbors
 
-The scheduling translation is a unit-time preemptive single-machine
-feasibility problem: jobs and deadlines are known at time zero, while
-exact per-slot capacities are revealed through a fixed preview. Every
+In scheduling terms, a job needs e units of processing by its deadline
+and may use at most one processor per slot. Jobs can be preempted at
+slot boundaries. All jobs are known at time zero. The available
+number of parallel processors is revealed through a fixed preview. Every
 offline-feasible capacity sequence must be used exactly and every job
 must finish. This differs from online-job-arrival scheduling, machine
 breakdown objectives that maximize throughput, and competitive-ratio
@@ -409,3 +410,39 @@ full-profile disaggregation and real-time feedback uses a different
 control objective. No source reviewed states the candidate's full
 necessary-and-sufficient instancewise notice rule; the present search
 does not justify a novelty claim.
+
+## Inverse problem and algorithms
+
+Follow-up · 19 December 2026. The new question prescribes the least
+information needed for every feasible command stream and asks for a
+smallest fleet attaining exactly that requirement. Several adjacent
+uses of inverse modeling have different inputs.
+
+- [An Exact Characterisation of Flexibility in Populations of Electric
+  Vehicles](https://arxiv.org/abs/2306.16824) describes aggregate
+  flexibility and dispatch from an aggregate signal. Our inverse input
+  contains no aggregate power or feasible trajectory set.
+- [Forecasting the price-response of a pool of buildings via homothetic
+  inverse optimization](https://www.sciencedirect.com/science/article/pii/S0306261921002944)
+  estimates aggregate response for forecasting. Here the rows are
+  constructed to realize a specified announcement rule.
+
+This was a targeted web and preprint screen at abstract level. Queries
+combined minimum fleet, inverse optimization, aggregate flexibility,
+EV parameter identification, causal allocation, lookahead and
+duration-deadline services. No equivalent inverse theorem was located
+in this pass. The terminology is broad. Searching scheduling and
+combinatorial realization problems by the equivalent inequalities
+remains worthwhile. The coverage limits of the earlier review apply.
+
+The [symbolic experiment](symbolic.md) uses established techniques.
+[Pugh, The Omega Test](https://www.cmi.ac.in/~madhavan/courses/theorem-proving-2014/reading/Pugh-OmegaTest-SuperComputing91.pdf)
+describes integer projection and rounding. We use only the direct
+elimination case with unit coefficients on one side.
+[Wolper and Boigelot, An Automata-Theoretic Approach to Presburger
+Arithmetic Constraints](https://orbi.uliege.be/bitstream/2268/74877/1/WB95.pdf)
+provide background on finite automata for binary representations of
+integer vectors. We give the transition and state bound for our
+bounded nonnegative systems explicitly. Any potential contribution
+lies in the inverse scheduling problem, its structural restrictions
+and their use in the formulation. Priority is unresolved.

@@ -17,6 +17,35 @@ and [prior work](literature.md). The [log and next steps](research-log.md)
 record remaining work. No external acceptance, priority or independent
 review is claimed.
 
+## Which fleets require a given calendar?
+
+The [inverse results](inverse.md) give a complete rule for two entries
+and for certain lists of arbitrary length. For example, run this from
+the repository root.
+
+```bash
+python3 -B - <<'PY'
+from problems.ev.inverse import minimum_fleet
+from problems.ev.preview import requirements
+
+events = ((3, 5), (5, 7), (7, 8))
+for horizon in (10, 11):
+    jobs = minimum_fleet(events, horizon)
+    assert requirements(jobs) == events
+    print(horizon, len(jobs), jobs)
+PY
+```
+
+The minimum rises from five to six cars. The horizon is the last
+actual deadline. Jobs use (deadline, demand) in hours and kWh.
+`minimum_fleet` returns `None` for a proved impossibility in its domain
+and raises `NotImplementedError` for uncovered lists. The
+[symbolic solver](symbolic.md) covers general lists at a computational
+cost that grows rapidly with list length. Run
+`python3 -B -m experiments.symbolic` and
+`python3 -B -m experiments.check_inverse` from `problems/ev` for the
+exploratory examples and comparisons. Neither runs during replay.
+
 ## Example
 
 Two cars require 1 kWh by hour 2 and 2 kWh by hour 4. Each charges at

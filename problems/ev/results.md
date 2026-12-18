@@ -175,3 +175,49 @@ time unit per decision. Zero padding supplies no new information. This
 justifies the recursion without using any exchange argument or the pair
 formula. It can require exponentially many states. Keep replay caps
 small and run larger stress tests separately.
+
+## Inverse results · 19 December 2026
+
+These are local candidate derivations conditional on the forward
+pair rule. T is the exact last deadline and the input is the list of
+irredundant requirements, with k and d both strictly increasing.
+
+- **Two entries.** For (k,d),(l,D), put s = d−k and t = D−l.
+  Within the coordinate bounds the list is realizable exactly when
+  k = 1, t ≤ s or l ≤ s+1. Every realizable pair needs exactly three
+  jobs. This [condition](inverse.md#complete-two-entry-classification)
+  is necessary for every subpair. The triple (2,4),(3,6),(5,7)
+  passes all three pair checks and is impossible at every horizon.
+- **Longer lists.** A leading slot-1 requirement can be removed at
+  a cost of one row when the suffix is nonempty. For lists starting
+  at k > d−k, the [lead restrictions](inverse.md#arbitrary-lengths-when-the-first-decision-exceeds-its-lead)
+  give a linear-time test and minimum construction with q+1, q+2 or
+  q+3 rows for q entries. For (3,5),(5,7),(7,8) the minimum is five
+  at T = 10 and six for T ≥ 11.
+- **General lists.** For last listed deadline L, existence is
+  [independent of the horizon](inverse.md#changing-the-exact-horizon-for-a-general-list)
+  once T ≥ L+2. Minimum size stabilizes by 2L+1. The
+  [symbolic method](symbolic.md) gives an exact search with polynomial
+  bit cost for fixed list length. A general closed form is open here.
+
+### Local checks
+
+The [three inverse tests](verification/test_inverse.py) bring
+`bash verify-ev.sh` to 16 tests. For every two-entry target at each
+exact horizon 5 through 12, direct enumeration of the possible
+three-job demands found 1,060 realizable targets out of 1,254. All
+agreed with the classification. Infeasibility with more rows uses
+the proof. Further checks cover adjacent deadlines, strict final
+drops, unsupported lists and large integer deadlines.
+
+The [separate experiment](experiments/check_inverse.py) compared
+with the handoff's [witness enumerator](experiments/inverse_lists.py)
+on all 4,352 lists covered by the closed formulas at horizons 4 through
+11, and all 480 lists of length at most three at horizons 4 through 9
+for the symbolic method. The domains overlap. The availability of a
+solution and the minimum size agreed throughout. The forward sweep
+checked each returned fleet. Both arithmetic paths also agreed with
+direct box enumeration on 600 seeded systems of one to three variables.
+These tests concern inversion of the pair rule. They inherit its
+mathematical assumptions and do not independently establish the
+charging theorem.

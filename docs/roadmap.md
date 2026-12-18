@@ -7,6 +7,10 @@ solution for a common start. The first adversarial review led to a
 more explicit [proof](../problems/ev/proof.md) and a proposed
 [least notice calendar](../problems/ev/notice.md). Prioritize independent
 review of the filler lemma, decision timing and the flow argument.
+For the [inverse problem](../problems/ev/inverse.md), check the forced
+partner deadlines and determine the sharp minimum-size bound for
+longer lists outside the closed cases. Use the [symbolic experiment](../problems/ev/symbolic.md)
+to look for small examples.
 See the [EV research log](../problems/ev/research-log.md)
 for priorities and the [literature comparison](../problems/ev/literature.md)
 for the earlier two-load example.
