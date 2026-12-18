@@ -81,3 +81,54 @@ has been too short for an ambiguous demand difference to arise.
    arrival times. An arriving job may be unavailable for the earlier
    slot in a proposed exchange. The present proof gives no extension
    to that case. Consult the owner before starting a new direction.
+
+## Adversarial desk review · 18 December 2026
+
+The reviewing assistant found no definite counterexample or fatal gap in
+the proposed theorem. This was a same-session AI desk review, not an
+independent external review. `bash verify-ev.sh` passed all six tests:
+5,497 fleet/game cases and 33,678 fleet/profile replays. These are local
+checks of finite cases, not proof of the all-fleet claim.
+
+The upper-bound argument survives the main quantifier challenge provided
+its invariant is read continuation-by-continuation: each provisional
+visible-row plan depends only on the current preview, while a different
+offline completion may witness feasibility for each hidden tail. The
+row-swap argument is valid because all rows left after removing the
+earliest deadline are eligible in every column being exchanged. For
+unseen optional rows, an ambiguous residual difference
+`1 <= B-A <= r-1` would require `t-1 >= m`; with
+`L >= d-1-m`, this gives `t+L >= d`, contradicting that the early
+deadline is outside the preview. Outside that band, the stated
+two-row exchanges preserve both column sums and row eligibility.
+
+The lower-bound construction's most delicate point is the filler rows.
+For a filler job with deadline `D`, write
+`u=|U∩[1,D]|`, `q_s=|V_s∩[1,D]|`, and
+`v=max(q_0,q_1)`. Its two tight-set capacities have maximum
+`min(e,u+v)`. Ordering its eligible `U` slots first, then all eligible
+`V_s` slots before the other `v-q_s` hidden slots, makes it attain that
+capacity. If it reaches the final increasing block, its eligible `P`
+slots occur first there, so its use of `P` is
+`min(k,D,max(0,e-u-v))`, exactly its term in equation (2). The
+pre-`d` parts of the two filler schedules agree because the hidden
+blocks differ only at slots `>=d` and have equal length. Together with
+the selected pair's `A+B+1` units on `P` against pair capacity `A+B`,
+this yields the required one-unit contradiction.
+
+Before calling the argument independently reviewed, ask a second
+mathematician to formalize that filler-order lemma and check all boundary
+identities (`k+h<=d`, `V_1⊆[1,H]`, and the cases where either of `A,B`
+is zero). The proof text currently gives the right ingredients but
+compresses these verifications. Then separately challenge the
+continuation invariant and the visibility timing at slot `k`; finite
+replay does not substitute for either audit.
+
+The novelty review found a stronger prior instance than a generic
+zero-notice obstruction: Mo et al. v1 Proposition 11 gives the same
+two-job fleet `(3,2),(6,4)` and two aggregate profiles that agree for
+two slots while their unique first allocations differ. The proposed
+formula returns 2 for it. This rules out claiming that example,
+causality failure, or two-profile idea as new, but does not state the
+general minimum-preview theorem. See the expanded version and citation
+assessment in [literature.md](literature.md). Priority remains unresolved.
