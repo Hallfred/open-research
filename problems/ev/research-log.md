@@ -303,3 +303,89 @@ Brualdi-Dahl and online degree-sequence citation trail when full text is
 accessible; and (3) investigate exact realizability/minimum-fleet
 conditions for a prescribed requirement list. Do not expand the physical
 model or use experimental output as fixed reference data.
+
+## Extremal propagation and inverse lists · 18 December 2026
+
+Started from `add773d` with only the untracked exploratory
+`experiments/inverse_lists.py` present. Reproduced `bash verify-ev.sh`
+(13 tests and its game/calendar/profile checks) and `bash verify.sh`
+before the documentation and explorer changes below. No reference output
+or production behavior was changed.
+
+### Propagation
+
+- Proved the propagation claim in [structure.md](structure.md), keeping
+  the pair-eligibility bounds explicit. The extremal witness for
+  `(d-1,d)` has one of two complementary forms; charging/idling
+  complementation reduces to early demand 1 and late demand `H-2`.
+  Pairing that early job with every later deadline restricts each later
+  demand to `{1,E-2,E-1,E}`. A witness for a later retained requirement
+  must then use late demand `H-2`; its early demand can only be 1,
+  `D-2`, or `D-1`. The last two would create an event at D dominating
+  the extremal first requirement, leaving only demand 1 and decision
+  index `D-1`.
+- The adjacent deadline `D=d+1` follows separately from strict increase
+  of both retained coordinates: its decision index must be d.
+- A first attempted strengthening claimed that no later requirement was
+  possible for `d>=4`. This was an eligibility error: a late demand-one
+  job does not form a positive pair. The fleet `(4,1),(6,1),(8,6)` has
+  retained list `((3,4),(5,6))`, which is consistent with the stated
+  theorem and disproves that stronger claim.
+- An independent demand-coordinate enumeration checked 455,039 fleets
+  with two to four jobs through horizon 10. It found 1,862 later
+  retained requirements after an extremal first entry; every one had
+  decision index `D-1`. This is bounded computational evidence, not the
+  proof or an independent mathematical review.
+
+### Compression, prescribed pairs and a counterexample
+
+- Proved the `2q+1` compression bound by retaining one witness pair per
+  retained requirement and adding an inert full horizon job if needed.
+  The proof explicitly preserves every dominator, so deleting rows
+  cannot expose a previously dominated raw event as a new retained
+  requirement.
+- The inverse solver enumerates witness pairs in idle coordinates and
+  prunes partial unions only when they generate an event not dominated
+  by the target. For a two-entry list this gives an exact finite
+  witness-option criterion with at most five rows, recorded in
+  [structure.md](structure.md). The criterion is not yet a simple
+  closed set of inequalities.
+- The exact search found no two-entry list needing more than three jobs
+  through `T=16`. This supports, but does not prove, universal
+  three-job realizability. Exhaustive comparison also agreed for all
+  abstract candidate lists at `T=9` up to four jobs and `T=10` up to
+  three jobs: respectively 302 candidates/249 realized lists and 225
+  candidates/198 realized lists.
+- The proposed `q+1` bound is false for three-entry lists. At `T=10`,
+  the fleet `(5,4),(7,6),(8,7),(9,3),(10,2)` has retained list
+  `((3,5),(5,7),(7,8))`. A four-row fleet would have to use deadlines
+  5, 7, 8 and 10; the idle-coordinate case split in `structure.md`
+  shows that its minimum event at deadline 5 can only be 1 or 2, never
+  the required 3. Thus this list has minimum fleet size five, strictly
+  above `q+1=4`.
+- No three-entry counterexample to `q+1` was found at horizons through
+  9, and no two-entry counterexample through 16. The exact search
+  minimizes over witness-option unions, not arbitrary job multisets;
+  its completeness follows from choosing one witness for every
+  retained entry and the compression argument. The concrete
+  five-job realization was also replayed by the independent
+  demand-coordinate `experiments/structure.py` formula.
+
+### Replay and status
+
+`python3 -B -m experiments.inverse_lists` passed its exhaustive
+comparisons for `T=4,...,8`, the expanded `T=9`/`T=10` comparisons, and
+replayed the five-job witness. `python3 -B -m experiments.structure`
+reproduced its enumeration table. A separate pair-formula cross-check
+compared the idle-coordinate calculation with the demand-coordinate
+implementation for all two-job types through horizon 10.
+After the final edits, `bash verify-ev.sh` passed all 13 tests and its
+listed game/calendar/profile replays; `bash verify.sh` passed the
+repository suite. `git diff --check` passed. The inverse solver remains
+exploratory and is not included in fixed verification.
+
+The propagation derivation is a local candidate proof, not independent
+mathematical review. The length-two three-job claim and any global
+minimum-fleet characterization remain conjectural. No literature or
+novelty claim was added; the EV scheduling theorem's independent review,
+novelty, priority and external acceptance remain unresolved.
