@@ -347,3 +347,46 @@ root multiplicities independently. Quantify the cost of allowing
 nonbacktracking walks with repeated vertices. Try excluding local loops
 before growing the transfer. Review quantitative lift bounds in the
 literature before assessing novelty.
+
+## 2026-12-18 · Weights of individual cycles and uniform height bounds
+
+The user requested continued work toward a scientific contribution.
+Codex developed two arguments at the existing computational scale.
+Replayed the rotation and winding calculation and `bash verify.sh` at
+baseline. No change to the physical model or prior data.
+
+- **Diagnosis.** A scratch decomposition of the prior probability upper
+  bound, expressed in per-vertex units of 10^−27 before the log
+  correction, gave about 12.71 from monotone paths and 5.03 from
+  everything else. Rejecting hexagons and requiring a legal last
+  step reduced the latter to about 1.73 in a probe through length 110.
+  Rejection alone cannot address the larger monotone contribution.
+- **Fixed height.** Tested site deletion on straight, alternating and
+  longer runs. The [selected calculation](paths.md) uses a depth-11
+  interval recursion with three preceding rows, covers monotone cycles
+  through length 72 and handles the two exceptional rows of cycles with
+  one downward step through length 94. It also filters the remainder
+  through length 192. The [reference](expected-paths.txt) records the
+  first exact replay with those settings. Its width is 985/10^30.
+- **General height.** Derived a [separate bound](rate.md) by summing
+  horizontal runs with a two-direction generating function and bounding
+  the fraction that close by a permutation argument. For the opposite
+  inequality retained runs of lengths 1, 3 and 5 and bounded the
+  zero-displacement probability by Fourier integration. Both sides
+  contain the same central binomial factor. The two exponential bases
+  still differ. No transfer data or fitted trend enters this argument.
+- **Tests.** Compared three complete monotone examples to a finer
+  explicit-coordinate recursion. Checked one-descent cycles by exhaustive
+  enumeration through length 22 at height six and checked short-loop
+  rejection with unpacked walks. The updated `bash verify-necklaces.sh`
+  passed in about 62 s. The unchanged `bash verify.sh` passed as well.
+  These are local checks and the full weighted sum has one producer.
+
+### Next session
+
+Review the combined contact, rotation and probability arguments, with
+particular attention to bounds at the seam. Prioritize a separate replay
+of the weighted sum and the all-height theorem. Investigate using local
+deletion along long monotone segments to improve the exponential bases
+and whether an exact rate can be proved to exist. No external review
+or novelty claim has been obtained.

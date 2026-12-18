@@ -5,7 +5,39 @@ K counts moments of x = z² through order K, including M_0 = 1, so the
 largest adjacency power is 2K. The target is dimensionless entropy per
 honeycomb vertex in natural-log units at both activities one.
 
-## Winding correction at height 28
+## Local deletion at height 28
+
+The [path calculation](paths.md) gives the local candidate
+
+    0.581700366379569565962363075145 ≤ h ≤ 0.581700366379569565962363076130.
+
+The width is **985/10^30**, about 18.06 times narrower than the
+preceding 17790/10^30. Both endpoints round to
+**0.58170036637956956596236308** at 26 places.
+The calculation still uses only the height-28 pressure in its final
+bound. It refines the probability of winding in the double cover.
+
+Run `bash verify-necklaces.sh` to recompute the pressures, the
+[weighted interval](expected-paths.txt) and the checks described
+below. The total was about 62 s and 1.16 GiB peak locally.
+`python3 problems/honeycomb/winding_paths.py` trusts the stored ratios.
+The [tests](verification/test_winding_paths.py) check the main steps
+separately. Independent review and replication of the full sum remain
+open.
+
+## All even heights H ≥ 28
+
+Let b_H = binom(H,H/2)/2^H. The [uniform argument](rate.md) proposes
+
+    0.38 b_H (0.1108)^H ≤ p_H − Hh ≤ 0.51 b_H (0.15353)^H,
+
+where p_H is the log count per column. This gives a strictly positive
+lower bound and improves the earlier 2/4^H upper bound. It does not
+identify a unique exponential rate. The [constants](rate.py) can be
+checked without the pressure data. At H=28 the direct path calculation
+above is tighter.
+
+## Earlier winding correction at height 28
 
 The [finite double-cover argument](winding.md) gives the local candidate
 

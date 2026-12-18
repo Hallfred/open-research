@@ -188,3 +188,28 @@ examined does not settle priority for either the bound or the algorithm.
 The comparison is incomplete for double-dimer winding probabilities
 with monomers, quantitative lift bounds and estimates of matching
 ratios for deleted cycles. No priority claim is made.
+
+## Local cycle estimates · 2026-12-18
+
+- D. Gamarnik and D. Katz, [*Sequential cavity method for computing free
+  energy and surface pressure*](https://arxiv.org/pdf/0807.1551), §5.1,
+  Theorem 6, Eq. (36). Inspected the matching model and vacancy recursion
+  there, credited to Bayati et al. Sequential deletion and truncation of
+  vacancy recursions have substantial precedent. The [calculation here](paths.md)
+  sums bounds for deleting entire winding cycles, merging prefixes
+  whose unknown histories can be covered by the same local intervals.
+- C. Boutillier and B. de Tilière, [*Loop statistics in the toroidal
+  honeycomb dimer model*](https://arxiv.org/abs/math/0608600). Abstract
+  inspected. It addresses toroidal dimer winding statistics in a scaling
+  limit at fixed aspect ratio. The present quantity uses two independent
+  all-matching samples with monomers at positive activity.
+- The [uniform estimate](rate.md) also uses the two-lift projection
+  of Csikvári discussed above. The permutation argument for horizontal
+  closure is the classical antichain inequality. The constant checks
+  use the geometric series and elementary Fourier coefficient extraction.
+
+Searches included honeycomb monomer–dimer cylinder errors, exponential
+strip convergence and winding loop probabilities. The material examined
+does not settle priority for the weighted calculation or the uniform
+two-sided estimate. A broader comparison with finite-volume estimates
+for massive lattice models is still needed.

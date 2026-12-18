@@ -8,11 +8,15 @@ with both activities one.
 ## Reproduce locally
 
 Run `bash verify-necklaces.sh` for the tightest local candidate.
-[A winding-cycle estimate](problems/honeycomb/winding.md) and the
-[rotation calculation](problems/honeycomb/necklaces.md) give a width
-of 1.7790 × 10⁻²⁶ using transfer heights through 28.
-The full check took about 47 s locally with two OpenMP threads
+[Local deletion along winding cycles](problems/honeycomb/paths.md)
+and the [rotation calculation](problems/honeycomb/necklaces.md) give
+a width of 9.85 × 10⁻²⁸ using transfer heights through 28.
+The full check took about 62 s locally with two OpenMP threads
 and 1.16 GiB peak memory. It requires GCC with OpenMP support.
+
+The [two-sided finite-height estimate](problems/honeycomb/rate.md)
+covers every even height from 28 onward. Check its rational constants
+with `python3 problems/honeycomb/rate.py` without a transfer calculation.
 
 Run `bash verify-cylinders.sh` for the previous direct calculation. The
 [cylinder proof](problems/honeycomb/cylinders.md) bounds the bulk entropy
@@ -41,6 +45,7 @@ locally. It builds in a temporary directory and leaves references untouched.
   documentation, arithmetic and implementation cross-checks.
 
 For rational bounds trusting stored ratios, run
+`python3 problems/honeycomb/winding_paths.py` for the latest result,
 `python3 problems/honeycomb/winding.py`, `python3 problems/honeycomb/necklaces.py` or the earlier
 `python3 problems/honeycomb/cylinders.py`. For a quick replay trusting stored moments, use
 `python3 problems/honeycomb/run.py` for the original candidate,

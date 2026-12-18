@@ -18,3 +18,11 @@ diff -u expected-necklaces.txt "$tmp/result"
 python3 -m unittest verification.test_winding
 python3 winding.py | tee "$tmp/winding"
 diff -u expected-winding.txt "$tmp/winding"
+
+# Weight monotone cycles by local deletion and separate a single descent.
+python3 -m unittest verification.test_winding_paths
+python3 winding_paths.py | tee "$tmp/paths"
+diff -u expected-paths.txt "$tmp/paths"
+
+# Rational constants in the general finite-height theorem.
+python3 rate.py
