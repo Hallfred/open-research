@@ -1,0 +1,142 @@
+"""Adversarial checks for the minimum disclosure schedule and the fast sweep."""
+from itertools import combinations
+import unittest
+
+from preview import Dispatcher, _witness, minimum_preview, obstruction, requirements
+from verification.calendars import attainable, calendars, plans
+from verification.check import conflict
+from verification.game import fleets
+
+
+def pairs(jobs):
+    """Direct calculation in the coordinates of the original conjecture."""
+    for i, j in combinations(range(len(jobs)), 2):
+        if jobs[i][0] > jobs[j][0]:
+            i, j = j, i
+        d, a = jobs[i]
+        end, b = jobs[j]
+        r, delta = end-d, b-a
+        if r < 2 or a == d or b < 2 or b >= end-1:
+            continue
+        k = 1 + max(0, 1-delta, delta-r+1)
+        if k < d:
+            yield k, d, i, j
+
+
+def expand(events, horizon):
+    return tuple(max([t] + [d for k, d in events if k <= t])
+                 for t in range(1, horizon+1))
+
+
+class TestNotice(unittest.TestCase):
+    def test_labeled_games(self):
+        games = winning = traces = 0
+        for n, cap in ((2, 5), (3, 5), (4, 4)):
+            for jobs in fleets(n, cap):
+                horizon = jobs[-1][0]
+                events = requirements(jobs)
+                least = expand(events, horizon)
+                actions = plans(jobs)
+                for f in calendars(horizon):
+                    ok = attainable(actions, f)
+                    predicted = all(f[k-1] >= d for k, d in events)
+                    self.assertEqual(ok, predicted, (jobs, f))
+                    # In a block calendar every announcement lasts to its end.
+                    if all(f[end-1] == end for end in f):
+                        boundaries = {s for s in range(1, horizon) if f[s-1] == s}
+                        safe = all(not boundaries.intersection(range(k, d))
+                                   for k, d in events)
+                        self.assertEqual(ok, safe, (jobs, f))
+                    games += 1
+                    winning += ok
+                for profile, schedules in actions.items():
+                    policy = Dispatcher(jobs, flexible=True)
+                    history = []
+                    for t, end in enumerate(least):
+                        self.assertEqual(policy.window_size, end-t)
+                        bits = policy.step(profile[t:end])
+                        history.append(sum(x << i for i, x in enumerate(bits)))
+                    self.assertIn(tuple(history), schedules)
+                    self.assertEqual(policy.window_size, 0)
+                    traces += 1
+        print(f"Calendars checked {games} games, {winning} feasible, {traces} policy runs")
+
+    def test_all_filler_types(self):
+        # Pin the target pair even when another pair imposes a larger bound.
+        # Every other job type is present together, including duplicate targets.
+        extra = tuple((d, a) for d in range(1, 12) for a in range(1, d+1))
+        count = 0
+        for pair in fleets(2, 10):
+            for event in pairs(pair):
+                jobs = pair + extra
+                witness = _witness(jobs, event)
+                k, d = event[:2]
+                self.assertEqual(conflict(jobs, witness), (k, d))
+                (_, zero), (_, one) = witness
+                for x, y in zip(zero[:2], one[:2]):
+                    self.assertEqual({t for t in x if t < k}, {t for t in y if t < k})
+                for x, y in zip(zero[2:], one[2:]):
+                    self.assertEqual({t for t in x if t < d}, {t for t in y if t < d})
+                count += 1
+        print(f"Checked {count} target pairs with {len(extra)} additional jobs each")
+
+    def test_sweep(self):
+        count = 0
+        for n, cap in ((3, 8), (4, 6)):
+            for ordered in fleets(n, cap):
+                jobs = ordered[::-1]
+                horizon = jobs[0][0]
+                events = requirements(jobs)
+                slow = tuple((k, d) for k, d, _, _ in pairs(jobs))
+                self.assertEqual(expand(events, horizon), expand(slow, horizon), jobs)
+                if all(a < d for d, a in jobs):
+                    self.assertEqual(events, requirements((d, d-a) for d, a in jobs))
+                for k, d in events:
+                    self.assertEqual(conflict(jobs, obstruction(jobs, by=k)), (k, d))
+                for (k, d), (later, end) in zip(events, events[1:]):
+                    self.assertTrue(k < later and d < end)
+                count += 1
+        print(f"Checked fast sweep against all pairs on {count} fleets")
+
+    def test_timing_and_irrevocability(self):
+        # Touching requirements merge under block disclosure.
+        touching = [(2, 1), (3, 1), (5, 3)]
+        self.assertEqual(requirements(touching), ((1, 2), (2, 3)))
+        actions = plans(touching)
+        self.assertTrue(attainable(actions, (2, 3, 3, 4, 5)))
+        self.assertTrue(attainable(actions, (3, 3, 3, 4, 5)))
+        self.assertFalse(attainable(actions, (2, 2, 3, 4, 5)))
+        jobs = [(2, 1), (6, 1), (8, 4)]
+        self.assertEqual(requirements(jobs), ((1, 2), (3, 6)))
+        self.assertEqual(minimum_preview(jobs), 3)
+        self.assertEqual(conflict(jobs, obstruction(jobs, by=4)), (3, 6))
+        self.assertIsNone(obstruction(jobs, by=2))
+        for bad in (0, True, 9):
+            with self.assertRaises(ValueError):
+                obstruction(jobs, by=bad)
+        actions = plans(jobs)
+        self.assertTrue(attainable(actions, (2, 2, 6, 6, 6, 6, 7, 8)))
+        self.assertFalse(attainable(actions, (1, 2, 6, 6, 6, 6, 7, 8)))
+        self.assertFalse(attainable(actions, (2, 2, 5, 6, 6, 6, 7, 8)))
+        for profile, schedules in actions.items():
+            policy = Dispatcher(jobs, flexible=True)
+            history = []
+            for t, end in enumerate((2, 2, 6, 7, 7, 7, 7, 8)):
+                if t in (0, 2, 4):
+                    with self.assertRaises(ValueError):
+                        policy.step(profile[t:end-1])
+                bits = policy.step(profile[t:end])
+                history.append(sum(x << i for i, x in enumerate(bits)))
+            self.assertIn(tuple(history), schedules)
+        policy = Dispatcher(jobs, flexible=True)
+        with self.assertRaises(ValueError):
+            policy.step([0]*9)
+        policy.step([1, 0, 1])
+        with self.assertRaises(ValueError):
+            policy.step([1, 1])
+
+    def test_encoded_horizon(self):
+        h = 10**40
+        self.assertEqual(requirements([(h, h-1), (h+2, h)]), ((1, h),))
+        self.assertEqual(requirements([(h, 1), (h+2, h)]), ((h-1, h),))
+        self.assertEqual(requirements([(h, h), (h+2, h)]), ())

@@ -132,3 +132,64 @@ formula returns 2 for it. This rules out claiming that example,
 causality failure, or two-profile idea as new, but does not state the
 general minimum-preview theorem. See the expanded version and citation
 assessment in [literature.md](literature.md). Priority remains unresolved.
+
+## Follow-up after the adversarial review · 18 December 2026
+
+Started at be14bdd with a clean tree. The user reported a review by
+another model. Codex reproduced the six EV tests, the separate
+14,231-game challenge and the repository baseline before editing.
+The changes below are a local follow-up. No independent mathematician
+has reviewed them here.
+
+- **Fixed preview remains a candidate.** No counterexample found. The
+  [proof](proof.md) now states the continuation quantifiers, accounts
+  for the observation at k, checks the three parameter ranges and
+  proves the filler lemma. The capacity of each extra row on its own
+  tight set can differ between profiles. Only the maximum of the two
+  enters the bound on the common prefix. A second proof of the unseen
+  priority rule minimizes loss on every future flow cut simultaneously.
+- **Variable notice advanced to a candidate theorem.** The same proof
+  pinpoints when each requirement becomes necessary. Keep availability,
+  energy, power and admissible profiles unchanged. Fix announcement
+  times before choosing the profile. This yields the
+  [least calendar and finest blocks](notice.md).
+- **Peak notice alone fails for variable calendars.** For (2,1),
+  (6,1), (8,4), both (2,2,6,6,6,6,7,8) and (1,2,6,6,6,6,7,8)
+  peak at three hours ahead. The second calendar hides hour 2 when
+  deciding hour 1. The labeled game accepts the first and rejects
+  the second. This rules out using only the maximum available lead
+  when its timing varies. The original constant-lead criterion stands.
+- **Computation.** Replaced the production pair loop with the
+  two-query sweep. The direct loop remains in verification. Checked
+  charging/idling symmetry on the sweep fleets without full jobs.
+  All witnesses are generated locally from the selected pair and
+  fleet. The filler test pins the selected pair even if dominated.
+  No stored outputs were changed. See [results](results.md) for
+  counts, domains, and the separate labeled solver's quantifiers.
+- **Resource audit.** The first sweep implementation used a set to
+  deduplicate integer keys and a dictionary for due events. Hash
+  collisions would make a worst-case operation count unjustified.
+  Grouping sorted keys and consuming events in order avoids that
+  assumption. Explicit witness generation still uses sets.
+- **Replay.** All eleven tests passed with `bash verify-ev.sh` (3.14 s,
+  84,924 KiB peak on the final local run). Both README examples worked. The
+  separate `python3 -B -m experiments.challenge` reproduced the masked
+  conflict and 6,665 plus 7,566 additional games. `bash verify.sh`
+  passed again (109.89 s). It checks a separate problem.
+- **Priority.** Checked the 2017 conference text and additional work
+  on information timing and capacity. See the [coverage notes](literature.md#follow-up-to-the-desk-review--18-december-2026).
+  Neither priority nor external acceptance is established.
+
+### Next steps in order
+
+1. Obtain independent mathematical scrutiny of the two-profile lemma,
+   the comparison of all suffix cuts and necessity at the decision
+   instant. No external contact without authorization.
+2. Trace the scheduling and matrix literature for equivalent results,
+   especially information about future machine counts and the full
+   Brualdi–Dahl chapter. Check whether any earlier pair obstruction
+   implies the calendar theorem directly.
+3. Keep later arrivals and adaptive disclosure separate. Later arrivals
+   break the overlap used by the exchanges. Adaptive disclosure could
+   convey information by its timing. Consult the owner before pursuing
+   either model.

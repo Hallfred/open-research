@@ -1,5 +1,7 @@
 """Binary charging with common availability from slot one. See proof.md."""
-from itertools import combinations
+from bisect import bisect_right
+from collections import deque
+from itertools import groupby
 
 
 def _fleet(jobs):
@@ -10,42 +12,108 @@ def _fleet(jobs):
     return rows
 
 
-def _critical(rows):
-    """Return the maximum preview and a pair attaining it, early index first."""
-    best, pair = 0, None
-    for i, j in combinations(range(len(rows)), 2):
-        if rows[i][0] > rows[j][0]:
-            i, j = j, i
+class _PrefixMax:
+    """Insert-only Fenwick tree. Store the contributing row as well as its score."""
+    def __init__(self, size):
+        self.tree = [(0, None)] * (size+1)
+
+    def add(self, pos, score, row):
+        while pos < len(self.tree):
+            if self.tree[pos][0] < score:
+                self.tree[pos] = score, row
+            pos += pos & -pos
+
+    def best(self, pos):
+        score, row = 0, None
+        while pos:
+            if self.tree[pos][0] > score:
+                score, row = self.tree[pos]
+            pos -= pos & -pos
+        return row
+
+
+def _events(rows):
+    """Undominated (decision slot, required horizon, early row, late row)."""
+    order = sorted(range(len(rows)), key=lambda i: -rows[i][0])
+    # Imbalance = demand minus idle slots. Ranks start at one.
+    keys = [key for key, _ in groupby(sorted(2*a-d for d, a in rows))]
+    demand = _PrefixMax(len(keys))
+    idle = _PrefixMax(len(keys))
+    candidates = []
+    next_late = 0
+    for i in order:
         d, a = rows[i]
-        end, b = rows[j]
-        r = end - d
-        if r < 2 or a == d or b < 2 or b > end-2:
+        if a == d:
             continue
-        lead = d - 1 - max(0, a-b+1, b-a-r+1)
-        if lead > best:
-            best, pair = lead, (i, j)
-    return best, pair
+        while next_late < len(rows) and rows[order[next_late]][0] >= d+2:
+            j = order[next_late]
+            next_late += 1
+            end, b = rows[j]
+            if 2 <= b <= end-2:
+                pos = bisect_right(keys, 2*b-end)
+                demand.add(pos, b, j)
+                idle.add(len(keys)+1-pos, end-b, j)
+        # On the low side only b matters, on the high side only end-b.
+        split = bisect_right(keys, 2*a-d)
+        for j in (demand.best(split), idle.best(len(keys)-split)):
+            if j is not None:
+                end, b = rows[j]
+                k = 1 + max(0, a+1-b, d-a+1-(end-b))
+                if k < d:
+                    candidates.append((k, d, i, j))
+
+    # Once slot d has been announced, later decisions retain it.
+    last = 0
+    for event in sorted(candidates, key=lambda e: (e[0], -e[1])):
+        if event[1] > last:
+            last = event[1]
+            yield event
+
+
+def requirements(jobs):
+    """Return the necessary and sufficient (k, d) pairs.
+
+    When deciding slot k, see through d. Both slots are one-based.
+    Each decision also requires its current command.
+    """
+    return tuple((k, d) for k, d, _, _ in _events(_fleet(jobs)))
 
 
 def minimum_preview(jobs):
-    """Number of future hourly commands needed in addition to the current one."""
-    return _critical(_fleet(jobs))[0]
+    """Number of future hourly commands needed for a constant preview."""
+    return max((d-k for k, d in requirements(jobs)), default=0)
 
 
 class Dispatcher:
     """Call step once per slot, with the current command and exact preview.
 
+    Default windows have fixed lead truncated at the horizon. With flexible=True
+    pass at least window_size commands and retain previously announced entries.
     The guarantee assumes an offline-feasible profile. Local input checks
     cannot determine the feasibility of unseen commands.
     """
-    def __init__(self, jobs):
+    def __init__(self, jobs, *, flexible=False):
         rows = _fleet(jobs)
-        self.lead = _critical(rows)[0]
+        events = requirements(rows)
+        self.lead = max((d-k for k, d in events), default=0)
+        self._flexible = flexible
+        self._due = deque(events)
         self._deadlines, self._left = zip(*rows)
         self._order = sorted(range(len(rows)), key=self._deadlines.__getitem__)
         self._end = max(self._deadlines)
         self._time = 1
         self._promised = ()
+
+    @property
+    def window_size(self):
+        """Commands to send now, including the present and any prior promises."""
+        t = self._time
+        if t > self._end:
+            return 0
+        if not self._flexible:
+            return min(self.lead+1, self._end-t+1)
+        end = self._due[0][1] if self._due and self._due[0][0] == t else t
+        return max(len(self._promised), end-t+1)
 
     def step(self, window):
         """Return one 0/1 action per car in original input order."""
@@ -53,7 +121,8 @@ class Dispatcher:
         if t > self._end:
             raise ValueError("past the last slot")
         window = tuple(window)
-        if len(window) != min(1+self.lead, self._end-t+1):
+        upper = self._end-t+1 if self._flexible else self.window_size
+        if not self.window_size <= len(window) <= upper:
             raise ValueError("wrong preview length")
         if any(type(p) is not int or not 0 <= p <= len(need) for p in window):
             raise ValueError("invalid aggregate command")
@@ -90,23 +159,36 @@ class Dispatcher:
 
         self._left = tuple(a-x for a, x in zip(need, action))
         self._promised = window[1:]
+        if self._due and self._due[0][0] == t:
+            self._due.popleft()
         self._time += 1
         return tuple(action)
 
 
-def obstruction(jobs):
-    """Two witnesses (tight slot set, feasible rows), or None for zero lead.
+def obstruction(jobs, *, by=None):
+    """Two witnesses (tight slot set, feasible rows), or None if none needed.
 
+    By default certify the minimum fixed lead. With by=t, certify the last
+    future slot that must be visible by decision t, if any.
     All slot sets are one-based. Each row lists its charging slots.
     """
     rows = _fleet(jobs)
-    lead, pair = _critical(rows)
-    if not lead:
+    if by is None:
+        event = max(_events(rows), key=lambda e: e[1]-e[0], default=None)
+    else:
+        if type(by) is not int or not 1 <= by <= max(d for d, _ in rows):
+            raise ValueError("decision slot outside horizon")
+        event = max((e for e in _events(rows) if e[0] <= by < e[1]), default=None)
+    if event is None:
         return None
-    early, late = pair
-    d, a = rows[early]
+    return _witness(rows, event)
+
+
+def _witness(rows, event):
+    """Construct the two schedules for any positive pair in this fleet."""
+    k, d, early, late = event
+    a = rows[early][1]
     end, b = rows[late]
-    k = d-lead
     h = min(a, b-1)
     j = min(end-d-2, max(0, b-a-1))
     u = set(range(k+1, k+h))

@@ -20,6 +20,17 @@ ratings, opt-outs and discharge. The fleet is fixed before the operator
 chooses a profile. A service product restricted to a subset of profiles
 could need less notice.
 
+## Variable notice
+
+The [stronger candidate](notice.md) characterizes all sufficient fixed
+calendars of exact prefix announcements. Each positive pair requires
+seeing through d when deciding k = d−Lpair. An increasing list of at
+most n−1 such requirements suffices, computable in O(n log(n+1))
+integer operations and O(n) words. The least calendar and the finest
+feasible partition into announcement blocks follow from this list.
+The operator cannot convey extra information by changing the calendar
+in response to the chosen profile.
+
 ## Verification
 
 Run `bash verify-ev.sh`. [Six tests](verification/test_preview.py)
@@ -58,8 +69,53 @@ With N = H(H+1)/2 job types at cap H the number of multisets of n jobs
 is binomial(N+n−1,n). Counts in the table are for these finite sets.
 There are no stored numerical answers or external certificates. The
 general theorem rests on the proof. The finite checks and the exploratory
-runs are same-session local evidence, with no external review or novelty
+runs are local evidence, with no external review or novelty
 determination.
+
+### Additional checks after desk review
+
+The [five additional tests](verification/test_notice.py) run under the
+same command. Counts below overlap the original fleets.
+
+- A [labeled schedule solver](verification/calendars.py) tested every
+  nondecreasing calendar for every multiset with two or three cars
+  through horizon 5 and four cars through horizon 4. The horizon of
+  each fleet is its last deadline. Of 33,987 fleet/calendar games,
+  32,043 admitted a policy and 1,944 did not. All agreed with the
+  proposed criterion. For block calendars the test also checked the
+  forbidden boundaries directly. With the least calendar, the
+  dispatcher produced a valid labeled schedule on all 29,871
+  fleet/profile combinations.
+- Fix each of the 462 positive pairs through horizon 10. Add one
+  job of **every** type through horizon 11 simultaneously, including
+  duplicates of the original pair. Force that pair in the witness
+  generator even when a more demanding pair exists. The checker recovered
+  the specified (k,d) from the two tight sets and schedules in all
+  cases. The selected rows agreed before k and each of the 66 added
+  rows agreed before d.
+- For 19,062 fleets (three cars through 8, four through 6), reverse the
+  input order and compare the full least calendar from a direct pair
+  loop with the sweep. All agreed, both retained coordinates increased
+  strictly and a checked conflict supported every retained requirement.
+- Named cases test merging adjacent requirements, missing an announcement,
+  extra notice, withdrawal of promised entries, and computing requirements
+  with deadlines as large as 10⁴⁰+2 without expanding the horizon.
+
+### Why the labeled solver tests the policy quantifiers
+
+Enumerate all choices of allowed slots for each car and group the
+resulting labeled schedules by aggregate profile. At the last decision
+the full profile is visible and these are exactly its winning histories.
+Work backwards from t+1 to t. Group the child observations by the
+prefix visible at t. In each child truncate every winning history to
+its first t columns, then intersect these sets across children. A
+surviving history allows some winning extension in each child, chosen
+after that child's observation. Conversely a single policy must use
+the same history across all these children. Any empty intersection
+defeats the policy because every such observation arises from an
+offline-feasible profile. At t = 1 a choice for each initial observation
+suffices. This solver uses neither histogram symmetry nor the pair
+formula. Its exponential storage limits the horizons used in replay.
 
 ## What the game solver knows
 

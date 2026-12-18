@@ -10,7 +10,9 @@ with both activities one.
 The [EV project](problems/ev/README.md) asks how many future hourly
 commands a charging fleet must see to realize every feasible aggregate
 schedule. The [candidate proof](problems/ev/proof.md) reduces this to
-pairs of cars when all are connected from the start. Run
+pairs of cars when all are connected from the start. The
+[variable notice result](problems/ev/notice.md) gives the latest time
+to announce each command and the finest feasible announcement blocks. Run
 `bash verify-ev.sh` for the game, dispatcher and witness checks.
 See the [research survey](discovery/README.md) for the original motivation.
 

@@ -163,3 +163,55 @@ targeted arXiv/OpenAlex searches. Still missing: a full review of the
 scheduling literature, theses and non-English sources, and the full 2025
 online-storage comparison. No external acceptance, independent review,
 priority or novelty is established.
+
+## Follow-up to the desk review · 18 December 2026
+
+Checked the six-page author copy of [Mo, Chen and Qiu, IFAC 2017](https://eeqiu.people.ust.hk/wp-content/uploads/2021/09/Differentiated-Energy-Services-Multiple.pdf#page=5).
+Proposition 3 uses a flow test for adequacy. Theorems 4–5 and
+Proposition 6 address feasibility and the shortfall or supplementary
+purchase problem. Section 4 reports numerical evidence against general
+causal allocation. I found no analogue of the explicit proof in
+[Proposition 11 of the later preprint](https://arxiv.org/pdf/1906.02904v1#page=9)
+or a general preview criterion in that conference text. The flow
+formulation in our second proof of step 2 uses standard feasibility
+machinery. Its role here is to compare the damage to each possible
+suffix cut from competing decisions at the current slot.
+
+The [Mo, Chen and Qiu extended abstract on uncertain matrix completion](https://eeqiu.people.ust.hk/wp-content/uploads/2021/09/Staircase-Pattern-Constrained-Zero-One-Matrix-Completion-with.pdf)
+asks for existence given interval constraints on line sums. In our
+problem every realization must be served and indistinguishable
+realizations must share actions. The [publisher abstract and introduction
+of Mo, Lin, Chen and Qin](https://www.sciencedirect.com/science/article/abs/pii/S0005109825005849)
+describe a competitive ratio for reducing peak demand by consuming
+stored energy under unknown future demands. That objective differs
+from exact command fulfillment. A full-text check remains outstanding.
+
+### Algorithms and variable notice
+
+- [Online batching with variable lookahead](https://www.ort.shu.edu.cn/EN/10.15960/j.cnki.issn.1007-6093.2022.01.010)
+  already considers a changing length of preview. There the length
+  scales with observed processing times and reveals arriving jobs for
+  makespan minimization. Our [calendar](notice.md) fixes prefix lengths
+  before any command is seen and asks which lengths suffice for
+  universal feasibility.
+- [Murhekar et al., SPAA 2025](https://doi.org/10.1145/3694906.3743338)
+  use time-varying capacity as a parallelism limit with nonpreemptive
+  profit maximization. We require preemptible jobs, an exact column
+  sum and a policy common to every possible continuation. These two
+  comparisons use the abstracts.
+- [Fenwick (1994)](https://doi.org/10.1002/spe.4380240306) introduced
+  the binary indexed tree for cumulative frequencies. We use the
+  standard insert-only maximum variant. The reduction to two ordered
+  queries comes from the demand and idle-slot identity in this problem.
+
+Additional web and preprint searches included variable lookahead,
+causal EV disaggregation, processor availability with known jobs,
+changing parallel capacity, online bipartite realization and staircase
+matrix completion with uncertainty. The earlier repository and open
+pull-request screen concerned the fixed problem. No exhaustive search
+for public implementations of variable notice was made. The narrow
+question for a priority check is whether earlier work gives necessary
+and sufficient prefix announcements for **each** common-start fleet.
+The calendar theorem is a consequence of the same pair construction,
+so any prior result locating the exact conflicting decision would also
+be particularly relevant. Priority remains unresolved.

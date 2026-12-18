@@ -48,14 +48,19 @@ start together at the current time. See [prior work](literature.md) for
 the known obstruction at zero preview and the matrix construction used
 in the upper bound.
 
+The [notice theorem](notice.md) identifies exactly when the controller
+needs each command if the number of hours of notice can vary.
+
 ## Sufficiency by eliminating visible rows and then one column
 
-Take L equal to the proposed maximum. At the start of a step, for **each**
-admissible continuation of the revealed commands there must be some
-completion of the decisions already made. Different continuations may
-use different completions. This invariant holds initially. We show
-that the following operations, determined solely by the observed data,
-preserve it. Ignore completed jobs, whose remaining entries must be zero.
+Take L equal to the proposed maximum. At the start of slot t let Q
+contain **all** offline-feasible profiles with the observed prefix.
+Membership ignores past actions. Our invariant is that for every p in Q
+some schedule for p extends the common committed columns 1,…,t−1.
+It holds initially. We must choose a single next column that preserves
+this statement simultaneously for every p in Q. Only the witnessing
+schedules and the exchange partners below may depend on the hidden tail.
+Ignore completed jobs, whose remaining entries must be zero.
 
 ### 1. Plan rows whose deadlines are visible
 
@@ -120,17 +125,48 @@ ensures enough eligible jobs and enough current command for forced ones.
 
 Commit the resulting current bits, decrement the actual demands and
 discard every provisional future bit. At least one completion remains
-for each continuation. Revealing the next command can only restrict
-the family of continuations. Induction through T proves feasibility.
+for each p in Q. The next observed prefix restricts Q to a subset,
+possibly Q itself. Induction through T proves feasibility.
 In particular a provisional plan never depends on a guessed tail.
+
+### A second check on step 2 by flow cuts
+
+After setting aside the visible rows, fix a possible suffix of residual
+column sums q after t. Denote demands before the current decision by Aᵢ
+and a proposed binary current column by x. Assume that it has the right
+sum and includes all forced rows. For a subset S of future slots put
+cᵢ = |S ∩ {t+1,…,Dᵢ}|. The suffix is feasible exactly when
+
+    Σ_{s in S} qₛ ≤ Σᵢ min(Aᵢ−xᵢ, cᵢ)       for every S.
+
+Indeed total remaining supply equals total remaining demand. Connect
+the source to each future slot with capacity qₛ, eligible slots to jobs
+with capacity one, and jobs to the sink with capacities Aᵢ−xᵢ. For a cut
+with precisely S on the source side among slots, pay the supply outside
+S and independently the smaller of the two costs for each job. The
+max-flow min-cut theorem gives the inequalities and integer augmentations
+give binary assignments.
+
+Compared with the summand min(Aᵢ,cᵢ), charging i now costs one unit of
+capacity on S precisely when Aᵢ ≤ cᵢ. For two optional rows ordered by
+deadline, write c and C for their counts, so c ≤ C ≤ c+r. If the early
+row has priority, A ≤ c implies B ≤ A ≤ c ≤ C. If the late row has
+priority, B ≤ C implies A ≤ B−r ≤ C−r ≤ c by exclusion of (1). Equal
+deadlines have equal counts and use the first implication, renaming
+the rows as needed. Thus on **each** S a higher-priority row costs at
+most as much as a lower-priority one. With the forced choices fixed,
+the priority column minimizes total loss for every S at once. It
+preserves the inequalities satisfied by any feasible current column,
+even if that column differs across continuations.
 
 ## Necessity by two saturated sets of slots
 
 Fix any pair with Lpair > 0. We will construct two feasible profiles
 equal through slot d−1 that have **no common allocation of the first
-k = d−Lpair columns**. If L < Lpair then k+L ≤ d−1. An online policy
-would have to commit precisely such a common allocation. This argument
-uses profiles chosen in advance.
+k = d−Lpair columns**. If L < Lpair then for every t ≤ k we have
+t+L ≤ k+L ≤ d−1, including the observation just before committing k.
+The policy therefore has identical observations and, by induction,
+identical actions through k. The profiles are chosen in advance.
 
 For a set S of slots define the capacity of job i on S by
 
@@ -156,10 +192,17 @@ Put
     A = a−h,                B = b−h−j−1.
 
 Here A,B are counts for the construction, unrelated to the residual
-demands in the upper bound. Directly, A = max(0,a−b+1) and
-B = max(0,b−a−r+1). Hence k = 1+max(A,B), and 0 ≤ A,B ≤ k−1.
-We have h ≥ 1, 0 ≤ j ≤ r−2 and k+h ≤ d. For the last inequality,
-if B = 0 use k+h = a+1 ≤ d. If B > 0 use k+h = b−r+2 ≤ d.
+demands in the upper bound. Substitution with δ = b−a gives
+
+| Range | h | j | A | B | k+h |
+|---|---|---|---|---|---|
+| δ ≤ 0 | b−1 | 0 | 1−δ | 0 | a+1 |
+| 1 ≤ δ ≤ r−1 | a | δ−1 | 0 | 0 | a+1 |
+| δ ≥ r | a | r−2 | 0 | δ−r+1 | b−r+2 |
+
+Thus k = 1+max(A,B), and 0 ≤ A,B ≤ k−1. Positivity of the pair
+requires r ≥ 2, a ≤ d−1 and 2 ≤ b ≤ H−2. These give h ≥ 1,
+0 ≤ j ≤ r−2 and k+h ≤ d in all three cases.
 Define the following inclusive sets, allowing U to be empty.
 
     P  = {1,…,k}                 U  = {k+1,…,k+h−1}
@@ -184,24 +227,33 @@ on P.
 
 ### Extending to every other job
 
-Treat each other job independently. Intersect all sets with its eligible
-slots. Let v be the larger of the two resulting hidden counts |V₀|, |V₁|.
-In profile s, order the eligible slots as follows.
+**Filler lemma.** For any extra job (D,e), we can attain its capacity
+on Sₛ in each profile s, use the same slots before d, and contribute
+exactly its term Cᵢ on P. Write u = |U ∩ [D]|, qₛ = |Vₛ ∩ [D]| and
+v = max(q₀,q₁). In profile s, order the eligible slots as follows.
 
 1. All eligible U, in increasing order.
 2. A block of v eligible slots at or after d, placing the eligible Vₛ
-   first, then filling from the other hidden slots in increasing order.
+   first in increasing order, then filling from the other hidden slots
+   in increasing order.
 3. All remaining eligible slots in increasing order.
 
 Use the first eᵢ slots of this order. Both hidden sets are contained in
 the same available hidden region, so either block can be filled even
 for a deadline between d and H. The first two blocks have the same
-lengths in both orders and start with every eligible slot of Sₛ before
-any other slot. Hence the capacity on Sₛ is attained. The visible slots
-used before d agree between profiles, since differences in the second
-block and the hidden part of the third are invisible there. The first
-positions of the third block are precisely the eligible P. Its use on P
-is thus exactly (2), including for jobs ending before d.
+lengths in both orders. The first u+qₛ positions are exactly the eligible
+slots of Sₛ, so the job attains min(e,u+qₛ) on that set. These two
+capacities can differ. Their maximum is min(e,u+v). The third block
+receives max(0,e−u−v) charges in each order. It starts with all min(k,D)
+eligible slots of P and its entire pre-d part agrees across profiles.
+Thus use on P is min(k,D,max(0,e−u−v)), exactly (2). This also covers
+D < d where v = 0. The lemma applies independently to every extra row.
+
+In fact d is the first differing command. An extra row using d in
+profile 1 must reach the hidden region and hence uses d in profile 0,
+where d is first in that block. Both selected jobs use d only in
+profile 0. Before k even the labeled allocations agree, so the first
+conflict occurs exactly at k.
 
 The two constructed schedules certify offline feasibility and make the
 specified sets tight. Their initial total exceeds the common capacity
@@ -212,13 +264,15 @@ for arbitrary real commands is inferred.
 
 ## Cost and verification boundary
 
-For n jobs, [preview.py](preview.py) evaluates O(n²) pairs using integers
-of O(log(T+1)) bits. This requires no time grid expansion. The streaming
-policy stores O(n+L+1) integers. With window size w ≤ L+1, a step uses
+Direct evaluation considers O(n²) pairs for n jobs. [preview.py](preview.py)
+uses the [deadline sweep](notice.md#computing-the-requirements) to get
+the same maximum in O(n log(n+1)) operations without expanding time.
+The streaming policy stores O(n+L+1) integers. With window size w ≤ L+1, a step uses
 O(n w log(w+1) + n log(n+1)) comparisons and arithmetic operations.
 Values and indices fit O(log(n+T+1)) bits. The optional explicit lower
-witness takes O(nT) slots of storage and O(nT log(T+1)) time using
-ordinary set operations and sorting. These bounds refer to an explicit
-slot horizon. No floating point, asymptotic extrapolation or solver
-is used in the claim. Finite tests check the construction separately
+witness after pair selection takes O(nT) slots of storage and
+O(nT log(T+1)) time assuming constant amortized set operations.
+Only the explicit witness and dispatch expand slots. No floating point,
+asymptotic extrapolation or solver is used in the claim.
+Finite tests check the construction separately
 from the general proof.

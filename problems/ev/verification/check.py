@@ -15,8 +15,8 @@ def commands(jobs, plan):
     return tuple(totals)
 
 
-def lower_bound(jobs, witness):
-    """Derive a preview bound from two schedules and tight column sets."""
+def conflict(jobs, witness):
+    """Find a prefix length k requiring disclosure through slot d by then."""
     first, second = witness
     profiles = []
     cuts = []
@@ -40,5 +40,11 @@ def lower_bound(jobs, witness):
         cap = sum(min(k, d, a-max(x, y))
                   for (d, a), x, y in zip(jobs, *cuts))
         if sum(profiles[0][:k]) > cap:
-            return diff-k
+            return k, diff
     raise ValueError("no conflicting prefix certified")
+
+
+def lower_bound(jobs, witness):
+    """Derive a fixed preview bound from a certified disclosure requirement."""
+    k, d = conflict(jobs, witness)
+    return d-k

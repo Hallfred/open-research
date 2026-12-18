@@ -6,6 +6,11 @@ present from the start, the [candidate theorem](proof.md) gives a
 simple prescription. Compute a number for every pair of cars and take
 the largest. It works with any number of deadlines in the proposed proof.
 
+If the amount of notice can vary, the [calendar theorem](notice.md)
+gives the latest time to announce each command. It also identifies which
+hours must stay together when the operator announces commands in blocks.
+Both calculations use a single O(n log(n+1)) sweep over n jobs.
+
 The [results and audit](results.md) describe the tests and scope. See
 also [prior work](literature.md) and the [log and next steps](research-log.md).
 No external acceptance, priority or independent review is claimed.
@@ -61,3 +66,31 @@ some malformed inputs and cannot promise service for forecast errors.
 
 The [exploratory challenge](experiments/challenge.py) is separate.
 Run `python3 -B -m experiments.challenge` from this directory.
+
+## Varying the notice
+
+From the repository root, this example supplies just the required
+prefix at each decision. The dispatcher sees only the slice passed to
+`step`. The operator knows all jobs in advance.
+
+```bash
+python3 -B - <<'PY'
+from problems.ev.preview import Dispatcher, requirements
+
+jobs = [(2, 1), (6, 1), (8, 4)]
+profile = (1, 0, 1, 1, 1, 0, 1, 1)
+print(requirements(jobs))  # ((1, 2), (3, 6))
+controller = Dispatcher(jobs, flexible=True)
+for i in range(len(profile)):
+    end = i + controller.window_size
+    print(i+1, "known through", end, "charge", controller.step(profile[i:end]))
+PY
+```
+
+See through hour 2 when deciding hour 1 and through hour 6 when deciding
+hour 3. Every current command is also required. With `flexible=True`,
+`window_size` includes the current command and any outstanding promises.
+Longer windows are accepted up to the end of the horizon. The
+`lead` attribute still reports the minimum constant lead, here 3.
+`obstruction(jobs, by=t)` returns a witness for the furthest future
+command needed by decision t, or `None` when no future command is due.

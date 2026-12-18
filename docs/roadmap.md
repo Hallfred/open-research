@@ -3,9 +3,11 @@
 ## EV scheduling
 
 The [active pilot](../problems/ev/README.md) has a proposed general
-solution for a common start. Prioritize checking the two tight sets in
-the [lower bound](../problems/ev/proof.md) and the controller's use of
-visible commands. See the [EV research log](../problems/ev/research-log.md)
+solution for a common start. The first adversarial review led to a
+more explicit [proof](../problems/ev/proof.md) and a proposed
+[least notice calendar](../problems/ev/notice.md). Prioritize independent
+review of the filler lemma, decision timing and the flow argument.
+See the [EV research log](../problems/ev/research-log.md)
 for priorities and the [literature comparison](../problems/ev/literature.md)
 for the earlier two-load example.
 
