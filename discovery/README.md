@@ -33,6 +33,49 @@ of direct overlap, with imperfect search coverage. The first choice wins
 on the clarity of its falsification test and the partial result already
 available. Ranks 4–10 have had a lighter screen.
 
+## Lower-cost branches screened
+
+**For EV scheduling, write off the one-deadline case as a research target**
+and pin the exact three-car, two-deadline case as the first theorem test.
+The former has the stated exchange/priority argument; the latter isolates
+the conjecture's main risk, that a third job can mask a pair obstruction.
+Use a backward recursion on residual-demand histograms independent of the
+path-enumeration screen, and stop at the smallest counterexample or a
+tractable three-car proof. This is a useful diagnostic, not yet a distinct
+contribution; see [the EV candidate](candidates/preview.md).
+
+**Pin the width-three grid delay as a lower-risk pilot, not a proven easier
+publication.** In the model of [Hu and Sun](https://arxiv.org/abs/2010.12343),
+let \(T_n\) be the first time columns 1 through \(n\) are blue and set
+\(D_n=T_n-(n-1)\). A fully blue column forces the corresponding sites of
+the next column in one step, so \(D_n\) is nonincreasing. Distance from the
+initial corner gives \(D_n\ge2\); hence \(D_n\) stabilizes to an integer
+random variable \(D\). The time to fill the first column is dominated by
+two geometric waits with success probability \(1/4\), giving an
+exponential tail bound for \(D\). This elementary limit argument does not
+give the law. The pilot is to derive a truncated finite-width frontier
+recursion, prove that the tail controls its omitted mass, and check it
+against an independent exact recurrence on small finite strips. Hu and Sun prove
+expected propagation-time bounds for finite grids, not this additive-delay
+distribution. The distinction is promising but is not a novelty finding.
+See [the full candidate and risks](candidates/alternatives.md#4-discrete-mathematics--delay-on-a-narrow-grid).
+
+**Do not treat the adsorption variance comparison as an easy substitute.**
+The static law looks amenable to a transfer matrix, but the dynamic
+variance density still needs an infinite-strip covariance or equivalent
+first-arrival argument. The exact three-rung example already defeats a
+natural finite-size inequality, and general blocking-process correlation
+results are a direct overlap risk. Keep the asymptotic two-law gap as a
+backup question, not the cheap first pilot; see
+[the candidate](candidates/adsorption.md).
+
+**Likewise set aside the shear-curvature certificate as an easy route.**
+The contraction in the note controls values, not parameter derivatives;
+the proposed derivative enclosure needs substantial interval machinery,
+and the short floating-point screen has visible depth dependence at
+\(q=1/4\). Its signs are hypotheses only, not a cheap theorem; see
+[the candidate](candidates/shears.md).
+
 ## Session record
 
 The user requested a new-problem survey. Codex prepared the extensions,
