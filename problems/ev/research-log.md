@@ -739,3 +739,14 @@ No model assumptions or existing reference results changed.
   for review. The next useful evidence is independent scrutiny of
   the proof and a priority check, especially of related online
   guarantees. See [source limits](literature.md#review-draft-comparison--19-december-2026).
+
+## 2026-12-19 · EV1 review packets
+
+- Froze the forward manuscript and code at fc9e1a0. Prepared four
+  [isolated assignments](review/README.md) and an empty findings register.
+  The derivation packet exposes the conjecture and no proof.
+- Replayed the 30 EV tests and bash verify.sh. Built four ZIP files
+  with Typst 0.13.1, checked contents and checksums, and ran all 14
+  forward tests in a temporary extraction without repository imports.
+- No reviews were commissioned or completed. Await separate reports
+  before consolidation. Research scope and claim status are unchanged.

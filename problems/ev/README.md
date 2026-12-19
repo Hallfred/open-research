@@ -19,6 +19,9 @@ review is claimed.
 
 ## Review draft
 
+Use the [review guide](review/README.md) for the four isolated assignments
+and the [findings register](review/findings.md) for consolidation.
+
 [Minimum advance notice for binary EV charging with a common start](notice-paper.typ)
 is a six-page working paper. It covers the forward problem through
 the least announcement calendar, the dispatch policy and the fast
