@@ -474,3 +474,8 @@ our own [final-drop examples](inverse.md#arbitrary-lengths-when-the-first-decisi
 The refuted conjecture was internal. The inverse-problem screen above
 concerns the same prescribed information requirements. No additional
 priority search specific to the new family was conducted in this step.
+
+The direct proof and the decrease in minimum fleet size compare
+with the internal [horizon transfer result](inverse.md#changing-the-exact-horizon-for-a-general-list).
+The earlier inverse search did not specifically address nonmonotonicity
+under a prescribed maximum deadline. Priority for this effect is unassessed.

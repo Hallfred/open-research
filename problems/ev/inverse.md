@@ -250,6 +250,9 @@ attains L+2. This gives a realization at L+2 with at most 2q rows.
 Conversely append one full job to reach any longer horizon. In
 particular N(T) ≤ N(L+2)+1 for T > L+2. The replacement can split a
 shared partner, so this argument alone gives no monotonicity of N.
+Indeed the [four-entry example](five.md#a-longer-horizon-can-reduce-the-minimum)
+gives N(24) = 6, N(25) = 5 and N(26) = 6. The same effect occurs
+for every list length of at least four.
 
 **N(T) is constant for T ≥ 2L+1.** To compare two such horizons,
 use a minimum realization. Every row outside the chosen witnesses

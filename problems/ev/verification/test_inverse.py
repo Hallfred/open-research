@@ -31,6 +31,54 @@ class TestInverse(unittest.TestCase):
                 self.assertEqual(tuple(jobs), EARLY + PARTNERS)
                 self.assertEqual(expected, TARGET)
 
+    def test_variable_decisions(self):
+        for s in range(11, 19):
+            for a, c, f in combinations(range(3, s-4), 3):
+                if c < a+2:
+                    continue
+                base = ((a, s+a), (c, s+c), (f, s+f+2), (s-3, 2*s-1), (s+1, 2*s))
+                full = tuple((k, s+k+(2 if k > c else 0)) for k in range(1, s-2))
+                for expected in (base, full + base[-1:]):
+                    rows = [(d, 1 if k <= c or k == s+1 else d-1) for k, d in expected]
+                    jobs = rows + [(2*s+1, s), (2*s+2, s+3), (2*s+2, s+2)]
+                    self.assertEqual(requirements(jobs), expected)
+
+    def test_five_car_counts(self):
+        # With q+1 jobs there is exactly one row at each listed deadline
+        # and one interior terminal job. Earlier rows cannot change the
+        # minimum pair index at any later deadline.
+        target = TARGET[1:]
+
+        def count(i, later):
+            if i < 0:
+                self.assertEqual(requirements(later), target)
+                return 1
+            k, d = target[i]
+            total = 0
+            for x in range(1, d):
+                jobs = ((d, x),) + later
+                indices = [t for t, h, _, _ in pairs(jobs) if h == d]
+                if indices and min(indices) == k:
+                    total += count(i-1, jobs)
+            return total
+
+        for horizon, expected in ((24, 0), (25, 2), (26, 0)):
+            self.assertEqual(sum(count(3, ((horizon, b),))
+                                 for b in range(2, horizon-1)), expected)
+
+    def test_decreasing_minimum(self):
+        for s in (11, 12, 19, 50):
+            for prefix in ((5,), (4, 5)):
+                targets = tuple((k, s+k) for k in prefix)
+                targets += tuple((k, s+k+2) for k in range(6, s-4))
+                targets += ((s-3, 2*s-1), (s+1, 2*s))
+                early = [(d, 2 if k <= 5 else d-1) for k, d in targets[:-1]]
+                early.append((2*s, 1))
+                separate = [(2*s+2, s+3), (2*s+2, s+2)]
+                shared = [(2*s+3, s+3)]
+                for extra in (separate, shared, shared + [(2*s+4, 2*s+4)]):
+                    self.assertEqual(requirements(early + extra), targets)
+
     def test_five_to_eight(self):
         for count in range(4):
             for extra in combinations(INSERTIONS, count):

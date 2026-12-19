@@ -645,3 +645,33 @@ No model assumptions or existing reference results changed.
   Decide between M(5) = 9 and 10 by trying to compress four disjoint
   suffix pairs to seven suffix rows at the shortest horizon. Check
   whether additional forced partners can accumulate for longer lists.
+
+## 2026-12-19 · Direct proof and an exact-horizon decrease
+
+- **Derivation.** The [pair bounds](five.md#direct-proof) first
+  force the last early demand to 1 up to reflection. The alternative
+  forces the third row to violate the second row's idle bound.
+  The remaining inequalities force the other demands. The proof
+  works for 3 ≤ a, a+2 ≤ c < f ≤ s−5. This removes the arithmetic
+  oracle from the lower bound and extends the family.
+- **Changing the assumptions.** Removing the first requirement leaves
+  the last three demands forced while the second demand can rise to
+  2. Two partners can then coincide at exactly one horizon. This
+  gives a [decrease followed by an increase](five.md#a-longer-horizon-can-reduce-the-minimum)
+  for every length from four onward. The earlier feasibility transfer
+  does not preserve fleet size.
+- **Exploration.** For 7 ≤ T ≤ 16 a scratch search tried all three
+  distinct deadlines in 2,…,T−2, early demands 1 or d−1 and one
+  interior partner at T+1. For each distinct three-entry output
+  the idle-coordinate search found a realization at T with at most
+  four jobs. This only rules out decreases to four for those
+  constructions in the tested range.
+- **Local checks.** Reproduced the baseline. All 27 EV tests and
+  the three Z3 checks passed with CHECK_FIVE_SMT=1. A separate
+  backwards enumeration found 0, 2, 0 five-car fleets for the
+  four-entry example. bash verify.sh passed. No external review,
+  priority determination or submission.
+- **Next.** Test whether M(5) ≤ 9 using private suffix partners.
+  Seek a classification of horizon decreases at length three.
+  Review both proofs independently and broaden the literature search
+  for realization under a fixed maximum deadline.

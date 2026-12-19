@@ -321,5 +321,19 @@ maximum over five-entry lists is now either nine or ten.
 The fixed finite calculation leaves one early demand vector up to
 symmetry. The default suite now has 24 EV tests. Z3 4.13.3 additionally
 checked the general forced-demand lemma with unbounded deadlines and
-list parameter. The general proof relies on that arithmetic result.
+list parameter. The subsequent direct proof removes this dependency.
 All results are local candidates under the pair characterization.
+
+## Direct lower bound and nonmonotonicity · 19 December 2026
+
+The [direct proof](five.md#direct-proof) uses only inequalities from
+the pair characterization. It allows variable first decisions
+3 ≤ a, a+2 ≤ c < f ≤ s−5 and preserves the q+4 bound. The maximum
+for q = 5 remains between nine and ten.
+
+For every q ≥ 4 a [related family](five.md#a-longer-horizon-can-reduce-the-minimum)
+has minimum q+2, then q+1, then q+2 as the horizon increases by
+two hours from its shortest value. The last value persists. This
+answers our question about possible decreases in the minimum.
+The four-entry example admits exactly two five-car fleets at hour
+25 and none at hours 24 and 26, counting jobs in deadline order.

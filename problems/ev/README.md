@@ -20,9 +20,10 @@ review is claimed.
 ## Which fleets require a given calendar?
 
 [Five requirements can force nine cars](five.md). The same construction
-gives a lower bound of q+4 for every q ≥ 5. The default tests check
-the small obstruction. Run `CHECK_FIVE_SMT=1 bash verify-ev.sh` with
-Z3 for the unbounded lemma.
+gives a lower bound of q+4 for every q ≥ 5 by a direct argument.
+[A longer horizon can reduce the minimum](five.md#a-longer-horizon-can-reduce-the-minimum)
+for every q ≥ 4. Run `CHECK_FIVE_SMT=1 bash verify-ev.sh` with Z3
+for optional arithmetic checks of both arguments.
 
 For four requirements the [computer-assisted argument](four.md)
 gives an exact worst case of seven cars. To replay the symbolic
