@@ -466,3 +466,11 @@ for the QF_LIA language. Difference constraints are the unit-coefficient
 case of the integer elimination discussed above. This work changes
 the computational evidence for the scheduling claim. It does not
 establish a new solver method or resolve priority.
+
+## Scope of the five-entry comparison
+
+The [five-entry family](five.md) strengthens the lower bound from
+our own [final-drop examples](inverse.md#arbitrary-lengths-when-the-first-decision-exceeds-its-lead).
+The refuted conjecture was internal. The inverse-problem screen above
+concerns the same prescribed information requirements. No additional
+priority search specific to the new family was conducted in this step.

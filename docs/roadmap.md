@@ -12,8 +12,9 @@ partner deadlines and the [demand adjustment lemma](../problems/ev/compression.m
 The [second arithmetic replay](../problems/ev/four-smt.md) checks
 the four-entry result with Z3 and a separate projection algorithm.
 Prioritize independent mathematical review of the alternative-partner
-argument and the reduced cover. Investigate whether the q+3 pattern
-survives five entries before attempting a general proof.
+argument and the reduced cover. The [five-entry family](../problems/ev/five.md)
+breaks the q+3 pattern. Seek a direct proof of its forced-demand
+lemma and determine whether the five-entry maximum is nine or ten.
 See the [EV research log](../problems/ev/research-log.md)
 for priorities and the [literature comparison](../problems/ev/literature.md)
 for the earlier two-load example.

@@ -19,6 +19,11 @@ review is claimed.
 
 ## Which fleets require a given calendar?
 
+[Five requirements can force nine cars](five.md). The same construction
+gives a lower bound of q+4 for every q ≥ 5. The default tests check
+the small obstruction. Run `CHECK_FIVE_SMT=1 bash verify-ev.sh` with
+Z3 for the unbounded lemma.
+
 For four requirements the [computer-assisted argument](four.md)
 gives an exact worst case of seven cars. To replay the symbolic
 inclusion run `CHECK_FOUR_COVER=1 bash verify-ev.sh` from the repository

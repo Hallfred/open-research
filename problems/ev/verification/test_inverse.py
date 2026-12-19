@@ -7,10 +7,45 @@ import unittest
 from inverse import compress, minimum_fleet, prepend_demand
 from preview import requirements
 from verification.test_notice import pairs
+from verification.five import EARLY, INSERTIONS, PARTNERS, TARGET, scaled, suffixes
 from verification.four_smt import family, eliminate
 
 
 class TestInverse(unittest.TestCase):
+    def test_five_forced_demands(self):
+        stages = list(suffixes())
+        self.assertEqual(list(map(len, stages)), [10, 88, 61, 2, 1])
+        self.assertEqual(stages[-1], [EARLY])
+
+    def test_scaled_family(self):
+        for s in (11, 12, 13, 21, 70, 200):
+            targets = scaled(s)
+            extra = tuple((k, k+s+2) for k in range(6, s-5))
+            expected = targets[:2] + extra + targets[2:]
+            jobs = [(d, 1 if k <= 5 or k == s+1 else d-1) for k, d in expected]
+            jobs.extend([(2*s+1, s), (2*s+2, s+3), (2*s+2, s+2)])
+            self.assertEqual(len(expected), s-6)
+            self.assertEqual(requirements(jobs), expected)
+            self.assertEqual(requirements(jobs + [(3*s, 3*s)]), expected)
+            if s == 11:
+                self.assertEqual(tuple(jobs), EARLY + PARTNERS)
+                self.assertEqual(expected, TARGET)
+
+    def test_five_to_eight(self):
+        for count in range(4):
+            for extra in combinations(INSERTIONS, count):
+                expected = tuple(sorted(TARGET + tuple(r for r, _ in extra)))
+                base = EARLY + PARTNERS + tuple(x for _, x in extra)
+                for horizon in (24, 25, 45):
+                    jobs = base if horizon == 24 else base + ((horizon, horizon),)
+                    self.assertEqual(max(jobs)[0], horizon)
+                    self.assertEqual(len(jobs), len(expected)+3+(horizon > 24))
+                    self.assertEqual(requirements(jobs), expected)
+                    raw = {(k, d) for k, d, _, _ in pairs(jobs)}
+                    self.assertTrue(set(expected) <= raw)
+                    for t, h in raw:
+                        self.assertTrue(any(k <= t and d >= h for k, d in expected))
+
     def test_reconstruct_four(self):
         # Evaluate the symbolic construction at its seed without an SMT solver.
         fleets = json.loads(Path(__file__).with_name('four_fleets.json').read_text())

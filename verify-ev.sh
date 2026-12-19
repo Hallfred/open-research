@@ -8,3 +8,6 @@ fi
 if [[ ${CHECK_FOUR_SMT:-0} == 1 ]]; then
     python3 -B -m verification.four_smt
 fi
+if [[ ${CHECK_FIVE_SMT:-0} == 1 ]]; then
+    python3 -B -m verification.five
+fi

@@ -288,8 +288,8 @@ check over unbounded integer parameters.
   less than its lead, passing the pair test and the closed suffix
   test where applied. It found 1,840 feasible lists, each with a
   forward-checked witness of at most eight rows. This exploratory
-  check gives no universal upper bound. For q ≥ 5 the bounds here
-  remain q+3 and 2q.
+  check gives no universal upper bound. The larger example below
+  refutes the extrapolation from this screen.
 
 ## Second four-entry arithmetic replay · 19 December 2026
 
@@ -309,3 +309,17 @@ at every seed. See the [replay instructions](four-smt.md#reproduce)
 for the separate unbounded checks. The original seeds and reference
 outputs are unchanged. Both approaches rely on the same mathematical
 reduction. External review, acceptance and priority remain open.
+
+## Five entries and longer lists · 19 December 2026
+
+The [new family](five.md) gives a candidate **q+4 ≤ M(q) ≤ 2q**
+for every q ≥ 5. The upper bound is unchanged. The conjectured q+3
+upper bound fails already for (3,14),(5,16),(6,19),(8,21),(12,22).
+Its minimum is eight at T = 24 and nine at every T ≥ 25. The
+maximum over five-entry lists is now either nine or ten.
+
+The fixed finite calculation leaves one early demand vector up to
+symmetry. The default suite now has 24 EV tests. Z3 4.13.3 additionally
+checked the general forced-demand lemma with unbounded deadlines and
+list parameter. The general proof relies on that arithmetic result.
+All results are local candidates under the pair characterization.

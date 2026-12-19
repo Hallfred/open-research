@@ -613,3 +613,35 @@ No model assumptions or existing reference results changed.
   optional EV checks, the 21 EV tests and bash verify.sh passed.
   This is local computational corroboration. The model reduction
   and seed data are shared. Independent review and priority remain open.
+
+## 2026-12-19 · The q+3 conjecture fails
+
+- **Discovery.** In scratch Python and Z3 experiments, searched for
+  five-entry targets at the shortest horizon with one initial row
+  and four witness pairs. Tried to cover them by seven-job examples.
+  Fixing the extra deadline at a constant offset from a listed one
+  produced a sequence of shifting offsets. That behavior alone says
+  nothing about the bound. Allowing a free extra deadline, projecting
+  its lower and upper bounds after eliminating demands, and solving
+  concrete instances directly gave a candidate at deadlines
+  111,163,201,213,214 with indices 17,69,75,90,122.
+- Reducing coordinates and varying the final decision led to the
+  [25-hour example](five.md). The experimental cover and its negative
+  solver queries are unnecessary for the proof. No reference output
+  was changed. The five early demands from a suffix enumeration
+  suggested the parameterized family. Its three late partners are
+  forced into the last two hours of the shortest horizon.
+- **Checks.** The finite relaxation survives in sizes 10,88,61,2,1.
+  From problems/ev, `python3 -B -m experiments.five_demands` found
+  exactly the two complementary vectors using all 1,474,200 tuples
+  and a different pair formula. The optional CHECK_FIVE_SMT replay
+  checked the general lemma in Z3 4.13.3. A scratch check with the
+  same solver used both orientations and only shortened partner
+  demands x+2−k and x+k, again excluding all other vectors.
+  All 24 EV tests and bash verify.sh passed.
+  These local checks share the mathematical model. No external review,
+  submission or priority claim.
+- **Next.** Seek a human-checkable proof of the forced demands.
+  Decide between M(5) = 9 and 10 by trying to compress four disjoint
+  suffix pairs to seven suffix rows at the shortest horizon. Check
+  whether additional forced partners can accumulate for longer lists.
