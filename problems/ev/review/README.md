@@ -2,8 +2,7 @@
 
 Review the forward notice theorem in the six-page draft frozen at
 `fc9e1a0421fced5832d34f6bd54a708458e63d27`. The inverse project is parked.
-The four assignments can proceed concurrently. No reviewer has been
-contacted. Keep this guide and the [register](findings.md) with the coordinator.
+The four assignments can proceed concurrently. All four reports have been received. See the [targeted recheck](recheck.md). Keep this guide and the [register](findings.md) with the coordinator.
 
 ## Dispatch
 
@@ -41,8 +40,8 @@ python3 -B problems/ev/review/package.py
 (cd build/ev/review && sha256sum -c SHA256SUMS)
 ```
 
-The builder reads the role briefs and [report instructions](report.md)
-from this directory and takes the manuscript and code from the frozen
+The builder reads the role briefs and report instructions from Git commit
+`a5a7ebc` to prevent local reports from leaking into the packets and takes the manuscript and code from the frozen
 commit. Generated files are ignored by Git. Keep the distributed copies
 and their checksums together. Rebuilding replaces local archives and
 timestamps may change their hashes. For a revised manuscript use a

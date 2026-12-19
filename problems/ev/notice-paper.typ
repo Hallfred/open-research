@@ -6,9 +6,9 @@
 #set document(title: title)
 #set page(paper: "a4", margin: (x: 25mm, top: 26mm, bottom: 24mm),
   header: small([MINIMUM ADVANCE NOTICE #h(1fr) BINARY EV CHARGING]),
-  footer: small([Review draft · 19 December 2026 #h(1fr) #context counter(page).display("1 / 1", both: true)]))
-#set text(font: "Libertinus Serif", size: 12pt, lang: "en")
-#set par(justify: true, leading: 0.61em, spacing: 0.78em)
+  footer: small([Revised draft · 19 December 2026 #h(1fr) #context counter(page).display("1 / 1", both: true)]))
+#set text(font: "Libertinus Serif", size: 11.5pt, lang: "en")
+#set par(justify: true, leading: 0.55em, spacing: 0.68em)
 #set heading(numbering: "1.")
 #show heading: set text(fill: ink)
 #show heading.where(level: 2): set text(size: 12pt, fill: accent)
@@ -29,7 +29,7 @@
   start, we characterize all sufficient calendars of prefix announcements.
   Each pair of cars imposes at most one deadline for disclosure. The
   resulting least calendar can be computed in $O(n log(n+1))$ operations
-  for $n$ cars. A greedy policy attains it. For each indispensable
+  for $n$ cars. A policy combining two established greedy rules attains it. For each indispensable
   announcement we construct two feasible profiles that force incompatible
   decisions, even in the presence of all other cars.
 ]
@@ -71,10 +71,18 @@ needed for each fleet.
 
 The distinction matters when defining the service offered. A method
 may decompose a given full trajectory [4] or guarantee disaggregation
-inside an advertised region with feedback [5]. Here the command set
+inside an advertised region with feedback [5, abstract]. Here the command set
 is fixed at the entire set of profiles feasible with full information.
 Every feasible profile consistent with the announcements so far must still
 be possible after the next decision.
+
+In scheduling terms, the command gives the number of processors to use
+in a slot. Sanlaville and Schmidt [7, §5.3] describe a preemptive
+scheduling method that needs event information through the next due
+date. Angeli et al. [8, §III.B] exhibit incompatible causal choices
+for storage units with different availability windows. Our question
+is which binding prefixes suffice and which are necessary, for each
+given fleet with binary decisions.
 
 #pagebreak()
 = A criterion for all announcement calendars
@@ -123,7 +131,7 @@ a job cannot decrease $L^*$ because the old pairs persist.
 
 For the example of Mo et al. [3], the jobs are $(3,2),(6,4)$.
 The profiles $(1,2,0,1,1,1)$ and $(1,2,2,1,0,0)$ require opposite first
-decisions. The formula gives $k=1$ and $L^*=2$. The proof below also
+decisions. Their shared prefix already implies $L^* >= 2$. The formula gives $k=1$ and $L^*=2$. The proof below also
 supplies a policy at that threshold.
 
 *Interpretation of the index.* For an eligible pair put $r=H-d$. The number $k-1$ is
@@ -144,6 +152,12 @@ conform to the policy's next column.
 
 == Plan the rows with visible deadlines
 
+This step specializes the generalized Ryser algorithm of Brualdi and
+Dahl [9]. Transpose the remaining matrix and order job columns by
+decreasing deadline. Their allowed slot sets are nested. Filling from
+the right starts with the earliest deadline, whose relevant margins
+are all visible.
+
 Ignore completed jobs. While the earliest remaining deadline $d$
 satisfies $d <= F(t)$, take a job with that deadline and residual
 demand $A$. Place its $A$ charges in the slots with the largest
@@ -161,6 +175,10 @@ Iteration fixes the current row for this schedule. The selected
 slots are the same for every continuation.
 
 == Dispatch the remaining rows
+
+For a common deadline, longest remaining duration already gives
+causal allocation [10, Theorem 2]. We show when the calendar permits
+this priority across different deadlines.
 
 Charge every job whose residual demand equals its number of remaining
 slots. Fill the residual current command from the other unfinished
@@ -247,8 +265,9 @@ on $P$ in either profile.
 For an extra job $(D,e)$ let $u=|U inter [1,D]|$,
 $q_l=|V_l inter [1,D]|$ and $v=max(q_0,q_1)$. In profile $l$ order
 its slots by taking eligible $U$ first, then $v$ slots of $[d,D]$
-starting with all eligible $V_l$, then everything left. Use increasing
-order within each group. The block fits because both eligible hidden
+starting with all eligible $V_l$, then everything left. Sort eligible
+$V_l$ and the padding separately in increasing order, keeping the
+padding last within the block. Sort $U$ and the final group increasingly. The block fits because both eligible hidden
 sets lie in $[d,D]$. Charge in the first $e$ positions.
 
 The job saturates $S_l$ since its eligible part occupies the first
@@ -257,7 +276,7 @@ and starts with the eligible part of $P$. Thus the use on $P$ is $min(k,D,max(0,
 constructed rows makes both sets tight and leaves the one-unit
 contradiction intact. This proves necessity and Theorem 1.
 
-#set par(leading: 0.61em, spacing: 0.78em)
+#set par(leading: 0.55em, spacing: 0.68em)
 
 #pagebreak()
 = From pairs to an announcement schedule
@@ -324,14 +343,13 @@ compared with eighteen for the fixed rule.
 
 #pagebreak()
 = Checks and scope
+#show raw: set text(size: 9pt)
 
 The theorem follows from the two constructions. To test the information
 timing separately, we enumerated labeled schedules for each small
-fleet and grouped them by aggregate profile. Starting from complete
-schedules, we worked backwards. For every observed prefix at decision
+fleet and grouped them by aggregate profile. Initialize each full profile with all its labeled schedules and work backwards. For every observed prefix at decision
 $t$, truncate the surviving histories of each possible next observation
-to $t$ columns and intersect the resulting sets. An empty intersection
-rules out a policy. A surviving history can be extended separately
+to $t$ columns and intersect the resulting sets. Retain empty sets. Require a nonempty result separately for every first observation. A surviving history can be extended separately
 after each next observation, which gives the converse by induction.
 
 #align(center)[
@@ -363,8 +381,22 @@ variant, or for unequal charging rates or forecast revisions. If only
 a subset of feasible profiles is offered, the same policy still works,
 but the two profiles needed to prove necessity may be absent.
 
+== Reproduction
+
+From the accompanying EV directory use Python 3.10 or later.
+
+```
+python3 -B -m unittest verification.test_preview verification.test_notice
+```
+
+The labeled game enumerates all feasible row schedules before
+examining announcement histories. The direct pair comparison uses
+a quadratic loop over jobs. Neither check calls the dispatcher to
+decide whether a calendar is sufficient.
+
+#pagebreak()
 #heading(numbering: none)[References]
-#set text(size: 10.4pt)
+#set text(size: 11.6pt)
 #set par(justify: false, spacing: 0.62em)
 #enum(numbering: "[1]", indent: 0pt, body-indent: 0.55em,
   [W. Chen, L. Qiu and P. Varaiya. #ref("https://doi.org/10.1109/CDC.2015.7403358")[Duration-deadline jointly differentiated energy services.] IEEE Conference on Decision and Control, 7220–7225 (2015).],
@@ -372,4 +404,8 @@ but the two profiles needed to prove necessity may be absent.
   [Y. Mo, W. Chen, L. Qiu and P. Varaiya. #ref("https://arxiv.org/abs/1906.02904v1")[Market implementation of multiple-arrival multiple-deadline differentiated energy services.] arXiv:1906.02904v1, §5, Proposition 11 (2019).],
   [K. Mukhi, G. Loho and A. Abate. #ref("https://arxiv.org/abs/2503.23458v2")[Exact characterization of aggregate flexibility via generalized polymatroids.] arXiv:2503.23458v2, §V (2025).],
   [X. Wang, S. Wang, L. Du and Y. Chen. #ref("https://doi.org/10.1109/TTE.2025.3593904")[Online hierarchical aggregate power flexibility characterization of EV charging stations with disaggregation feasibility guarantee.] _IEEE Transactions on Transportation Electrification_ 11, 13274–13286 (2025).],
-  [P. M. Fenwick. #ref("https://doi.org/10.1002/spe.4380240306")[A new data structure for cumulative frequency tables.] _Software: Practice and Experience_ 24, 327–336 (1994).])
+  [P. M. Fenwick. #ref("https://doi.org/10.1002/spe.4380240306")[A new data structure for cumulative frequency tables.] _Software: Practice and Experience_ 24, 327–336 (1994).],
+  [E. Sanlaville and G. Schmidt. #ref("https://doi.org/10.1007/s002360050143")[Machine scheduling with availability constraints.] _Acta Informatica_ 35, 795–811 (1998).],
+  [D. Angeli, Z. Dong and G. Strbac. #ref("https://arxiv.org/abs/2203.08659")[On optimal coordinated dispatch for heterogeneous storage fleets with partial availability.] arXiv:2203.08659 (2022).],
+  [R. A. Brualdi and G. Dahl. #ref("https://doi.org/10.1007/978-0-8176-4543-4_6")[Constructing (0,1)-matrices with given line sums and certain fixed zeros.] In _Advances in Discrete Tomography and Its Applications_, 113–123 (2007).],
+  [A. Nayyar et al. #ref("https://arxiv.org/abs/1404.1112")[Duration-differentiated services in electricity.] arXiv:1404.1112 (2014).])

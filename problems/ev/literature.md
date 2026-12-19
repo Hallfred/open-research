@@ -519,3 +519,22 @@ lookahead and processor availability. They returned few direct matches
 and substantial noise. No matching general calendar criterion was
 identified in this pass. Repositories and unpublished submissions
 were not systematically covered. Priority remains open.
+
+## EV1 revisions
+
+The priority report identified the visible-row rule as generalized
+Ryser on the transpose, with job columns ordered by decreasing deadline.
+The nested sets and largest residual margins agree with that translation.
+The [Brualdi–Dahl chapter](https://doi.org/10.1007/978-0-8176-4543-4_6)
+was reported read by the reviewer. Direct retrieval failed here.
+[Nayyar et al., Theorem 2 and Appendix C](https://arxiv.org/pdf/1404.1112)
+give the shared-deadline priority and exchange precedent.
+
+[Sanlaville and Schmidt, §5.3](https://doi.org/10.1007/s002360050143)
+describe Schmidt's maximum-lateness approach as needing information about
+events before the next due date. This provides a precedent for limited
+advance information. [Angeli et al., §III.B](https://arxiv.org/pdf/2203.08659)
+give an explicit two-device causal impossibility under partial availability.
+Neither comparison supplies the fleet-specific necessary and sufficient
+prefix inequalities in the passages checked. The strongest unresolved
+comparison remains the full Wang et al. article and supplements.

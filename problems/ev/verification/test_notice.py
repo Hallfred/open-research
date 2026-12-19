@@ -75,7 +75,19 @@ class TestNotice(unittest.TestCase):
                     self.assertIn(tuple(history), schedules)
                     self.assertEqual(policy.window_size, 0)
                     traces += 1
-        print(f"Calendars checked {games} games, {winning} feasible, {traces} policy runs")
+        print(f"Calendars checked {games} games, {winning} winning, {traces} policy runs")
+
+    def test_review_boundaries(self):
+        # The hidden block in profile 1 must prioritize slot 3 over padding 2.
+        jobs = ((2, 1), (5, 3), (3, 1))
+        witness = _witness(jobs, (1, 2, 0, 1))
+        self.assertEqual(set(witness[1][1][2]), {3})
+        self.assertEqual(conflict(jobs, witness), (1, 2))
+        # Different first observations need not share a first allocation.
+        actions = plans(((2, 1), (2, 1)))
+        self.assertTrue(attainable(actions, (1, 2)))
+        self.assertFalse({s[0] for s in actions[(0, 2)]} &
+                         {s[0] for s in actions[(2, 0)]})
 
     def test_paper_example(self):
         # All three pairs of profiles are feasible. Only the middle pair

@@ -374,3 +374,10 @@ from the labeled calendar games, dispatch traces, deadline sweep and
 extra-job checks above. The replay totals agree with those counts.
 The six pages were compiled and inspected locally. No independent
 mathematical review, external acceptance or priority finding is implied.
+
+## EV1 review revision · 19 December 2026
+
+[Four AI reports](review/findings.md) support retaining Theorem 1.
+The revised draft credits prior algorithms and clarifies two proof
+details. The new boundary test brings the EV suite to 31 tests.
+No numerical benchmark changed. Targeted re-review remains pending.

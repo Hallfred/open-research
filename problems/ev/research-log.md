@@ -750,3 +750,13 @@ No model assumptions or existing reference results changed.
   forward tests in a temporary extraction without repository imports.
 - No reviews were commissioned or completed. Await separate reports
   before consolidation. Research scope and claim status are unchanged.
+
+## 2026-12-19 · EV1 consolidation
+
+Received four AI reports over the brief paths. Preserved the originals
+locally and pinned the packet builder to the original brief commit.
+[Findings](review/findings.md) record exposures, the alternative proof,
+source limits, revisions and disposable mutation checks. Baseline EV
+and bash verify.sh passed. Revised EV tests passed with unchanged counts.
+Compiled the seven-page revision with Typst 0.13.1. Next action is one
+targeted recheck, with no submission or new case expansion.

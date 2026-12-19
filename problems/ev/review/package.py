@@ -8,14 +8,15 @@ from zipfile import ZipFile, ZIP_DEFLATED
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE = 'fc9e1a0421fced5832d34f6bd54a708458e63d27'
+BRIEFS = 'a5a7ebcbc9130137dbf0ff9d8dd5a9fc763b71d4'
 OUTPUT = ROOT / 'build/ev/review'
 CODE = ['preview.py'] + ['verification/' + name + '.py' for name in (
     'calendars', 'check', 'common_prefix', 'game', 'test_notice', 'test_preview')]
 
 
-def snapshot(path):
+def snapshot(path, revision=BASE):
     return subprocess.check_output(
-        ['git', 'show', f'{BASE}:problems/ev/{path}'], cwd=ROOT)
+        ['git', 'show', f'{revision}:problems/ev/{path}'], cwd=ROOT)
 
 
 def main():
@@ -29,8 +30,8 @@ def main():
         pdf = src.with_suffix('.pdf').read_bytes()
     manifest = []
     for role in ('derivation', 'adversarial', 'implementation', 'priority'):
-        prompt = (HERE / f'{role}.md').read_text(encoding='utf-8')
-        prompt += '\n' + (HERE / 'report.md').read_text(encoding='utf-8')
+        prompt = snapshot(f'review/{role}.md', BRIEFS).decode()
+        prompt += '\n' + snapshot('review/report.md', BRIEFS).decode()
         prompt += f'\nPacket ID EV1-{role}\n'
         files = {'START.md': prompt.encode()}
         if role != 'derivation':

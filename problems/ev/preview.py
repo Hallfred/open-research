@@ -1,4 +1,4 @@
-"""Binary charging with common availability from slot one. See proof.md."""
+"""Binary charging with common availability from slot one. See notice-paper.typ."""
 from bisect import bisect_right
 from collections import deque
 from itertools import groupby
