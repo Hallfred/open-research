@@ -2,19 +2,18 @@
 
 ## EV scheduling
 
-**Review stage · 19 December 2026.** The [six-page draft](../problems/ev/notice-paper.typ)
-addresses one question. Given a known fleet, when must the operator
-announce each aggregate command? It contains the model, characterization,
-both proof directions, computation and checks. See the [build instructions](../problems/ev/README.md#review-draft).
+**Scope frozen for review · 19 December 2026.** The [nine-page draft](../problems/ev/notice-paper.typ)
+characterizes exactly when each aggregate command must be known.
+The [extensions](../problems/ev/extensions.md) cover supply bounds,
+integer charging rates and controller requests. See the [build instructions](../problems/ev/README.md#review-draft).
 
-1. Prioritize an independent reading of the two exchanges and the
-   tight-set construction, especially the extension to every extra
-   car. The [longer proof](../problems/ev/proof.md) includes an
-   alternative flow argument.
-2. Check the [priority comparison](../problems/ev/literature.md)
-   against any competing theorem and verify version-specific citations.
-   A matching theorem or a failed proof step would warrant reopening
-   the mathematics. Otherwise focus revisions on review findings.
+1. Use the [combined targeted recheck](../problems/ev/review/extensions.md)
+   once. The four [EV1 reports](../problems/ev/review/findings.md)
+   predate Sections 7 and 8. Check the new proofs and physical game.
+2. Resolve [source questions](../problems/ev/literature.md) on
+   Brualdi–Dahl and Wang et al. or qualify the comparisons. Priority
+   remains open. After substantive corrections, stop for a decision
+   about human review. Defer continuous rates and selective disclosure.
 3. Keep [inverse realization](../problems/ev/inverse.md) separate.
    The [four-entry cover](../problems/ev/four.md) and [five-entry
    exchange](../problems/ev/exchange.md) give a natural stopping point

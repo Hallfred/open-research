@@ -789,3 +789,19 @@ targeted recheck, with no submission or new case expansion.
   did not change. bash verify.sh passed. Rendered the nine-page
   working paper locally with Typst 0.13.1. These additions await
   review. There is no novelty decision, submission or external contact.
+
+## 2026-12-19 · EV2 scope freeze
+
+The [combined recheck](review/extensions.md) uses the forward paper
+and code from 1547f97. Built build/ev/ev2/recheck.zip with
+[the EV2 builder](review/package_ev2.py). Local archive SHA-256
+`b1ad3614dfaf446c09ff28d653c08cf59b81ec2e261e193c14a40193ed354b6e`.
+Checked membership, checksum and agreement with the current forward
+sources. Both manuscript commands passed in a clean extraction
+(15 + 4 tests). The earlier packets and private reports are separate.
+
+Next, obtain one targeted review, especially the two full-text
+comparisons and the new transfer arguments. Resolve material issues
+or qualify comparisons, then stop for a human review decision.
+Continuous rates, selective disclosure and further inverse cases
+remain parked. No packet was sent.

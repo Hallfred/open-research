@@ -69,3 +69,22 @@ new packet ID, snapshot and output directory.
 The next decision is whether to seek human feedback or prepare a venue
 version. Record AI assistance and verify authorship and venue requirements
 at that point. External contact or submission needs separate authorization.
+
+## EV2 · combined targeted recheck
+
+For the expanded nine-page draft use **build/ev/ev2/recheck.zip**
+in place of the earlier seven-page recheck. The [brief](extensions.md)
+covers Sections 7 and 8 and incorporates the remaining EV1 questions.
+With the same tools as above run
+
+```sh
+python3 -B problems/ev/review/package_ev2.py
+(cd build/ev/ev2 && sha256sum -c SHA256SUMS)
+```
+
+The packet contains the EV2 brief, the previous recheck questions,
+the PDF, source and forward Python files from 1547f97, plus two diffs
+limited to those source paths. They cover fc9e1a0 to 767d810 and
+767d810 to 1547f97. Exclude all private reports. Reviewers should
+use START.md and return their findings separately. This is a single
+targeted pass. The earlier four assignments are complete.

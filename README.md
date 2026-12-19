@@ -17,7 +17,8 @@ The [inverse problem](problems/ev/inverse.md) asks which calendars arise
 and how few cars can require them. See the [proof audit](problems/ev/proof-audit.md)
 and [structural exploration](problems/ev/structure.md) for background.
 The [review draft](problems/ev/notice-paper.typ) gives a standalone
-argument for the notice theorem. See [how to build the PDF](problems/ev/README.md#review-draft).
+argument for the notice theorem, including [integer rates, supply limits
+and adaptive requests](problems/ev/extensions.md). See [how to build the PDF](problems/ev/README.md#review-draft).
 Run `bash verify-ev.sh` for the game, dispatcher and witness checks.
 Use `CHECK_FOUR_COVER=1 bash verify-ev.sh` with libisl for the
 [computer-assisted four-entry bound](problems/ev/four.md).

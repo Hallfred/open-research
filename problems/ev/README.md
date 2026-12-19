@@ -19,12 +19,13 @@ review is claimed.
 
 ## Review draft
 
-See the [consolidated reviews](review/findings.md) and [targeted recheck](review/recheck.md).
+See the [consolidated reviews](review/findings.md) and the [combined targeted recheck](review/extensions.md).
 
 [Minimum advance notice for binary EV charging with a common start](notice-paper.typ)
-is a seven-page revised working paper. It covers the forward problem through
+is a nine-page revised working paper. It covers the forward problem through
 the least announcement calendar, the dispatch policy and the fast
-algorithm. The inverse results below are separate. No solver or
+algorithm. Sections 7 and 8 cover [integer rates, supply limits and
+adaptive requests](extensions.md). The inverse results below are separate. No solver or
 inverse classification is needed to check the paper.
 
 From the repository root, with Typst 0.13.1, run
@@ -175,3 +176,29 @@ Longer windows are accepted up to the end of the horizon. The
 `lead` attribute still reports the minimum constant lead, here 3.
 `obstruction(jobs, by=t)` returns a witness for the furthest future
 command needed by decision t, or `None` when no future command is due.
+
+## Integer charging rates and requests during dispatch
+
+Use (last slot, exact kWh, maximum kW) triples. Every integer level
+from zero through the cap must be available. From the repository root
+run
+
+```bash
+python3 -B - <<'PY'
+from problems.ev.preview import rate_requirements, dispatch_rates
+
+cars = [(2, 1, 1), (4, 3, 2)]
+print(rate_requirements(cars))  # ((1, 2),)
+for end, powers in dispatch_rates(cars, iter([1, 3, 0, 0]), adaptive=True):
+    print("read through", end, "car powers", powers)
+PY
+```
+
+Each yield reports the last one-based slot consumed and the powers in
+input order. Supply must be feasible for the whole horizon. By default
+the iterator uses the least fixed calendar for exact aggregate commands.
+Set `adaptive=True` to let the controller defer some requests and
+`curtail=True` to give upper bounds with free disposal. The calendar
+calculation uses at most two row types per car. The dispatcher allocates
+min(energy, cap) unit rows per car in these one-hour units. See the
+[proof and limits](extensions.md) and [physical replay](verification/test_extensions.py).
