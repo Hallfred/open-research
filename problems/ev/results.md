@@ -290,3 +290,22 @@ check over unbounded integer parameters.
   forward-checked witness of at most eight rows. This exploratory
   check gives no universal upper bound. For q ≥ 5 the bounds here
   remain q+3 and 2q.
+
+## Second four-entry arithmetic replay · 19 December 2026
+
+The [difference-constraint and Z3 replay](four-smt.md) supports the
+same candidate M(4) = 7 with no comparison between the first decision
+and its lead needed in the reduction. It independently implements
+the symbolic arithmetic from the same concrete examples. All 104
+family reconstruction audits passed, and the seven-row premise was
+satisfiable before excluding the families and unsatisfiable afterwards.
+
+A [40-family subset](verification/four_subset.json) passed both the
+Z3 and isl universal checks with the wider target domain. All 40
+single omissions exposed a gap in the Z3 encoding. This selection
+is irredundant for that encoding. Global minimum certificate size
+is unknown. The default 21 tests include direct demand reconstruction
+at every seed. See the [replay instructions](four-smt.md#reproduce)
+for the separate unbounded checks. The original seeds and reference
+outputs are unchanged. Both approaches rely on the same mathematical
+reduction. External review, acceptance and priority remain open.

@@ -5,3 +5,6 @@ python3 -B -m unittest -v verification.test_preview verification.test_notice ver
 if [[ ${CHECK_FOUR_COVER:-0} == 1 ]]; then
     python3 -B -m verification.four_cover
 fi
+if [[ ${CHECK_FOUR_SMT:-0} == 1 ]]; then
+    python3 -B -m verification.four_smt
+fi

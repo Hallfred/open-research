@@ -456,3 +456,13 @@ for integer sets, projection, set difference and point sampling.
 The replay uses the installed GMP build. Sampling chooses an order
 of exact set operations. It supplies no probabilistic inference.
 The inverse scheduling priority assessment above remains preliminary.
+
+## Second arithmetic replay
+
+The [alternative check](four-smt.md) uses the Z3 command-line solver.
+See [de Moura and Bjørner, Z3: An Efficient SMT Solver](https://www.microsoft.com/en-us/research/publication/z3-an-efficient-smt-solver/)
+and the [SMT-LIB logic catalog](https://smt-lib.org/logics-all.shtml)
+for the QF_LIA language. Difference constraints are the unit-coefficient
+case of the integer elimination discussed above. This work changes
+the computational evidence for the scheduling claim. It does not
+establish a new solver method or resolve priority.

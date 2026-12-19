@@ -9,11 +9,11 @@ more explicit [proof](../problems/ev/proof.md) and a proposed
 review of the filler lemma, decision timing and the flow argument.
 For the [inverse problem](../problems/ev/inverse.md), check the forced
 partner deadlines and the [demand adjustment lemma](../problems/ev/compression.md).
-Prioritize checking the [four-entry cover](../problems/ev/four.md)
-with a second arithmetic engine. Audit the alternative-partner
-argument, the [equality case](../problems/ev/boundary.md) and the
-integer projections. Investigate whether the q+3 pattern survives
-five entries before attempting a general proof.
+The [second arithmetic replay](../problems/ev/four-smt.md) checks
+the four-entry result with Z3 and a separate projection algorithm.
+Prioritize independent mathematical review of the alternative-partner
+argument and the reduced cover. Investigate whether the q+3 pattern
+survives five entries before attempting a general proof.
 See the [EV research log](../problems/ev/research-log.md)
 for priorities and the [literature comparison](../problems/ev/literature.md)
 for the earlier two-load example.

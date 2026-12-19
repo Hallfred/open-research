@@ -19,6 +19,8 @@ and [structural exploration](problems/ev/structure.md) for background.
 Run `bash verify-ev.sh` for the game, dispatcher and witness checks.
 Use `CHECK_FOUR_COVER=1 bash verify-ev.sh` with libisl for the
 [computer-assisted four-entry bound](problems/ev/four.md).
+Run `CHECK_FOUR_SMT=1 bash verify-ev.sh` with Z3 for a
+[second arithmetic replay](problems/ev/four-smt.md).
 See the [research survey](discovery/README.md) for the original motivation.
 
 ## Reproduce the honeycomb calculations locally

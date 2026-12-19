@@ -7,9 +7,32 @@ import unittest
 from inverse import compress, minimum_fleet, prepend_demand
 from preview import requirements
 from verification.test_notice import pairs
+from verification.four_smt import family, eliminate
 
 
 class TestInverse(unittest.TestCase):
+    def test_reconstruct_four(self):
+        # Evaluate the symbolic construction at its seed without an SMT solver.
+        fleets = json.loads(Path(__file__).with_name('four_fleets.json').read_text())
+        for jobs in fleets:
+            events = requirements(jobs)
+            inputs = tuple(k for k, _ in events) + tuple(d for _, d in events) + (1,)
+
+            def value(form):
+                return sum(a*b for a, b in zip(form, inputs, strict=True))
+
+            times, edges, limits = family(jobs)
+            constraints, stack = eliminate(edges, limits)
+            self.assertTrue(all(value(row) >= 0 for row in constraints))
+            demand = {-1: 0}
+            for i, bounds in reversed(stack):
+                demand[i] = min(demand[j]+value(w) for j, w in bounds)
+            for i, j, w in edges:
+                self.assertLessEqual(demand[j]-demand[i], value(w))
+            rebuilt = [(value(d), demand[i]) for i, d in enumerate(times)]
+            self.assertEqual(max(rebuilt)[0], max(jobs)[0])
+            self.assertEqual(requirements(rebuilt), events)
+
     def test_four_seeds(self):
         # Check the concrete schedules independently of the symbolic lift.
         fleets = json.loads(Path(__file__).with_name('four_fleets.json').read_text())

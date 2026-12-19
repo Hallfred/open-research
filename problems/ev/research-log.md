@@ -594,3 +594,22 @@ No model assumptions or existing reference results changed.
    always be consolidated across longer suffixes.
 3. Continue checking priority under alternative scheduling formulations.
    No submission or external contact has been made.
+
+## 2026-12-19 · A second arithmetic check for four
+
+- Derived the [difference-constraint replay](four-smt.md). Removing
+  demands by all pairs of bounds worked but produced 74,300 inequalities.
+  Using equalities as pivots reduced this to 5,440. Both searches found
+  no uncovered point on the original domain.
+- The wider domain a < D works without a separate lead classification.
+  Greedy deletion left 40 of 104 families. Repeating the experiment
+  reproduced the saved indices. Removing any one of these 40 opened
+  a gap in this encoding. Dropping the designated private partner
+  conditions also left a gap in exploratory testing. Neither finding
+  excludes other constructions.
+- Z3 4.13.3 (temporary executable) checked all reconstructions, coverage
+  and deletion controls. The reduced isl run visited 21,715 regions,
+  using all 40 families. The original replay visited 22,512. Both
+  optional EV checks, the 21 EV tests and bash verify.sh passed.
+  This is local computational corroboration. The model reduction
+  and seed data are shared. Independent review and priority remain open.

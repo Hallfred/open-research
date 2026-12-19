@@ -23,6 +23,11 @@ The proof uses integer-set software for one universal inclusion below.
 It depends on the prior mathematical reductions and awaits independent
 review.
 
+**Follow-up.** The [second replay](four-smt.md) uses Python difference
+constraints and Z3. Both implementations now also support a 40-family
+proof without the reduction for 2a ≥ d. The original 104-family
+argument below remains reproducible.
+
 ## 1. Reduce to seven jobs at the shortest horizon
 
 By [horizon transfer](inverse.md#changing-the-exact-horizon-for-a-general-list),
@@ -174,8 +179,9 @@ The optional step uses Python ctypes and the system [isl library](literature.md#
 with exact integer arithmetic. Tested on Linux with libisl.so.23,
 isl 0.27 and GMP. A missing library, interrupted run or unresolved
 region supplies no proof. The proof relies on the encoding, compiler,
-runtime and library. No proof assistant or independent verifier has
-checked the inclusion.
+runtime and library. The second implementation is a local arithmetic
+cross-check. No independent mathematical review or proof assistant
+verification is claimed.
 
 The [discovery script](experiments/discover_four.py) is separate.
 From problems/ev run `python3 -B -m experiments.discover_four`

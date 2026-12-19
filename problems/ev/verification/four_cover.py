@@ -7,6 +7,7 @@ import ctypes as C
 from ctypes.util import find_library
 import json
 from pathlib import Path
+import sys
 
 from preview import requirements
 
@@ -81,9 +82,10 @@ def pieces(x):
     return items
 
 
-def necessary():
+def necessary(wide=False):
     """A superset of seven-row cases admitting no six-row realization."""
-    yield '2<=a<b<c<m and 2a<d and d+2<=e<f<l and b<e and c<f and m<l'
+    first = 'a<d' if wide else '2a<d'
+    yield f'2<=a<b<c<m and {first} and d+2<=e<f<l and b<e and c<f and m<l'
     yield 'e+2<=h<=l+2 and f+2<=i<=l+2'
     yield ('1<=x<d and 1<=y<e and 1<=z<f and 1<=w<l and '
            '2<=p<=h-2 and 2<=r<=i-2 and 2<=t<=l')
@@ -120,10 +122,10 @@ def index(first, second):
     return None
 
 
-def audit_template(poly, times, demands):
+def audit_template(poly, times, demands, wide):
     """Check the whole unprojected family via differences of demands."""
     names = TARGET+demands
-    domain = intersect(copy(poly), region(next(necessary()), names))
+    domain = intersect(copy(poly), region(next(necessary(wide)), names))
 
     def implies(rule):
         check = region(rule, names)
@@ -159,7 +161,7 @@ def audit_template(poly, times, demands):
     free(domain)
 
 
-def template(fleet):
+def template(fleet, wide=False):
     """Lift a concrete fleet to sufficient inequalities on target coordinates."""
     events = requirements(fleet)
     if len(events) != 4 or len(fleet) > 6 or max(fleet)[0] != events[-1][1]+2:
@@ -208,17 +210,17 @@ def template(fleet):
     if witnessed != set(range(4)):
         raise ValueError("missing witness")
     poly = region(' and '.join(rules), TARGET+demands)
-    audit_template(poly, times, demands)
+    audit_template(poly, times, demands, wide)
     return extend(project(poly, SET_DIM, 8, len(demands)), SET_DIM, 9)
 
 
-def check_cover(covers):
+def check_cover(covers, wide=False):
     """Yield each uncovered point, accepting one additional region on resume.
 
     Fixed replay stops immediately at the first such point. The separate
     discovery tool can continue from it. This generator owns the sets.
     """
-    clauses = [region(rule) for rule in necessary()]
+    clauses = [region(rule) for rule in necessary(wide)]
     root = copy(clauses[0])
     for guard in clauses[1:7]:
         root = intersect(root, copy(guard))
@@ -259,8 +261,8 @@ def check_cover(covers):
     return visited, len(used)
 
 
-def verify(fleets):
-    replay = check_cover([template(fleet) for fleet in fleets])
+def verify(fleets, wide=False):
+    replay = check_cover([template(fleet, wide) for fleet in fleets], wide)
     try:
         next(replay)
     except StopIteration as done:
@@ -273,5 +275,11 @@ def verify(fleets):
 if __name__ == '__main__':
     print(version().decode().strip(), flush=True)
     data = json.loads(Path(__file__).with_name('four_fleets.json').read_text())
-    verify(data)
+    if sys.argv[1:] == ['--reduced']:
+        ids = json.loads(Path(__file__).with_name('four_subset.json').read_text())
+        verify([data[i] for i in ids], wide=True)
+    elif not sys.argv[1:]:
+        verify(data)
+    else:
+        raise SystemExit("expected no arguments or --reduced")
     release_ctx(ctx)
