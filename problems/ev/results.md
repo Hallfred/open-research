@@ -1,4 +1,20 @@
-# EV preview results and audit · 18 December 2026
+# EV notice results and verification
+
+**19 December 2026.** The [nine-page draft](notice-paper.typ) passed
+the [targeted recheck](review/findings.md) without a requested correction.
+The remaining [Wang comparison](literature.md#ev2-source-check) limits
+priority claims. No human review or external acceptance is recorded.
+
+| Scope | Current replay | Evidence |
+|---|---|---|
+| Forward paper, §§1–6 | 15 tests | [Binary fleets and calendars](#verification) |
+| Forward paper, §§7–8 | 4 tests | [Integer powers and adaptive queries](#bounded-extensions--19-december-2026) |
+| Separate inverse project | 16 default tests and optional solver checks | [Inverse results](#inverse-results--19-december-2026) |
+
+Run `bash verify-ev.sh` for all 35 default tests. The reviewer and the
+local archive replay reproduced the 19 forward tests. The finite
+checks support the proofs within the tested ranges. Earlier test
+counts below refer to the suite at each stage.
 
 ## Candidate result
 
@@ -16,8 +32,8 @@ uses only this much notice. The opposing profiles are chosen from the
 entire set feasible with full information.
 
 The base model excludes flexible arrival times, noisy previews, varying
-power ratings, opt-outs and discharge. See the [integer-rate extension](extensions.md) below. The fleet is fixed before the operator
-chooses a profile. A service product restricted to a subset of profiles
+power ratings, opt-outs and discharge. See the [integer-rate extension](extensions.md) below.
+The fleet is fixed before the operator chooses a profile. A service product restricted to a subset of profiles
 could need less notice.
 
 ## Variable notice
@@ -74,7 +90,7 @@ determination.
 
 ### Additional checks after desk review
 
-The [seven notice tests](verification/test_notice.py) run under the same
+The [notice tests](verification/test_notice.py) run under the same
 command. Counts below overlap the original fleets.
 
 - A [labeled schedule solver](verification/calendars.py) tested every
@@ -380,7 +396,7 @@ mathematical review, external acceptance or priority finding is implied.
 [Four AI reports](review/findings.md) support retaining Theorem 1.
 The revised draft credits prior algorithms and clarifies two proof
 details. The new boundary test brings the EV suite to 31 tests.
-No numerical benchmark changed. Targeted re-review remains pending.
+No numerical benchmark changed. The subsequent [EV2 review](review/findings.md) covered these revisions.
 
 ## Bounded extensions · 19 December 2026
 
@@ -411,5 +427,5 @@ counts matched the reported endpoints, with adaptive maxima equal to
 F* separately at every decision for each fleet and service. The savings
 count includes repeated observations across inputs. It estimates no
 real-world frequency. The default suite has 35 tests including 19
-forward tests. These local replays and the four earlier AI reports
-do not constitute independent review of the new sections.
+forward tests. The EV2 review covered these sections separately from the four
+earlier reports.

@@ -1,4 +1,40 @@
-# EV preview · source and priority review · 18 December 2026
+# EV notice paper · sources and priority
+
+## EV2 source check
+
+19 December 2026. The [targeted review](review/findings.md) confirmed
+the attribution of the visible-row step to [Brualdi and Dahl, §6.3,
+p. 117](https://doi.org/10.1007/978-0-8176-4543-4_6). With jobs as
+columns ordered by decreasing deadline, filling from the right selects
+the earliest deadline. The eligible row sums are the remaining slot
+loads. The exchange proof in §3.1 allows our tie convention. The page
+check comes from the reviewer. Earlier access notes below describe
+the individual searches. The reviewer also confirmed the common-deadline
+priority precedent [10], the rate decomposition [11] and the
+version-specific example in [3].
+
+**F004 remains open.** I checked the [institutional abstract](https://research.cuhk.edu.hk/en/publications/online-hierarchical-aggregate-power-flexibility-characterization-/),
+[coauthor publication list](https://sites.google.com/view/shengyiwang/publications)
+and [publisher link](https://doi.org/10.1109/TTE.2025.3593904) for Wang
+et al. Searches by title, DOI, author names and IEEE document 11104140
+did not yield an accessible full paper or supplement. The publisher
+required browser verification. The abstract describes a time-decoupled
+region with feedback. Keep the abstract qualification in §1.
+
+For a future comparison, distinguish a fixed product of per-slot sets
+from a region recomputed after each decision. In our exact-energy
+model every feasible profile has the same total. If a fixed product
+contains two different profiles, replacing one differing coordinate
+of the first by that of the second gives a member with a different
+total. Thus a fixed product cannot be the entire feasible set for
+a fleet with two distinct profiles. This observation says nothing
+about a feedback scheme that changes its bounds. Check the full
+article for the domain and for a single irrevocable policy serving
+all continuations before drawing a priority conclusion.
+
+The following entries retain the original search chronology and access
+limits. The [comparison for integer rates](#integer-rates-and-supply-limits--19-december-2026)
+concerns the final two sections of the paper.
 
 ## Closest direct precedent
 
@@ -565,4 +601,4 @@ calendar theorem emerged from this limited pass. The adaptive
 worst-case bound also follows formally by taking maxima over read
 indices. Treat it as a corollary. These checks establish no priority
 for that observation, the cyclic labeling or the combined result.
-The Brualdi–Dahl and Wang full-text checks above remain outstanding.
+See the [EV2 source check](#ev2-source-check) for the subsequent review.

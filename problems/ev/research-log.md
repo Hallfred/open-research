@@ -1,6 +1,10 @@
-# EV preview log · 18 December 2026
+# EV research log
 
-## Start and hypotheses
+[Latest decision](#ev2-recheck-complete) · [Results](results.md) · [Review register](review/findings.md)
+
+Entries are chronological. Earlier priorities record decisions at the time.
+
+## Start and hypotheses · 18 December 2026
 
 The user selected the EV project and supplied a review in the
 [discovery notes](../../discovery/README.md). It highlighted three cars,
@@ -792,7 +796,7 @@ targeted recheck, with no submission or new case expansion.
 
 ## 2026-12-19 · EV2 scope freeze
 
-The [combined recheck](review/extensions.md) uses the forward paper
+The [combined recheck](review/briefs/extensions.md) uses the forward paper
 and code from 1547f97. Built build/ev/ev2/recheck.zip with
 [the EV2 builder](review/package_ev2.py). Local archive SHA-256
 `b1ad3614dfaf446c09ff28d653c08cf59b81ec2e261e193c14a40193ed354b6e`.
@@ -805,3 +809,25 @@ comparisons and the new transfer arguments. Resolve material issues
 or qualify comparisons, then stop for a human review decision.
 Continuous rates, selective disclosure and further inverse cases
 remain parked. No packet was sent.
+
+## EV2 recheck complete
+
+19 December 2026. The user supplied the review over the old recheck
+brief. The [register](review/findings.md) maps the report by subject to
+the original findings. It requests no proof, implementation or citation
+changes. The reviewer confirmed the Brualdi–Dahl attribution. A further
+[access check](literature.md#ev2-source-check) left F004 open. The
+existing abstract qualification is appropriate. Keep the forward draft
+and code at 1547f97. Pause here for a human review decision.
+
+Codex verified the local archive checksum and compared its source files
+with the working tree. Both paper commands passed in a clean extraction.
+All 35 EV tests with optional isl and Z3 checks passed, as did
+`bash verify.sh`. The historical packet builders reproduced all five
+file lists and non-PDF contents in temporary storage.
+
+The five private uploads remain in place with local checksummed copies.
+Tracked briefs moved to [review/briefs](review/briefs/). The EV2 builder
+now also reads its extension brief from Git. The [project guide](README.md)
+separates paper reproduction from the [examples and solver checks](usage.md).
+No submission or external contact took place.

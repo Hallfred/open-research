@@ -5,10 +5,11 @@ import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from package import BASE, CODE, HERE, ROOT, snapshot
+from package import BASE, CODE, ROOT, snapshot
 
 REVISION = '767d81090355434e174d5e46bda5d9b08bc72da5'
 EV2 = '1547f974fa062e4fb50aef61640e3d32318eb974'
+BRIEF = '36cb7c032c662b133da61326d192f9a505c552a2'
 FILES = ['notice-paper.typ', *CODE, 'verification/test_extensions.py']
 
 
@@ -20,7 +21,7 @@ def changes(before, after):
 
 def main():
     files = {name: snapshot(name, EV2) for name in FILES}
-    files['START.md'] = (HERE / 'extensions.md').read_bytes()
+    files['START.md'] = snapshot('review/extensions.md', BRIEF)
     files['recheck.md'] = snapshot('review/recheck.md', REVISION)
     files['revision.diff'] = changes(BASE, REVISION)
     files['extensions.diff'] = changes(REVISION, EV2)

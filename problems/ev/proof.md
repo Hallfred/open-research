@@ -1,6 +1,6 @@
 # Minimum preview for binary charging with a common start
 
-Proposed theorem and proof · 18 December 2026 · awaiting independent review
+Proposed theorem and proof · 18 December 2026 · [review status](review/findings.md)
 
 ## Model and quantifiers
 
