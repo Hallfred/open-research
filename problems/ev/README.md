@@ -19,11 +19,13 @@ review is claimed.
 
 ## Which fleets require a given calendar?
 
-[Five requirements can force nine cars](five.md). The same construction
-gives a lower bound of q+4 for every q ≥ 5 by a direct argument.
+[Five requirements need at most nine cars](exchange.md) by a
+computer-assisted exchange argument. The [matching example](five.md)
+also gives a lower bound of q+4 for every q ≥ 5 by a direct argument.
 [A longer horizon can reduce the minimum](five.md#a-longer-horizon-can-reduce-the-minimum)
 for every q ≥ 4. Run `CHECK_FIVE_SMT=1 bash verify-ev.sh` with Z3
-for optional arithmetic checks of both arguments.
+for the exchange proof and additional checks of the lower bounds.
+The compressor itself uses no solver.
 
 For four requirements the [computer-assisted argument](four.md)
 gives an exact worst case of seven cars. To replay the symbolic

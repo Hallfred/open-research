@@ -5,7 +5,11 @@ Candidate result · 19 December 2026
 The subsequent [computer-assisted cover](four.md) extends the exact
 worst case to M(4) = 7 without the adjacency restriction.
 The later [five-entry construction](five.md) improves the lower bound
-below to q+4 for every q ≥ 5.
+below to q+4 for every q ≥ 5. The [exchange lemma](exchange.md)
+improves the five-entry upper bound to nine, matching this family.
+For five entries the implementation also restores two initial rows
+when the first decision is 1 and uses the exchange for four disjoint
+suffix pairs when only one initial row is reserved.
 
 For a realizable retained list R and exact horizon T, write N(R,T)
 for the smallest fleet size. Let M(q) be the largest such minimum over

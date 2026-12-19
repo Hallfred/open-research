@@ -19,6 +19,8 @@ The [boundary classification](boundary.md) covers arbitrary lengths
 when the first decision equals its lead, after possible slot-1 removal.
 The [compression argument](compression.md) determines the largest
 possible minimum through q = 3 and improves the general upper bound.
+The [four-entry cover](four.md) and [five-entry exchange](exchange.md)
+extend the proposed exact values through q = 5.
 
 ## Notation and the two restrictions on later jobs
 

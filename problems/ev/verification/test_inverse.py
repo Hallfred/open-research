@@ -151,6 +151,55 @@ class TestInverse(unittest.TestCase):
         d = 10**40
         self.assertEqual(prepend_demand((d-1, d), ((d+2, 2),)), d-1)
 
+    def test_exchange_controls(self):
+        # The first five rows are early witnesses. The last four are
+        # partners of rows 1 through 4 in order. See exchange.md for origin.
+        controls = (
+            ((11, 8), (13, 1), (15, 1), (17, 8), (18, 1),
+             (16, 5), (17, 7), (19, 16), (20, 18)),
+            ((22, 5), (24, 1), (26, 25), (27, 1), (28, 27),
+             (26, 5), (29, 22), (30, 14), (30, 15)),
+            ((11, 3), (13, 3), (14, 3), (17, 10), (18, 11),
+             (15, 2), (17, 9), (19, 16), (20, 18)),
+        )
+        for needed, jobs in enumerate(controls, 1):
+            target = requirements(jobs)
+            self.assertEqual(len(target), 5)
+            for i in range(1, 5):
+                witnesses = [j for k, d, a, j in pairs(jobs) if a == i and (k, d) == target[i]]
+                self.assertEqual(witnesses, [i+4])
+            # Enumerate all replacement demands, keeping the first demand
+            # fixed but allowing its index to rise, as in the lemma.
+            successful = set()
+            for i in (1, 2, 3):
+                kept = tuple(r for j, r in enumerate(jobs) if j not in (i, i+4))
+                for x in range(1, jobs[i][0]):
+                    trial = kept + ((jobs[i][0], x),)
+                    raw = {(k, d) for k, d, _, _ in pairs(trial)}
+                    if set(target[1:]) <= raw and all(
+                            any(k <= t and d >= h for k, d in target) for t, h in raw):
+                        successful.add(i)
+            self.assertEqual(successful, {needed})
+            for horizon in (max(jobs)[0], 10**40):
+                source = jobs if horizon == max(jobs)[0] else jobs + ((horizon, horizon),)
+                for fleet in (source, source[::-1], source + source):
+                    result = compress(fleet)
+                    self.assertEqual(requirements(result), target)
+                    self.assertEqual(max(result)[0], horizon)
+                    self.assertLessEqual(len(result), 8 + (horizon > target[-1][1]+2))
+
+    def test_five_prefix(self):
+        # Both slot one and adjacency allow two successive adjustments.
+        for d, k in ((7, 1), (15, 4)):
+            jobs = ((d, 1),) + EARLY[1:] + PARTNERS
+            x = prepend_demand((k, d), jobs[1:])
+            self.assertIsNotNone(x)
+            fleet = ((d, x),) + jobs[1:] + ((25, 25),)
+            self.assertEqual(requirements(fleet), ((k, d),) + TARGET[1:])
+            reduced = compress(fleet + fleet)
+            self.assertEqual(requirements(reduced), requirements(fleet))
+            self.assertLessEqual(len(reduced), 9)
+
     def test_compression(self):
         cases = [
             ((3, 1), (4, 1), (5, 1), (6, 3), (7, 5)),

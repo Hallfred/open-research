@@ -479,3 +479,12 @@ The direct proof and the decrease in minimum fleet size compare
 with the internal [horizon transfer result](inverse.md#changing-the-exact-horizon-for-a-general-list).
 The earlier inverse search did not specifically address nonmonotonicity
 under a prescribed maximum deadline. Priority for this effect is unassessed.
+
+## Checking the five-entry exchange
+
+The exchange uses the same inverse formulation and pair characterization
+as the earlier compression bounds. Its comparison is with the 2q bound
+in this project. The inverse literature screen above does not establish
+priority for this result. In addition to Z3, we used the solver described
+by [Barbosa et al., cvc5: A Versatile and Industrial-Strength SMT Solver](https://doi.org/10.1007/978-3-030-99524-9_24)
+to check the same quantifier-free integer formula.

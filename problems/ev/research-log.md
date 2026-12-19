@@ -675,3 +675,39 @@ No model assumptions or existing reference results changed.
   Seek a classification of horizon decreases at length three.
   Review both proofs independently and broaden the literature search
   for realization under a fixed maximum deadline.
+
+## 2026-12-19 · Five-entry upper bound
+
+- **Baseline.** Replayed the prior 27 EV tests, lower-bound queries
+  and bash verify.sh. The previous worst-case interval was [9,10].
+- **Derivation.** With four disjoint suffix pairs, tried deleting a
+  designated partner and changing its early demand to hit another
+  job. The two equality cases give 30 trials. Only safety is needed
+  for the original first demand since we can restore its index later.
+  A scratch demand-difference encoding adapted from the four-entry
+  checker excluded blocked configurations at L+2 with private partners.
+  Dropping uniqueness, the first hit and the horizon restriction
+  also worked in Z3. The [fixed replay](verification/exchange.py)
+  uses demand and idle counts and explicit disjunction over dominators.
+  Z3 4.13.3 and cvc5 1.3.2 both reported unsat. Both were temporary
+  local binaries. The second solver shares the final encoding.
+- **Controls.** Each omission of a movable position admits a blocked
+  case under the fixed first-demand safety condition. The saved examples
+  and generation constraints are described in [exchange.md](exchange.md).
+  At four entries this move test alone also permits blocked cases.
+  This concerns the local procedure only. A scratch six-entry query
+  with all four moves timed out after 50 seconds in Z3. No inference
+  about the six-entry bound follows from that timeout.
+- **Implementation.** Extended compress for five requirements.
+  In a scratch sample of 40,000 random 14-job fleets (Python seed
+  20261219, deadlines 4 to 80, demands uniform from 1 to deadline),
+  all 1,026 five-entry outputs passed direct pair checks but none had
+  eight distinct suffix witnesses. Separately generated 150 distinct
+  targets in Z3 with private suffix partners and an initial hit,
+  appending a full row two slots past the largest deadline. All reduced
+  to at most nine rows and passed direct pair checks. These are
+  exploratory samples. The 29 EV tests, CHECK_FIVE_SMT replay and
+  bash verify.sh passed. No external review or priority claim.
+- **Next.** Seek a direct proof of the exchange and a smaller
+  obstruction test for six entries. Review the pair characterization,
+  the two solver reductions and scheduling priority before publication.

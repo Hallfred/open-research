@@ -10,4 +10,5 @@ if [[ ${CHECK_FOUR_SMT:-0} == 1 ]]; then
 fi
 if [[ ${CHECK_FIVE_SMT:-0} == 1 ]]; then
     python3 -B -m verification.five
+    python3 -B -m verification.exchange
 fi

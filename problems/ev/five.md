@@ -4,8 +4,9 @@ Candidate proof · 19 December 2026
 
 For every q ≥ 5 we obtain **M(q) ≥ q+4**, improving the
 [previous lower bound](compression.md) by one and refuting our
-q+3 conjecture. In particular **9 ≤ M(5) ≤ 10**. We determine the
-minimum for a family of lists, leaving the worst case open.
+q+3 conjecture. Here we determine the minimum for a family of lists.
+The [subsequent exchange argument](exchange.md) gives the matching
+upper bound at five entries, hence **M(5) = 9**.
 
 Use the [binary common-start model](proof.md#model-and-quantifiers).
 Requirements are (decision slot, command deadline). Jobs are

@@ -316,7 +316,7 @@ The [new family](five.md) gives a candidate **q+4 ≤ M(q) ≤ 2q**
 for every q ≥ 5. The upper bound is unchanged. The conjectured q+3
 upper bound fails already for (3,14),(5,16),(6,19),(8,21),(12,22).
 Its minimum is eight at T = 24 and nine at every T ≥ 25. The
-maximum over five-entry lists is now either nine or ten.
+maximum over five-entry lists was narrowed to nine or ten at this stage.
 
 The fixed finite calculation leaves one early demand vector up to
 symmetry. The default suite now has 24 EV tests. Z3 4.13.3 additionally
@@ -328,8 +328,7 @@ All results are local candidates under the pair characterization.
 
 The [direct proof](five.md#direct-proof) uses only inequalities from
 the pair characterization. It allows variable first decisions
-3 ≤ a, a+2 ≤ c < f ≤ s−5 and preserves the q+4 bound. The maximum
-for q = 5 remains between nine and ten.
+3 ≤ a, a+2 ≤ c < f ≤ s−5 and preserves the q+4 bound.
 
 For every q ≥ 4 a [related family](five.md#a-longer-horizon-can-reduce-the-minimum)
 has minimum q+2, then q+1, then q+2 as the horizon increases by
@@ -337,3 +336,18 @@ two hours from its shortest value. The last value persists. This
 answers our question about possible decreases in the minimum.
 The four-entry example admits exactly two five-car fleets at hour
 25 and none at hours 24 and 26, counting jobs in deadline order.
+
+## Sharp maximum at five entries · 19 December 2026
+
+**M(5) = 9** by the [exchange argument](exchange.md) and the
+[matching lower bound](five.md), subject to review. Eight jobs
+always suffice at the shortest exact horizon L+2. Nine suffice at
+each larger horizon. Both bounds are attained. For q ≥ 6 the
+current general bounds are q+4 ≤ M(q) ≤ 2q.
+
+The exchange query has no integer solution in either Z3 4.13.3 or
+cvc5 1.3.2. The same encoding was used for both. Each of three
+single-position omissions admits a solution in Z3. The default
+suite now has 29 EV tests, including explicit checks of the omissions.
+The optional CHECK_FIVE_SMT run includes the unbounded exchange check.
+These are local solver results without independent mathematical review.

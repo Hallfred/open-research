@@ -125,6 +125,39 @@ def prepend_demand(event, later):
     return x if x < d else None
 
 
+def _exchanges(rows, events):
+    """Try replacing one of three disjoint pairs. See exchange.md."""
+    pairs = [(rows[i], rows[j]) for _, _, i, j in events[1:]]
+    for index, (k, d, _, _) in enumerate(events[1:-1]):
+        kept = tuple(job for p, pair in enumerate(pairs) if p != index for job in pair)
+        for h, b in kept:
+            if h < d+2 or not 2 <= b <= h-2:
+                continue
+            # Equality in either the demand or idle term of the pair index.
+            for x in (b+k-2, d-(h-b+k-2)):
+                if 1 <= x < d:
+                    yield ((d, x),) + kept
+
+
+def _compress_five(rows, events, horizon):
+    if __package__:
+        from .preview import requirements
+    else:
+        from preview import requirements
+
+    target = tuple((k, d) for k, d, _, _ in events)
+    for suffix in _exchanges(rows, events):
+        x = prepend_demand(target[0], suffix)
+        if x is None:
+            continue
+        result = ((target[0][1], x),) + suffix
+        if requirements(result) == target:
+            if max(result)[0] < horizon:
+                result += ((horizon, horizon),)
+            return result
+    raise ArithmeticError("no valid five-entry exchange")
+
+
 def compress(jobs):
     """Preserve the exact horizon and notice requirements, allowing new demands.
 
@@ -142,15 +175,20 @@ def compress(jobs):
         return minimum_fleet([(k, d) for k, d, _, _ in events], horizon)
 
     prefix = 2 if events[1][1] == events[0][1]+1 else 1
+    if len(events) == 5 and events[0][0] == 1:
+        prefix = 2  # Slot 1 can always be restored after the second entry.
     indices = {i for _, _, a, b in events[prefix:] for i in (a, b)}
+    if len(events) == 5 and len(indices) == 8:
+        reduced = _compress_five(rows, events, horizon)
+        return reduced if len(reduced) < len(rows) else rows
     suffix = [rows[i] for i in sorted(indices)]
     if max(d for d, _ in suffix) < horizon:
         suffix.append((horizon, horizon))
     result = []
-    for k, d, _, _ in events[:prefix]:
-        demand = prepend_demand((k, d), suffix)
+    for k, d, _, _ in reversed(events[:prefix]):
+        demand = prepend_demand((k, d), result+suffix)
         if demand is None:
             raise ArithmeticError("lost a feasible first demand")
-        result.append((d, demand))
+        result.insert(0, (d, demand))
     reduced = tuple(result+suffix)
     return reduced if len(reduced) < len(rows) else rows

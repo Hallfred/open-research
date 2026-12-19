@@ -21,8 +21,9 @@ Use `CHECK_FOUR_COVER=1 bash verify-ev.sh` with libisl for the
 [computer-assisted four-entry bound](problems/ev/four.md).
 Run `CHECK_FOUR_SMT=1 bash verify-ev.sh` with Z3 for a
 [second arithmetic replay](problems/ev/four-smt.md).
-A [five-entry counterexample](problems/ev/five.md) raises the proposed
-worst-case lower bound to q+4 cars for every q ≥ 5.
+The [five-entry exchange](problems/ev/exchange.md) gives a proposed
+sharp maximum of nine cars. The [lower-bound family](problems/ev/five.md)
+requires q+4 cars for every q ≥ 5.
 See the [research survey](discovery/README.md) for the original motivation.
 
 ## Reproduce the honeycomb calculations locally
