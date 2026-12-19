@@ -77,6 +77,23 @@ class TestNotice(unittest.TestCase):
                     traces += 1
         print(f"Calendars checked {games} games, {winning} feasible, {traces} policy runs")
 
+    def test_paper_example(self):
+        # All three pairs of profiles are feasible. Only the middle pair
+        # admits the same first action, charging both original cars.
+        pair = ((2, 1), (4, 2))
+        fleet = pair + ((4, 1),)
+        cases = (
+            (pair, (1, 2, 0, 0), (1, 0, 1, 1), set()),
+            (fleet, (2, 2, 0, 0), (2, 0, 1, 1), {3}),
+            (fleet, (1, 3, 0, 0), (1, 0, 2, 1), set()),
+        )
+        for jobs, first, second, expected in cases:
+            actions = plans(jobs)
+            left = {history[0] for history in actions[first]}
+            right = {history[0] for history in actions[second]}
+            self.assertEqual(left & right, expected)
+            self.assertEqual(requirements(jobs), ((1, 2),))
+
     def test_common_labeled_prefix(self):
         jobs = [(6, 4), (3, 2)]
         first = (1, 2, 0, 1, 1, 1)

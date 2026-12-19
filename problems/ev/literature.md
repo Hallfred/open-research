@@ -488,3 +488,34 @@ in this project. The inverse literature screen above does not establish
 priority for this result. In addition to Z3, we used the solver described
 by [Barbosa et al., cvc5: A Versatile and Industrial-Strength SMT Solver](https://doi.org/10.1007/978-3-030-99524-9_24)
 to check the same quantifier-free integer formula.
+
+## Review draft comparison · 19 December 2026
+
+The [draft](notice-paper.typ) treats the two-load obstruction in
+Mo et al. as prior work. The [arXiv record](https://arxiv.org/abs/1906.02904)
+confirms the version sequence. Direct retrieval of the v1 PDF failed
+in this pass. The proposition number and profiles rely on the earlier
+version-specific inspection recorded above. Recheck v1 rather than
+the unversioned PDF before external circulation.
+
+The [publisher record for Chen et al.](https://doi.org/10.1016/j.laa.2016.08.020)
+describes prescribed margins with a restricted set of admissible cells.
+The distinction in the draft is whether one allocation must work at
+a decision shared by several different continuations.
+
+A further comparison is X. Wang, S. Wang, L. Du and Y. Chen,
+[Online Hierarchical Aggregate Power Flexibility Characterization of EV Charging Stations With Disaggregation Feasibility Guarantee](https://research.cuhk.edu.hk/en/publications/online-hierarchical-aggregate-power-flexibility-characterization-/),
+IEEE Transactions on Transportation Electrification 11 (2025), 13274–13286.
+Their institutional abstract describes a station-level region with
+separate time bounds, a guarantee for trajectories inside it and
+feedback after dispatch. Our input set includes every offline-feasible
+trajectory of the given fleet. Our output specifies the information
+needed to preserve all those options. The abstract alone cannot
+exclude stronger results in the full paper.
+
+Additional public web, arXiv and GitHub indexing queries used terms
+including causal allocation, exact online disaggregation, EV flexibility,
+lookahead and processor availability. They returned few direct matches
+and substantial noise. No matching general calendar criterion was
+identified in this pass. Repositories and unpublished submissions
+were not systematically covered. Priority remains open.

@@ -17,6 +17,28 @@ and [prior work](literature.md). The [log and next steps](research-log.md)
 record remaining work. No external acceptance, priority or independent
 review is claimed.
 
+## Review draft
+
+[Minimum advance notice for binary EV charging with a common start](notice-paper.typ)
+is a six-page working paper. It covers the forward problem through
+the least announcement calendar, the dispatch policy and the fast
+algorithm. The inverse results below are separate. No solver or
+inverse classification is needed to check the paper.
+
+From the repository root, with Typst 0.13.1, run
+
+```bash
+mkdir -p build/ev
+typst compile problems/ev/notice-paper.typ build/ev/notice-paper.pdf
+bash verify-ev.sh
+```
+
+Only PDF rendering requires Typst. The draft uses its bundled fonts.
+The generated PDF is local to the ignored build directory.
+The numerical checks in Section 6 are in
+[test_notice.py](verification/test_notice.py). See the [review record](results.md#notice-paper-review-draft--19-december-2026)
+for the verification boundary.
+
 ## Which fleets require a given calendar?
 
 [Five requirements need at most nine cars](exchange.md) by a

@@ -711,3 +711,31 @@ No model assumptions or existing reference results changed.
 - **Next.** Seek a direct proof of the exchange and a smaller
   obstruction test for six entries. Review the pair characterization,
   the two solver reductions and scheduling priority before publication.
+
+## 2026-12-19 · Review draft and stopping point
+
+- **Scope.** The user asked for a natural end to this phase.
+  Prepared [a standalone manuscript](notice-paper.typ) on the least
+  notice calendar, its two proof directions and the algorithm. The
+  draft includes no claim of priority or author attribution. Codex
+  drafted it from this workspace and ran the local checks. No
+  submission or external contact took place.
+- **Audit.** Checked that the signed difference is later demand minus
+  earlier demand. Its distance from [1,r−1] counts past slots before
+  the conflict can arise. Checked tight capacities when an extra
+  deadline falls between the two hidden blocks. Adding the same
+  charge at slot 1 to both profiles can hide a conflict. This
+  defeats that extension recipe only. The new labeled schedule test
+  verifies the three opening examples without the dispatch policy.
+- **Replay.** The baseline EV run with all optional flags and
+  bash verify.sh passed. After adding the example test, both the
+  default and full EV runs passed with 30 tests. Rendered and
+  inspected six pages using a temporary Typst 0.13.1 compiler.
+  The source is tracked and the local PDF is in build/ev.
+- **Decision.** Stop expansion here. The proposed notice theorem
+  covers arbitrary fleet size within its hypotheses. The inverse
+  results through five are a separate body of work. Neither a
+  six-entry case nor a solver-free inverse proof is a prerequisite
+  for review. The next useful evidence is independent scrutiny of
+  the proof and a priority check, especially of related online
+  guarantees. See [source limits](literature.md#review-draft-comparison--19-december-2026).

@@ -2,25 +2,25 @@
 
 ## EV scheduling
 
-The [active pilot](../problems/ev/README.md) has a proposed general
-solution for a common start. The first adversarial review led to a
-more explicit [proof](../problems/ev/proof.md) and a proposed
-[least notice calendar](../problems/ev/notice.md). Prioritize independent
-review of the filler lemma, decision timing and the flow argument.
-For the [inverse problem](../problems/ev/inverse.md), check the forced
-partner deadlines and the [demand adjustment lemma](../problems/ev/compression.md).
-The [second arithmetic replay](../problems/ev/four-smt.md) checks
-the four-entry result with Z3 and a separate projection algorithm.
-Prioritize independent mathematical review of the alternative-partner
-argument and the reduced cover. The [five-entry family](../problems/ev/five.md)
-breaks the q+3 pattern. Review the direct forced-demand proof and
-the [exchange lemma](../problems/ev/exchange.md) giving M(5) = 9.
-Seek a direct proof of the exchange and test its scope at six entries.
-Check whether three requirements can exhibit a decrease in minimum
-fleet size as the horizon grows. Four suffice.
-See the [EV research log](../problems/ev/research-log.md)
-for priorities and the [literature comparison](../problems/ev/literature.md)
-for the earlier two-load example.
+**Review stage · 19 December 2026.** The [six-page draft](../problems/ev/notice-paper.typ)
+addresses one question. Given a known fleet, when must the operator
+announce each aggregate command? It contains the model, characterization,
+both proof directions, computation and checks. See the [build instructions](../problems/ev/README.md#review-draft).
+
+1. Prioritize an independent reading of the two exchanges and the
+   tight-set construction, especially the extension to every extra
+   car. The [longer proof](../problems/ev/proof.md) includes an
+   alternative flow argument.
+2. Check the [priority comparison](../problems/ev/literature.md)
+   against any competing theorem and verify version-specific citations.
+   A matching theorem or a failed proof step would warrant reopening
+   the mathematics. Otherwise focus revisions on review findings.
+3. Keep [inverse realization](../problems/ev/inverse.md) separate.
+   The [four-entry cover](../problems/ev/four.md) and [five-entry
+   exchange](../problems/ev/exchange.md) give a natural stopping point
+   through five entries. Larger cases and solver-free alternatives
+   can wait for a separate decision. No part of the draft depends on
+   their resolution.
 
 ## Honeycomb programme
 

@@ -351,3 +351,26 @@ single-position omissions admits a solution in Z3. The default
 suite now has 29 EV tests, including explicit checks of the omissions.
 The optional CHECK_FIVE_SMT run includes the unbounded exchange check.
 These are local solver results without independent mathematical review.
+
+## Notice paper review draft · 19 December 2026
+
+The [standalone draft](notice-paper.typ) states the least calendar
+as the main result and derives constant preview as a corollary.
+The proof uses the [pair construction](proof.md), the [calendar
+argument](notice.md) and integer comparisons. The numerical games
+are checks on that derivation. They do not establish it for arbitrary
+fleet sizes. The inverse results and their arithmetic replays are
+outside the paper.
+
+The local audit rechecked the sign of the residual demand difference,
+the time of the last observation before committing a column, and the
+contribution of an extra job when the two tight sets have different
+capacities. The newly added example check enumerates labeled schedules
+for all three profile pairs on page one. Only the middle pair permits
+a common first action, charging the two original cars.
+
+The default EV suite now has 30 tests. The paper reports the counts
+from the labeled calendar games, dispatch traces, deadline sweep and
+extra-job checks above. The replay totals agree with those counts.
+The six pages were compiled and inspected locally. No independent
+mathematical review, external acceptance or priority finding is implied.
