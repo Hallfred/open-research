@@ -1,7 +1,7 @@
 """Binary charging with common availability from slot one. See notice-paper.typ."""
 from bisect import bisect_right
 from collections import deque
-from itertools import groupby
+from itertools import groupby, islice
 
 
 def _fleet(jobs):
@@ -90,13 +90,15 @@ class Dispatcher:
     Default windows have fixed lead truncated at the horizon. With flexible=True
     pass at least window_size commands and retain previously announced entries.
     The guarantee assumes an offline-feasible profile. Local input checks
-    cannot determine the feasibility of unseen commands.
+    cannot determine the feasibility of unseen commands. With curtail=True
+    the commands are nonnegative integer upper bounds, with free disposal.
     """
-    def __init__(self, jobs, *, flexible=False):
+    def __init__(self, jobs, *, flexible=False, curtail=False):
         rows = _fleet(jobs)
         events = requirements(rows)
         self.lead = max((d-k for k, d in events), default=0)
         self._flexible = flexible
+        self._curtail = curtail
         self._due = deque(events)
         self._deadlines, self._left = zip(*rows)
         self._order = sorted(range(len(rows)), key=self._deadlines.__getitem__)
@@ -117,14 +119,29 @@ class Dispatcher:
 
     def step(self, window):
         """Return one 0/1 action per car in original input order."""
+        return self._step(window, self.window_size)
+
+    def _adaptive_size(self, current):
+        # A zero command leaves no choice. At saturation all unfinished
+        # jobs can charge, moving a later unit forward under curtailment.
+        pending = max(1, len(self._promised))
+        unfinished = [(d-self._time+1, a) for d, a in zip(self._deadlines, self._left) if a]
+        if current == 0 or current >= len(unfinished):
+            return pending
+        # Only the residual pairs requiring disclosure *now* matter.
+        first = next(_events(unfinished), None)
+        return max(pending, first[1]) if first and first[0] == 1 else pending
+
+    def _step(self, window, required):
         t, d, need = self._time, self._deadlines, self._left
         if t > self._end:
             raise ValueError("past the last slot")
         window = tuple(window)
         upper = self._end-t+1 if self._flexible else self.window_size
-        if not self.window_size <= len(window) <= upper:
+        if not required <= len(window) <= upper:
             raise ValueError("wrong preview length")
-        if any(type(p) is not int or not 0 <= p <= len(need) for p in window):
+        if any(type(p) is not int or p < 0 or (not self._curtail and p > len(need))
+               for p in window):
             raise ValueError("invalid aggregate command")
         if window[:len(self._promised)] != self._promised:
             raise ValueError("preview was revised")
@@ -150,6 +167,8 @@ class Dispatcher:
                 loads[0] -= 1
             else:
                 optional.append(i)
+        if self._curtail:
+            loads[0] = min(loads[0], len(optional))
         if not 0 <= loads[0] <= len(optional):
             raise ValueError("impossible current command")
         # Stable sort retains the earlier deadline on a tie.
@@ -215,3 +234,55 @@ def _witness(rows, event):
                 chosen = order[:demand]
             schedules[side].append(frozenset(chosen))
     return tuple((cut, tuple(plan)) for cut, plan in zip(cuts, schedules))
+
+
+def _groups(jobs):
+    """Nonempty groups of identical unit-rate jobs for each physical car."""
+    groups = []
+    for i, (d, energy, cap) in enumerate(jobs):
+        if (any(type(v) is not int for v in (d, energy, cap)) or
+                d < 1 or cap < 1 or not 1 <= energy <= cap*d):
+            raise ValueError("expected (deadline, energy, cap) with 1 <= energy <= cap*deadline")
+        q, r = divmod(energy, cap)
+        if r:
+            groups.append((i, (d, q+1), r))
+        if q:
+            groups.append((i, (d, q), cap-r))
+    if not groups:
+        raise ValueError("expected a nonempty fleet")
+    return groups
+
+
+def rate_requirements(jobs):
+    """Notice for (deadline, kWh, integer kW cap), allowing every level 0..cap."""
+    # Pair constraints ignore multiplicity. Avoid expanding large caps.
+    return requirements(row for _, row, _ in _groups(jobs))
+
+
+def dispatch_rates(jobs, supply, *, curtail=False, adaptive=False):
+    """Yield (last slot read, tuple of car powers) at each one-based decision.
+
+    Jobs are (deadline, kWh, integer kW cap). Use a feasible stream of
+    nonnegative integer commands or, with curtail=True, supply limits.
+    Read only the least fixed calendar or use adaptive prefix queries.
+    Dispatch explicitly expands min(energy, cap) unit rows per car.
+    """
+    groups = _groups(jobs)
+    rows = [row for _, row, count in groups for _ in range(count)]
+    controller = Dispatcher(rows, flexible=True, curtail=curtail)
+    source = iter(supply)
+    for t in range(1, max(rows)[0]+1):
+        window = list(controller._promised)
+        if not window:
+            window.extend(islice(source, 1))
+        if not window:
+            raise ValueError("missing current command")
+        if type(window[0]) is not int or window[0] < 0:
+            raise ValueError("invalid current command")
+        size = controller._adaptive_size(window[0]) if adaptive else controller.window_size
+        window.extend(islice(source, size-len(window)))
+        bits = iter(controller._step(window, size))
+        power = [0]*(groups[-1][0]+1)
+        for i, _, count in groups:
+            power[i] += sum(islice(bits, count))
+        yield t+size-1, tuple(power)

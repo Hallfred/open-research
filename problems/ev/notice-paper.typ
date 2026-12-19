@@ -31,7 +31,9 @@
   resulting least calendar can be computed in $O(n log(n+1))$ operations
   for $n$ cars. A policy combining two established greedy rules attains it. For each indispensable
   announcement we construct two feasible profiles that force incompatible
-  decisions, even in the presence of all other cars.
+  decisions, even in the presence of all other cars. The criterion
+  extends to integer charging rates, supply limits and the worst
+  case for adaptive requests.
 ]
 
 = The cost of a late announcement
@@ -374,10 +376,11 @@ prefix agreement, tightness and the common capacity deficit in
 every case. These finite checks use integer arithmetic.
 
 The controller needs accurate deadlines and exact announcements.
-A later arrival could prevent the exchange in Section 3.1. Allowing
-the calendar to depend on the profile could convey information
-through timing alone. The theorem makes no guarantee for either
-variant, or for unequal charging rates or forecast revisions. If only
+A later arrival could prevent the exchange in Section 3.1. Letting
+the supplier choose when to announce could convey information
+through timing alone. We exclude both variants and forecast
+revisions. Sections 7 and 8 treat integer rates, supply bounds and
+requests initiated by the controller. If only
 a subset of feasible profiles is offered, the same policy still works,
 but the two profiles needed to prove necessity may be absent.
 
@@ -395,6 +398,148 @@ a quadratic loop over jobs. Neither check calls the dispatcher to
 decide whether a calendar is sufficient.
 
 #pagebreak()
+= Power limits and integer charging rates
+
+#panel[
+  *Theorem 2.* Allow car $i$ any integer power from 0 to $c_i$ kW
+  and require exactly $E_i$ kWh by $D_i$, with positive integers
+  $c_i,E_i$ and $E_i <= c_i D_i$. Announcements either specify the
+  exact aggregate throughout or give upper bounds throughout.
+  For both services Theorem 1 applies to the following unit rows.
+  Write $E_i=q_i c_i + r_i$ with $0 <= r_i < c_i$. Use $r_i$ rows
+  of demand $q_i+1$ and $c_i-r_i$ of demand $q_i$, all due at
+  $D_i$. Drop zero demands.
+]
+
+== When unused power can be discarded
+
+First take unit rows. A bound $p_t$ is a nonnegative integer in kW.
+Every sequence of bounds admitting a schedule is allowed. Unused
+capacity expires each hour, with no cost or opportunity to buy
+extra power. In particular every feasible exact profile is an allowed
+sequence of bounds. Its total energy equals the fleet requirement,
+so every bound must bind. Section 4 therefore still proves necessity.
+
+For sufficiency, use residual capacities in Section 3.1. Consider a
+completion of the observed prefix after setting aside earlier rows.
+If the current row needs to move a charge from $w$ to a chosen slot
+$s$, do so directly if there is spare capacity at $s$. Otherwise,
+among rows still under consideration,
+$ "use"(s) = "capacity"(s) >= "capacity"(w) >= "use"(w). $
+As the current row uses only $w$ of these two slots, some other row
+uses only $s$. The original exchange works. This fixes the same
+visible rows for every possible continuation.
+
+After forced charges, take as many optional rows as the remaining
+current capacity permits, up to their number. Any completion using
+fewer can move a future charge of an idle optional row to the present.
+Repeat to obtain the required count. The priority exchanges of
+Section 3.2 now preserve the resulting column totals. Thus the
+invariant holds even though different completions may leave different
+amounts of power unused.
+
+== Translating policies without seeing future commands
+
+The decomposition is due to Nayyar et al. [11, Definition 2 and
+Lemma 1]. We need both translations to preserve every decision prefix
+with distinct car deadlines. Sum the unit decisions for each car in
+one direction. In the other, cycle through labels $1,...,c_i$ in order,
+starting at 1. On seeing the car take $x$ kW, assign one unit each to
+the next $x$ labels and resume at the next unused position in the
+cycle next hour. No label repeats within an hour. After $E_i$ units
+the first $r_i$ labels have one extra unit each. Zero-demand labels
+never receive a unit. Each translation preserves every aggregate
+and uses only decisions already made. Hence either policy simulates
+the other with identical observations. This proves Theorem 2.
+
+Only two positive row types per car can occur. Repetition adds no
+pair inequality, so Section 5 takes $O(n log(n+1))$ operations on
+input-sized integers, counting quotient and remainder as one operation.
+For cars $(D,E,c)=(2,1,1),(4,3,2)$, the second car contributes demands
+2 and 1. Rounding both down to 1 would miss the requirement $(1,2)$.
+The calculation concerns the calendar. Our dispatcher explicitly
+keeps $sum_i min(E_i,c_i)$ unit rows, which can be large for inputs
+given in binary.
+
+Intermediate powers matter. A car needing 2 kWh by hour 2 at a cap
+of 2 kW can follow $(1,1)$. A charger limited to off or full power
+cannot. The reduction would change the feasible set for that device.
+
+#pagebreak()
+= Asking for more information during dispatch
+
+Suppose the controller always sees the current value and retains
+earlier announcements. Before each decision it may repeatedly ask
+for the next value of the fixed profile. Only the controller chooses
+when to ask. The reply contains only that value, with no timing signal.
+Let $H_pi(p,t)$ be the last slot read by deterministic policy $pi$
+by the time it commits slot $t$ on feasible input $p$.
+
+#panel[
+  *Corollary 3.* In either service of Theorem 2 every successful
+  policy has $max_p H_pi(p,t) >= F^*(t)$ at every $t$. One policy
+  attains equality simultaneously for all $t$ and can sometimes
+  read strictly less on individual inputs.
+]
+
+For each pair requirement $(k,d)$, Section 4 gives two profiles
+agreeing through $d-1$ with no common decisions through $k$.
+The translations in Section 7.2 preserve this obstruction even
+for physical car decisions. Until requesting $d$, the controller
+receives identical answers on the two inputs. Thus it must request
+$d$ on both by decision $k$. Retaining information and seeing the
+current value gives the bound. Different slots may have different
+witnesses. The least fixed calendar attains the bound.
+
+== A policy that can save requests
+
+Recompute the first requirement on the unfinished unit rows, taking
+now as slot 1, subtracting elapsed time from each deadline and using
+the remaining demands. Ask through the largest deadline required at
+this first decision, in original time. Keep any longer prefix already
+known. Use the dispatch rule once, then repeat. This is a valid first
+step of the residual least calendar enlarged to retain the known
+prefix. Values beyond the last unfinished deadline can be ignored.
+Every feasible continuation extends the new decision by Section 3
+or 7.1, which permits replanning.
+
+No request goes beyond $F^*(t)$. A residual pair triggering now has
+optional rows with demands $A,B$ and $1 <= B-A <= H-d-1$ for its
+original deadlines $d,H$. The early row still has an idle slot,
+the later at least two charges and at least two idle slots. Thus the
+original pair was eligible. Its demand difference moved at most $t-1$
+since the start, so $k<=t$ and $F^*(t)>=d$.
+
+Skip new requests if current power is zero or at least the number of
+unfinished rows. Zero forces idling. At saturation, after fixing visible
+rows, every remaining row can charge now. Exact power forces this,
+and for bounds any missing charge can be moved forward.
+
+#align(center)[
+#table(columns: 3, align: (left, center, center),
+  [*Exact profile for $(3,1),(5,3)$*], [*Last slot read by hour 2*], [*Early car by hour 2*],
+  [0, 1, 1, 1, 1], [2], [Policy leaves idle],
+  [1, 1, 0, 1, 1], [3], [Must charge],
+  [1, 1, 2, 0, 0], [3], [Must idle])
+]
+
+Here $F^*(2)=3$. After an idle first hour the difference remains 2,
+outside $[1,1]$. On the last two inputs the policy charges the later
+car first and the difference falls to 1. This illustrates savings
+without asserting optimality on individual inputs.
+
+== Check on physical schedules
+
+Run `python3 -B -m unittest verification.test_extensions`. We used
+all two-car fleets with caps 1 and 2, deadlines through 4 and all
+positive admissible energies, plus three further fleets. Bounds
+ranged up to the sum of the caps in each slot. Enumerating physical
+schedules directly for these 203 fleets gave
+agreement in 4,332 calendar games. Both policies succeeded on 2,182
+exact and 16,746 upper-bound inputs. The adaptive maximum matched
+$F^*$ at every decision for each fleet and service.
+
+#pagebreak()
 #heading(numbering: none)[References]
 #set text(size: 11.6pt)
 #set par(justify: false, spacing: 0.62em)
@@ -408,4 +553,5 @@ decide whether a calendar is sufficient.
   [E. Sanlaville and G. Schmidt. #ref("https://doi.org/10.1007/s002360050143")[Machine scheduling with availability constraints.] _Acta Informatica_ 35, 795–811 (1998).],
   [D. Angeli, Z. Dong and G. Strbac. #ref("https://arxiv.org/abs/2203.08659")[On optimal coordinated dispatch for heterogeneous storage fleets with partial availability.] arXiv:2203.08659 (2022).],
   [R. A. Brualdi and G. Dahl. #ref("https://doi.org/10.1007/978-0-8176-4543-4_6")[Constructing (0,1)-matrices with given line sums and certain fixed zeros.] In _Advances in Discrete Tomography and Its Applications_, 113–123 (2007).],
-  [A. Nayyar et al. #ref("https://arxiv.org/abs/1404.1112")[Duration-differentiated services in electricity.] arXiv:1404.1112 (2014).])
+  [A. Nayyar et al. #ref("https://arxiv.org/abs/1404.1112")[Duration-differentiated services in electricity.] arXiv:1404.1112 (2014).],
+  [A. Nayyar, M. Negrete-Pincetic, K. Poolla and P. Varaiya. #ref("https://arxiv.org/abs/1409.7034")[Rate-constrained energy services: Allocation policies and market decisions.] arXiv:1409.7034 (2014).])

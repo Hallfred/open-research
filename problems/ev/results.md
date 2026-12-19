@@ -15,8 +15,8 @@ the number of **additional** one-hour commands required. The controller
 uses only this much notice. The opposing profiles are chosen from the
 entire set feasible with full information.
 
-The scope excludes flexible arrival times, noisy previews, varying power
-ratings, opt-outs and discharge. The fleet is fixed before the operator
+The base model excludes flexible arrival times, noisy previews, varying
+power ratings, opt-outs and discharge. See the [integer-rate extension](extensions.md) below. The fleet is fixed before the operator
 chooses a profile. A service product restricted to a subset of profiles
 could need less notice.
 
@@ -381,3 +381,35 @@ mathematical review, external acceptance or priority finding is implied.
 The revised draft credits prior algorithms and clarifies two proof
 details. The new boundary test brings the EV suite to 31 tests.
 No numerical benchmark changed. Targeted re-review remains pending.
+
+## Bounded extensions · 19 December 2026
+
+[Theorem 2 and Corollary 3](extensions.md) are local candidates. The
+original binary benchmark is unchanged. For integer charging from zero
+through each car's cap, the same sweep on at most two row types per
+car gives the least calendar. It applies to exact commands and to upper
+bounds with free disposal. Controller-initiated prefix requests can
+defer disclosure on some inputs. Their sharp worst-case endpoint at
+each decision remains F*. The dispatcher explicitly expands the rows.
+
+The [physical game](verification/test_extensions.py) used all 200
+two-car fleets with respective caps 1 and 2, deadlines in 1..4 and
+all positive integer energies through deadline times cap. The three
+additional fleets in (deadline, energy, cap) coordinates were
+((2,1,1),(4,3,2),(3,1,1)), ((2,3,2),(4,5,2)) and ((3,3,2),(5,2,1)).
+For bounds the enumeration stopped at the sum of the caps per slot.
+
+| Local replay | Result |
+|---|---:|
+| Fixed calendars across both services | 4,332 agreements |
+| Exact fleet/profile inputs, each run with both policies | 2,182 |
+| Supply-limit inputs, each run with both policies | 16,746 |
+| Adaptive decisions with shorter prefixes across these inputs | 1,557 |
+
+Every generated trace was in the physical schedule set. Actual read
+counts matched the reported endpoints, with adaptive maxima equal to
+F* separately at every decision for each fleet and service. The savings
+count includes repeated observations across inputs. It estimates no
+real-world frequency. The default suite has 35 tests including 19
+forward tests. These local replays and the four earlier AI reports
+do not constitute independent review of the new sections.

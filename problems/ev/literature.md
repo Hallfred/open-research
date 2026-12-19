@@ -538,3 +538,31 @@ give an explicit two-device causal impossibility under partial availability.
 Neither comparison supplies the fleet-specific necessary and sufficient
 prefix inequalities in the passages checked. The strongest unresolved
 comparison remains the full Wang et al. article and supplements.
+
+## Integer rates and supply limits · 19 December 2026
+
+A. Nayyar, M. Negrete-Pincetic, K. Poolla and P. Varaiya,
+[Rate-constrained Energy Services: Allocation Policies and Market Decisions](https://arxiv.org/abs/1409.7034)
+(2014). The [indexed text, p. 4](https://citeseerx.ist.psu.edu/document?doi=5b64a808a629c10f6d868bf0f8114c2edfea25b4&repid=rep1&type=pdf#page=4)
+gives exactly the quotient and remainder unit rows in Definition 2
+and allocation equivalence in Lemma 1, with proof in Appendix B.
+Their common service period and causal allocation result in Theorem 2
+are important precedents. Direct arXiv PDF retrieval was unreliable.
+Credit the decomposition to this work. The [policy argument](extensions.md)
+shows explicitly why the deadline-specific lower bound transfers
+through aggregation even for decisions and requests made online.
+
+Mo et al. v1 §5 already treat adequacy with unused supply. Their
+two tight profiles give a direct example of the lower-bound mechanism.
+Section 7 also needs a sufficiency argument for supplies whose total
+exceeds demand. The visible-row exchange now allows moving a charge
+to spare capacity, and the optional count must be capped.
+
+Targeted searches included rate-constrained service, multiple-arrival
+multiple-deadline adequacy, heterogeneous rates, causal allocation,
+adaptive lookahead and queries in online scheduling. No matching
+calendar theorem emerged from this limited pass. The adaptive
+worst-case bound also follows formally by taking maxima over read
+indices. Treat it as a corollary. These checks establish no priority
+for that observation, the cyclic labeling or the combined result.
+The Brualdi–Dahl and Wang full-text checks above remain outstanding.

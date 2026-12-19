@@ -760,3 +760,32 @@ source limits, revisions and disposable mutation checks. Baseline EV
 and bash verify.sh passed. Revised EV tests passed with unchanged counts.
 Compiled the seven-page revision with Typst 0.13.1. Next action is one
 targeted recheck, with no submission or new case expansion.
+
+## 2026-12-19 · bounded expansion after EV1
+
+- The user authorized the proposed phase. Codex derived the
+  [extensions](extensions.md), checked sources, implemented the
+  dispatcher and revised the paper. Baseline 767d810 passed 31 EV
+  tests and bash verify.sh. The four locally supplied review files
+  and the unrelated turbine directory were left untouched.
+- **Supply bounds supported.** The exact witnesses exhaust the
+  available supply. For sufficiency a spare slot permits a direct
+  move and the count of optional charges must allow disposal. No
+  claim for service with guaranteed positive slack.
+- **Integer rates supported.** [Nayyar et al.](literature.md#integer-rates-and-supply-limits--19-december-2026)
+  already decompose integer demand. Carrying the cyclic label across
+  slots gives a prefix-preserving simulation. Divisibility is unnecessary.
+  Keeping only floor durations fails on (2,1,1),(4,3,2). Off/full
+  charging changes feasibility even for one car.
+- **Adaptive improvement in the worst case ruled out** for successive
+  controller queries with binding answers. Both the two-profile
+  argument and a fixed calendar of maximum read indices suffice.
+  Recomputing the residual requirement can save notice on individual
+  paths. Checked all three §8 histories, correcting a draft table
+  label for the idle first hour example and testing the actual actions.
+- **Local replay.** All 35 EV tests passed with the optional isl and
+  Z3 checks, including the five-entry exchange. The physical game
+  agreed on 4,332 calendars across both services. The original counts
+  did not change. bash verify.sh passed. Rendered the nine-page
+  working paper locally with Typst 0.13.1. These additions await
+  review. There is no novelty decision, submission or external contact.
