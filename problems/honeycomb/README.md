@@ -1,0 +1,94 @@
+# Honeycomb monomer–dimer entropy
+
+The target is the limiting natural logarithm of the number of all
+matchings per vertex with both activities one. See the [model and
+proof](proof.md) and [intervals and verification coverage](results.md).
+
+Run all commands below from the **repository root**.
+
+## Polynomial trace and portable certificate
+
+For a self-contained proof and calculation, see the
+[portable certificate](certified/README.md).
+Run `python3 -I problems/honeycomb/certified/run.py` with just the
+standard library. Its height-18/20 interval has width 7.223679 × 10⁻¹⁸.
+Run `bash verify-certified.sh` for a replay, small examples and a
+second check of both rounding cells using C++ and OpenMP.
+
+The [polynomial trace proof](filtered/README.md)
+and [Python program](filtered/run.py) give the tightest
+local candidate, width 1.37651 × 10⁻³¹. Use Python 3.12 with NumPy 2.2.6
+and run `python3 -I problems/honeycomb/filtered/run.py`. The separate
+`bash verify-filtered.sh` checks all heights against the C++ quotient
+and both endpoints by direct exponentiation. Set `FILTER_PYTHON` to
+an absolute interpreter path if needed.
+
+## Transfer calculations and rates
+
+Run `bash verify-necklaces.sh` for the earlier winding calculation.
+[Local deletion along winding cycles](paths.md)
+and the [rotation calculation](necklaces.md) give
+a width of 9.85 × 10⁻²⁸ using transfer heights through 28.
+The full check took about 62 s locally with two OpenMP threads
+and 1.16 GiB peak memory. It requires GCC with OpenMP support.
+Run `bash verify-paths.sh` for a second implementation of the full
+weighted sum using the stored height-28 ratios.
+
+The [two-sided finite-height estimate](rate.md)
+covers every even height from 28 onward. Check its rational constants
+with `python3 problems/honeycomb/rate.py` without a transfer calculation.
+
+The [proposed rate theorem](bridges.md) relates the
+exponential decay of that error to vertical monomer correlations.
+Run `bash verify-bridges.sh` for **0.133893 < τ < 0.13394938** using
+reflection and [first arrivals](ascents.md).
+Use `CHECK_CORRELATION=1 bash verify-bridges.sh` to repeat the three
+correlation intervals and all 32,805 transition intervals with second
+implementations.
+
+Run `bash verify-cylinders.sh` for the previous direct calculation. The
+[cylinder proof](cylinders.md) bounds the bulk entropy
+directly from strips of heights 22 and 24. Two implementations check the
+same integer certificate in about 55 s total with 516 MiB peak memory.
+
+## Moment calculations
+
+Run `bash verify.sh` for the separate moment programme. Linux or WSL with Bash, GCC
+supporting C++20 and unsigned `__int128`, diff and Python 3.10+ suffices.
+No packages or network are needed. The full default run took about 132 s
+locally. It builds in a temporary directory and leaves references untouched.
+
+- [Results and verification coverage](results.md) give the
+  original and extended candidate enclosures and a second, slower check.
+- [Model, proof and audit](proof.md) derive the limit,
+  enumeration, extremal bounds and rounding.
+- [Higher moments and spectral bounds](extension.md)
+  cover the order-48 calculation and the finite-memory approximation.
+- [Inverse activities](inverse.md) derive the smaller
+  rectangle cutoff and the order-58 moment computation. [Cycle states](cycles.md)
+  give the spectral certificate for that enclosure.
+- [Literature](literature.md) separates the published
+  benchmark from numerical estimates and open priority questions.
+- [Research log and hypotheses](research-log.md) and
+  [roadmap](../../docs/roadmap.md) describe what to try next.
+- The [maintenance audit](audit-report.md) records
+  documentation, arithmetic and implementation cross-checks.
+
+## Quick replays with stored data
+
+For rational bounds trusting stored ratios, run
+`python3 problems/honeycomb/winding_paths.py` for the winding result,
+`python3 problems/honeycomb/winding.py`, `python3 problems/honeycomb/necklaces.py` or the earlier
+`python3 problems/honeycomb/cylinders.py`. For a quick replay trusting stored moments, use
+`python3 problems/honeycomb/run.py` for the original candidate,
+`python3 problems/honeycomb/radau.py` for the comparison through order 42,
+`python3 problems/honeycomb/extended.py` through order 48, or
+`python3 problems/honeycomb/high_order.py` for the current order-58
+candidate and spectral bounds.
+
+## Status
+
+These are local computations with accompanying arguments. The portable
+package passed the catalogue's local format and computation checks.
+The [research log](research-log.md) records the polynomial trace
+submission. External acceptance and priority remain open.
