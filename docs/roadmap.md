@@ -23,6 +23,29 @@ External contact and submission require separate approval.
 
 ## Honeycomb programme
 
+### Winding statistics · 29 December 2026
+
+The [open boundary calculation](../problems/honeycomb/boundary.md)
+led to a [physical count calculation](../problems/honeycomb/loop-counts.md),
+a [proposed spatial law](../problems/honeycomb/spatial.md) and a
+[regime where independent positions fail](../problems/honeycomb/exclusion.md).
+These address statistical mechanics and leave the entropy benchmark intact.
+
+1. **Review before extending.** Independently audit the projected
+   cycle parity, the uniform spectral estimate, the deletion coupling,
+   the transfer of intensities from width 100H and the exclusion proof.
+   Check the [literature record](../problems/honeycomb/literature.md)
+   for other formulations. Keep the finite 4-row result separate.
+2. **Resolve the next physical question.** [When do the locations stop
+   looking independent?](../discovery/candidates/winding.md) First test
+   the contribution of *all* pairs beginning two columns apart. The
+   contact enhancement for prescribed zigzags alone is insufficient.
+3. **Longer-term analytic target.** Derive or rule out
+   $\Delta_H\sim C H^{-1/2}\tau^H$ with $0<C<\infty$.
+   The candidate ratio limit leaves the prefactor unresolved.
+
+### Entropy and correlation estimates
+
 The [honeycomb audit](../problems/honeycomb/results.md) now covers
 orders through 42 by walks, 48 by log derivatives, and 58 by edge
 marginal inversion. The [cylinder calculation](../problems/honeycomb/cylinders.md)

@@ -331,3 +331,21 @@ targeted check of statements and selected arguments. We have no
 confirmation of priority. A further search should examine rare
 topological defects on long cylinders and low-density polymer gases,
 including formulations that use different names for the counts.
+
+## Exclusion and spatial Poisson failure · 2026-12-29
+
+[Barbour and Brown, *Stein's method for point processes*, pp. 18–20,
+Corollary 2.5](https://user.math.uzh.ch/barbour/pub/Barbour/BBrown_PointProcess.pdf)
+is a close precedent. The authors test a continuous hard-core process
+against homogeneous Poisson positions using the event of an overly
+close pair. They also discuss differences between count and full process
+approximation. The general obstruction is established prior work.
+
+The [winding note](exclusion.md) needs a geometric exclusion argument
+for a derived process on a discrete circle, with an exception for loops
+visiting every column. It uses the independence polynomial for the
+homogeneous test, then allows arbitrary deterministic intensity vectors.
+Searches combining hard-core Poisson lower bounds, spatial configurations,
+double monomer–dimer, winding and long cylinders did not settle priority
+for this application or the [proposed threshold](../../discovery/candidates/winding.md).
+No exhaustive survey of polymer or contour expansions has been made.

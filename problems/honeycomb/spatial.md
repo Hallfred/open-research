@@ -16,7 +16,7 @@ $$
 
 This concerns the law of one number. It allows arbitrarily large means, but requires knowing the actual expectation to use as a prediction.
 
-**Positions.** For a cycle of length at most $12H$ mark the first column of its occupied horizontal arc, proceeding in the positive direction from the empty gap. When $N\ge100H$ this is unique because the projection is connected and proper. For a longer cycle use any deterministic occupied column. Write $\Xi$ for the vector of counts by marked column.
+**Positions.** Mark each cycle missing some column at the first column of its occupied horizontal arc, proceeding in the positive direction after the empty gap. This is unique because the projection is connected and proper. For a cycle visiting every column use any deterministic occupied column. Write $\Xi$ for the vector of counts by marked column. The upper estimate still works if the mark of a cycle longer than $12H$ is any occupied column. The [exclusion lower bound](exclusion.md) uses the specified rule for every proper arc.
 
 Let $\Delta_H=p_H-Hh$ as in [boundary.md](boundary.md). Put $D_N=2N\Delta_H$. We propose the following bound in total variation (supremum over events), for even $H\ge8$ and even $N\ge100H$.
 
@@ -198,4 +198,4 @@ The tests check arithmetic and monotonicity of the numerical bounds. They cannot
 
 The explicit bound uses unit activity, maximum degree three and the alternating geometry. In particular, weighting the row trace alone would not establish the point-process theorem at nonunit activities. The fixed-positive-weight [ratio result](boundary.md) is separate. The comparison with a narrower torus concerns the intensities of **short labelled** cycles. One cannot assume the full probability of no loops stays large throughout the stated window.
 
-The [height-four calculation](loop-counts.md) compares entire count laws using transfer matrices. It tests the choice of centring on a finite example, outside the range of (1). A separate test should target correlations between spatially separated arcs. The larger open question is how far the Poisson regime extends before interactions become measurable.
+The [height-four calculation](loop-counts.md) compares entire count laws using transfer matrices. It tests the choice of centring on a finite example, outside the range of (1). The [exclusion argument](exclusion.md) gives a regime where the scalar Poisson estimate stays accurate and the joint distribution differs strongly from every product Poisson law. The scale of the transition remains to be determined.

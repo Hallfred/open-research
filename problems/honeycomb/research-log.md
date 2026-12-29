@@ -663,3 +663,37 @@ separate rational implementation reproduced all seven example widths
 and rounded bounds. The combined ten boundary, count and spatial
 tests passed with Python 3.12.14. These tests check local arithmetic.
 No human proof review, formalization or priority determination.
+
+## 2026-12-29 · The limits of independent locations
+
+The [exclusion note](exclusion.md) tests the converse of the spatial
+estimate. Lift two proper horizontal projections separately. A loop's
+leftmost vertex needs its right edge. Combined with cylinder separation
+this excludes neighboring or repeated starts. We extended the mark
+convention to every proper projection, including cycles longer than
+12H. The upper bound had allowed an arbitrary mark on all long cycles.
+Keeping that flexibility would invalidate this geometric step for long
+proper projections. The full-projection exception has a 4 by 4 example.
+
+The first lower bound used a common Poisson intensity. A subset count
+and thinning give the asymptotic obstruction even if every intensity
+can be chosen separately. An explicit example at height 16 uses just
+disjoint column pairs and the pressure interval. The two upper bounds
+on one minus spatial TV were below 4.59e-12 and 2.55e-13. These are
+derived error budgets on a hypothetical large torus.
+
+An exact transfer for straight zigzags found a 144.34226-fold enhancement
+at separation two relative to twelve at height 12 and width 24.
+Inserting seam edges gives a lower bound exponential in height. A second application of the
+vacancy recursion improves the base from 10/9 to 29/25 before
+squaring for two matchings. These
+are two prescribed shapes. The unresolved issue is their weight among
+all shape pairs. See the [new question](../../discovery/candidates/winding.md).
+
+All sixteen local tests across five modules passed. The new checks cover
+90 small lifted cycles, the full-projection exception, the cyclic
+independence polynomial, both finite separation cases, residual
+vertex deletion and the contact inequality. The GitHub baseline
+workflow runs verify.sh separately. The proofs remain AI-assisted
+candidates. There has been no external submission or human review of
+these winding statistics.

@@ -40,6 +40,19 @@ adjustment to total mean two, is below 16 parts per million. This
 prediction depends on the proposed proof. The test checks the rational
 error budget without simulating the torus. No priority claim.
 
+## Where independent positions fail · 2026-12-29
+
+[Candidate separation](exclusion.md). At height 16 and width $10^{31}$
+the computed upper bound on scalar TV against Poisson with the true
+mean is below $1.26\cdot10^{-6}$. The proposed lower bound on the
+spatial TV against **every** product of Poisson variables exceeds
+$1-10^{-11}$. These are deductions from pressure brackets and analytic
+estimates, with no enumeration at that width.
+
+For two specified straight zigzags on the 12 by 24 torus, separation
+two is about 144.34 times as likely as separation twelve. The exact
+finite comparison leaves open the [effect of other shapes](../../discovery/candidates/winding.md).
+
 ## Polynomial trace tests at heights 4 through 26
 
 The [proof](filtered/README.md), [program](filtered/run.py) and

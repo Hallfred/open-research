@@ -49,10 +49,24 @@ The [spatial law](spatial.md) gives separate candidate estimates for
 the number of winding loops and their positions. Reproduce the rational
 bounds at heights 8 through 20 with
 `python3 problems/honeycomb/verification/test_spatial.py`.
-Run the combined fast checks with
+
+The [exclusion argument](exclusion.md) explains why the total count can
+remain close to Poisson long after the positions become distinguishable.
+It includes a finite bound and a separate calculation of two prescribed
+zigzags. See the [open threshold question](../../discovery/candidates/winding.md).
+Reproduce both calculations from the root with
 
 ```bash
-(cd problems/honeycomb && python3 -m unittest verification.test_boundary verification.test_loops verification.test_spatial)
+python3 problems/honeycomb/verification/test_exclusion.py
+python3 problems/honeycomb/verification/test_zigzags.py
+```
+
+Run all 16 fast checks with
+
+```bash
+(cd problems/honeycomb && python3 -m unittest \
+  verification.test_boundary verification.test_loops verification.test_spatial \
+  verification.test_exclusion verification.test_zigzags)
 ```
 
 ## Transfer calculations and rates
