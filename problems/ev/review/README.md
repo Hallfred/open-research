@@ -15,6 +15,43 @@ proof. The reviewers disclosed varying prior context. See the register
 before interpreting their independence. The inverse problem was outside
 both reviews.
 
+## When must the operator reveal hour 3?
+
+The [one-page review note](EV-Notice-Review.pdf) asks whether the
+[whole-fleet construction](../proof.md#necessity-by-two-saturated-sets-of-slots)
+preserves a two-car conflict in the presence of other cars. This is a
+worked example for discussion. The general proof and the open
+[prior-work comparison](../literature.md#ev2-source-check) are unchanged.
+
+All three cars connect before hour 1. They draw either 0 or 1 kW.
+A needs exactly 2 kWh by hour 3. B and C need 2 and 1 kWh respectively
+by hour 5. The operator commits to a growing prefix of a feasible order
+on a fixed calendar. Assignments are irreversible.
+
+| Total kW by hour | One assignment by hour | Energy A must have by hour 2 |
+|---|---|---|
+| 1, 1, 3, 0, 0 | A, B, ABC, idle, idle | 1 kWh because all three must charge in hour 3 |
+| 1, 1, 0, 2, 1 | A, A, idle, BC, B | 2 kWh because A cannot charge after hour 2 on this profile |
+
+Both orders allow A to charge first. By the second decision the controller
+must know the third total. The two orders alone show necessity. Checking
+sufficiency for this fleet requires considering **all** feasible orders.
+
+Run the [standalone check](five_slots.py) from the repository root with
+Python 3.10 or later.
+
+~~~sh
+python3 -B problems/ev/review/five_slots.py
+~~~
+
+The script groups 150 labelled schedules into 63 distinct aggregate
+profiles. It works forward, trying a common assignment at each observed
+prefix and retaining every continuation consistent with that assignment.
+Exactly 32 of 42 calendars work, precisely those with F(2) ≥ 3.
+The least calendar is (1, 3, 3, 4, 5). This case is already within the
+range of the [backward check](../verification/calendars.py).
+Neither method establishes the general theorem from finite tests.
+
 ## Rebuild the historical packets
 
 Run from the repository root with Python 3.10+, Typst 0.13.1 on PATH
