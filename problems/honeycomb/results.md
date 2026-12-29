@@ -15,6 +15,16 @@ finite inequalities using the stored cylinder brackets. The proposed
 ratio and spectral limits in that note are separate. The per-vertex
 entropy benchmark is unchanged.
 
+## Physical winding counts · 2026-12-29
+
+On the unit-weight 4 by 18,830 torus the [finite count calculation](loop-counts.md)
+encloses the expected number of odd vertical winding loops between
+1.999816551597 and 1.999816551598. The proposed total variation enclosure
+against Poisson(2) is [0.0000496481885273, 0.0000496481885274].
+Using the actual finite mean gives [0.0000035022867750, 0.0000035022867752].
+These are local arithmetic replays under the transfer argument. Fixing the
+height cannot prove a joint limit.
+
 ## Polynomial trace tests at heights 4 through 26
 
 The [proof](filtered/README.md), [program](filtered/run.py) and

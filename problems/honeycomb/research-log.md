@@ -612,3 +612,27 @@ the installed interpreter and diff ignoring only trailing CR, the root
 C++20 and OpenMP. All six test_necklaces checks passed and all thirteen
 heights 4 through 28 reproduced necklace-ratios.txt. All three tests in
 test_boundary passed. No reference file changed.
+
+## 2026-12-29 · Counting more than the void event
+
+The earlier pressure comparison for zero loops uses the same underlying
+identity as the predicted void probability. It cannot check higher moments.
+We therefore tracked connections and crossing parity while gluing columns.
+[Methods and bounds](loop-counts.md). The full short transfer agreed
+with the single-layer total and double-cover constant for every even width
+4 through 20 at height four. The second factorial moment divided by mean
+squared at N=20 was about 0.9926892650. No independent-loop assumption.
+
+An initially tempting shortcut, tracing only the current boundary, is
+biased by horizontal winding. At 4 by 4 the raw trace at z=1 gives
+123554589 instead of 125619264. A regression test preserves that
+counterexample. At width 18830 an explicit tail bound and a stochastic
+matrix contraction make the shortcut usable with outward rounding.
+A finite-difference calculation through degree 18 with 1700 fractional
+bits gave TV against Poisson(2) in [0.000049648188, 0.000049648190].
+The committed 37-node rational interpolation narrows this interval
+and reduces the required precision. Both approaches share the transfer.
+The four fast loop tests and three command-line calculations passed.
+The first eight probability intervals, both moments and both distances
+are recorded in the proof. Neither a fitted Poisson parameter nor the
+entropy interval is used to compute the count generating function.

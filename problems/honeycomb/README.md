@@ -34,6 +34,17 @@ the stored [pressure calculation](necklaces.md). The same note gives
 a proposed ratio limit for fixed positive horizontal and vertical
 weights and its consequences for the singular values.
 
+The [physical loop calculation](loop-counts.md) uses only Python 3.10+
+and the standard library. To see the exact small counts and the finite
+4 by 18,830 bounds, run from the root
+
+```bash
+python3 problems/honeycomb/verification/loop_counts.py
+python3 problems/honeycomb/verification/crossover.py
+python3 problems/honeycomb/verification/loop_distance.py
+(cd problems/honeycomb && python3 -m unittest verification.test_loops)
+```
+
 ## Transfer calculations and rates
 
 Run `bash verify-necklaces.sh` for the earlier winding calculation.
