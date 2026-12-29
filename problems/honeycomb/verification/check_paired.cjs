@@ -201,3 +201,6 @@ assert(margin(left+1n, true) <= 0n && margin(right-1n, false) <= 0n);
 console.log('13 paired records checked, ladder and spectral tests passed.');
 console.log('Entropy interval [0.'+left+', 0.'+right+']');
 console.log('Width '+(right-left)+' x 10^-38. Both inward steps fail.');
+
+// Expose the verified straight moments and integer primitives to check_skew.cjs.
+module.exports = {S, N, C, B, en, ed, ceil, exp, decode, shift, s};

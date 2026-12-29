@@ -37,9 +37,9 @@ These address statistical mechanics and leave the entropy benchmark intact.
    Check the [literature record](../problems/honeycomb/literature.md)
    for other formulations. Keep the finite 4-row result separate.
 2. **Resolve the next physical question.** [When do the locations stop
-   looking independent?](../discovery/candidates/winding.md) First test
-   the contribution of *all* pairs beginning two columns apart. The
-   contact enhancement for prescribed zigzags alone is insufficient.
+   looking independent?](../discovery/candidates/winding.md) Use the [all-shape contact bounds](../problems/honeycomb/contact.md)
+   and the [pair criterion](../problems/honeycomb/pair-criterion.md).
+   Study the entire normalized profile, including growing offsets.
 3. **Longer-term analytic target.** Derive or rule out
    $\Delta_H\sim C H^{-1/2}\tau^H$ with $0<C<\infty$.
    The candidate ratio limit leaves the prefactor unresolved.
@@ -50,9 +50,11 @@ These address statistical mechanics and leave the entropy benchmark intact.
 first. Review rotation of the left witness, the common-column
 contraction, the 57-bit split, the special first trace and signs in
 the gap test. A new trial at higher height should justify its resource
-cost against this baseline. Revisit whether splitting the row trace by
-translation symmetry adds information without increasing the maximum
-cylinder height.
+cost against this baseline. The [mixed traces](../problems/honeycomb/skew.md)
+now retain the translation phase. Audit the seam orientation,
+reflected witness, nonnegative filters and both integer replays.
+Next compare the benefit of additional angles with the locality error
+at each trial width before considering any larger cylinder.
 
 The [honeycomb audit](../problems/honeycomb/results.md) now covers
 orders through 42 by walks, 48 by log derivatives, and 58 by edge

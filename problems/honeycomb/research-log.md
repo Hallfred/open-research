@@ -795,3 +795,11 @@ step and the comparison with arbitrary intensity vectors. Independent
 human scrutiny remains necessary. The contact replay sums over all
 lengths and requires an explicit tail allowance before use with the
 short-cycle criterion.
+
+## 2026-12-29 · Keep the translation phase
+
+The [mixed-trace argument](skew.md) answers the earlier roadmap question on using translation symmetry. When the two ends of a vertical period are displaced, a two-column slice can follow the displacement with just one mask bit per row. A reflection of that mask reverses the gate order and supplies the matching left witness. In the width-128 row transfer the displacement appears as a cosine factor in a joint trace. The signed tests now use thirteen coefficients each. This avoids increasing the largest straight cylinder.
+
+For reproducibility, the 36 new records were generated with 22 iterations of an integer two-column witness. Separate builds with GCC 16.2 at `-O2` and `-O3` reproduced all records. The [three checks](verification/test_skew.py) passed for graph deletion versus two transfer directions, arbitrary-precision witness reconstruction through height ten and both endpoint thresholds. The [Node.js replay](verification/check_skew.cjs) independently reached the same bracket via Laurent polynomials, rejecting a one-unit tightening of either end for these tests. It shares the same recorded inputs. This remains an AI-assisted candidate proof pending outside review.
+
+The thermal-memory calculations on the separate research branch have their own checks. The original repository-wide honeycomb moment replay through order 58 passed again before these additions. Its reference outputs were kept intact.

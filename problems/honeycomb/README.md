@@ -6,9 +6,28 @@ proof](proof.md) and [intervals and verification coverage](results.md).
 
 Run all commands below from the **repository root**.
 
+## Skew pressure calculation
+
+The [mixed-trace bound](skew.md) adds 36 horizontally shifted
+seams to the paired calculation. The resulting candidate interval
+has width $12140/10^{41}$ and agrees to 36 rounded places. Run
+
+```bash
+python3 problems/honeycomb/skew.py
+node problems/honeycomb/verification/check_skew.cjs
+bash verify-skew.sh
+```
+
+The first two checks replay the deductions from stored integers
+using two different polynomial expansions. The last regenerates the
+36 new records using C++20 (unsigned 128-bit integers, roughly
+192 MiB for the three largest arrays combined) and runs the Python
+tests. The 13 underlying straight records have their own producer
+below. The basic `verify.sh` does not run either producer.
+
 ## Paired pressure calculation
 
-The [paired proof](paired.md) gives the tightest local candidate, width
+The [paired proof](paired.md) gives the earlier local candidate, width
 $25955/10^{38}$. Start with `python3 problems/honeycomb/paired.py` to
 check the signed inequalities from the stored integer records. The full
 `bash verify-paired.sh` regenerates the records through height 28

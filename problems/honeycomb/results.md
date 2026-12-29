@@ -5,6 +5,18 @@ K counts moments of x = z² through order K, including M_0 = 1, so the
 largest adjacency power is 2K. The target is dimensionless entropy per
 honeycomb vertex in natural-log units at both activities one.
 
+## Mixed traces · 2026-12-29
+
+The [skew-seam proof](skew.md) and [rational replay](skew.py) give this candidate interval for entropy per vertex at unit activity.
+
+$$
+ 0.58170036637956956596236307591342461218706
+ \le h \le
+ 0.58170036637956956596236307591342461230846 .
+$$
+
+The width $12140/10^{41}=1.2140\times10^{-37}$ is about **2,138 times narrower** than the paired interval. Both endpoints round to **0.581700366379569565962363075913424612** at 36 decimal places. The calculation reuses the straight moments and adds 36 skew periods of height at most 22. A separate [Node.js calculation](verification/check_skew.cjs) expands the trial polynomials in a Laurent variable and obtains the same endpoints. Neither a closed form nor a priority claim follows.
+
 ## Paired pressure witnesses · 2026-12-29
 
 For the original free-boundary entropy the new [candidate proof](paired.md)

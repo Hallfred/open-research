@@ -388,3 +388,7 @@ We give short derivations for the bounds used here, with total
 variation defined as the supremum over events. The applications to
 conditional winding labels, long runs of absences and optimization
 over unequal comparison means remain proposals for review.
+
+## Skew periods and translation · 29 December 2026
+
+This pass looked for honeycomb monomer–dimer entropy bounds using skew or helical tori, translation sectors, transfer traces and polynomial filters. [Friedland and Peled](https://www.sciencedirect.com/science/article/pii/S0196885804001058) are a general reference for transfer-based entropy bounds. [The square-lattice sector calculation](https://arxiv.org/pdf/2103.03260) treats close packing and flux-resolved sectors. In [our calculation](skew.md) every matching counts, and translating the seam measures the eigenphase of a spatial permutation commuting with the two-row transfer. This is different from sorting configurations by winding flux. No novelty claim for translation symmetry or precision is intended. The earlier pending proposals remain relevant.
