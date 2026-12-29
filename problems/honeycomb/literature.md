@@ -361,3 +361,17 @@ paths. It is a direct argument. Related searches included anisotropic
 monomer–dimer decay, self-avoiding path trees, correlation length,
 honeycomb strip pressure and directional weights. This limited check
 makes no determination of priority for the two-colour inequality.
+
+## Two-sided eigenvalue estimates · 2026-12-29
+
+[Parlett, *The Rayleigh Quotient Iteration and Some Generalizations for
+Nonnormal Matrices*, Math. Comp. 28 (1974), pp. 679–693, §11](https://math.unm.edu/~vageli/courses/Ma504/parlett_nonnormal.pdf#page=11)
+discusses Ostrowski's two-sided iteration and stationarity of the
+quotient at a left and right eigenvector pair. The two-sided quotient
+is established numerical analysis. The [paired proof](paired.md)
+uses rotation to recover a companion from one stored witness and
+bounds the error from the component envelope by a finite contraction
+argument. For signed tests on a separated spectrum see the
+[earlier priority check](#pending-proposals--2026-12-18).
+A search for decimal prefixes and related honeycomb bounds cannot
+establish that any precision is a record. No such claim is made.

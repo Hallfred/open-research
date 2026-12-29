@@ -740,3 +740,37 @@ transfer. The separate small-graph checker generates cycles directly
 and uses vertex deletion. It includes overlapping shapes, both offset
 parities, and the forbidden nearest-neighbour case. No asymptotic
 conclusion follows from these heights.
+
+## 2026-12-29 · Two-sided pressure estimates
+
+The height-28 component ratio envelope lost too many digits to use
+the fourteenth trace effectively. Rotation gives a left trial vector
+from the right trial vector, including the small asymmetries in its
+rounding. Pairing them and using a common transition at the empty
+mask makes the estimate quadratic in the component spread. We
+retained the original tables and all previous comparison outputs.
+The opt-in C++ path adds three integer scalar products to each record.
+See [derivation and trials](paired.md).
+
+The initial degree-14 trial kept width 640 and a 0.024 support cutoff.
+It narrowed the previous local interval by about 228 times. The
+path-tree bound allows width 128. A nonnegative auxiliary polynomial
+then rules out every complementary eigenvalue above 0.0185 on the
+scaled matrix. Using the ladder for the first trace gives a degree-six
+square on both sides. The final improvement is about 530.34 times.
+
+A separate integer replay used a direct Taylor series through degree
+110, the ladder and signed trace inequalities. It accepted both
+endpoints and rejected both changes of one final decimal place
+inward. These are checks of this proof's inequalities. They have no
+bearing on whether tighter bounds hold. Other approaches claim
+far more digits. The contribution sought here is an economical
+improvement using the existing witness set.
+
+Two full height sweeps reproduced all thirteen new records. On the
+second Windows run heights 26 and 28 took about 40 and 123 seconds
+respectively with two OpenMP threads. The first ten fields still
+agreed with the older records at every height. All five test_paired
+checks passed, including direct full-mask calculations through height
+14. The original root replay passed earlier in this session. The
+new result is AI-assisted and has no external validation.

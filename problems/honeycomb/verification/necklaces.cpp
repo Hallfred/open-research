@@ -52,6 +52,10 @@ Scaling normalize(Table& v) {
     return {shift, smallest >> shift};
 }
 
+#ifdef PAIRED_PRESSURE
+#include "paired.hpp"
+#endif
+
 struct Quotient {
     const int r, n;
     std::vector<int> rows, offset, turn;
@@ -149,6 +153,9 @@ struct Quotient {
                 std::cout << ' ' << s.shift << ' ' << decimal(s.minimum);
             for (auto i : {low, high})
                 std::cout << ' ' << decimal(v[i]) << ' ' << decimal(witness[i]);
+#ifdef PAIRED_PRESSURE
+            paired::append(*this, witness, v, work);
+#endif
             std::cout << '\n';
             return;
         }

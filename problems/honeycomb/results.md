@@ -5,6 +5,26 @@ K counts moments of x = z² through order K, including M_0 = 1, so the
 largest adjacency power is 2K. The target is dimensionless entropy per
 honeycomb vertex in natural-log units at both activities one.
 
+## Paired pressure witnesses · 2026-12-29
+
+For the original free-boundary entropy the new [candidate proof](paired.md)
+and [rational verification](paired.py) give
+
+    0.58170036637956956596236307591342446927 ≤ h
+                                         ≤ 0.58170036637956956596236307591342472882.
+
+The width $25955/10^{38}$ is about **530.34 times narrower** than
+the earlier [degree-13 interval](filtered/README.md). Both endpoints
+round to **0.58170036637956956596236307591342** at 32 places.
+The proof uses the row trace at width 128, the ladder and thirteen
+column witnesses through height 28. It does not depend on the proposed
+winding statistics.
+
+This is a local interval with a reproducible argument. Other
+[pending proposals](literature.md#pending-proposals--2026-12-18)
+claim higher precision. Exact evaluation, human review, priority
+and external acceptance are separate issues.
+
 ## Open strip at 1% relative error · 2026-12-29
 
 The [boundary calculation](boundary.md) concerns the full table of

@@ -6,6 +6,20 @@ proof](proof.md) and [intervals and verification coverage](results.md).
 
 Run all commands below from the **repository root**.
 
+## Paired pressure calculation
+
+The [paired proof](paired.md) gives the tightest local candidate, width
+$25955/10^{38}$. Start with `python3 problems/honeycomb/paired.py` to
+check the signed inequalities from the stored integer records. The full
+`bash verify-paired.sh` regenerates the records through height 28
+with GCC, C++20 and OpenMP and runs the Python tests. Allow several
+minutes and roughly 1.3 GB of memory. The first trace is a two-row
+ladder and the remaining thirteen use the same rotation witnesses as
+the [earlier calculation](necklaces.md). For a second endpoint check,
+run `node problems/honeycomb/verification/check_paired.cjs`.
+The original verification
+scripts retain their own reference files.
+
 ## Polynomial trace and portable certificate
 
 For a self-contained proof and calculation, see the
@@ -16,7 +30,7 @@ Run `bash verify-certified.sh` for a replay, small examples and a
 second check of both rounding cells using C++ and OpenMP.
 
 The [polynomial trace proof](filtered/README.md)
-and [Python program](filtered/run.py) give the tightest
+and [Python program](filtered/run.py) give the earlier
 local candidate, width 1.37651 × 10⁻³¹. Use Python 3.12 with NumPy 2.2.6
 and run `python3 -I problems/honeycomb/filtered/run.py`. The separate
 `bash verify-filtered.sh` checks all heights against the C++ quotient

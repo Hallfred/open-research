@@ -46,6 +46,14 @@ These address statistical mechanics and leave the entropy benchmark intact.
 
 ### Entropy and correlation estimates
 
+**29 December 2026.** Check the [paired estimate](../problems/honeycomb/paired.md)
+first. Review rotation of the left witness, the common-column
+contraction, the 57-bit split, the special first trace and signs in
+the gap test. A new trial at higher height should justify its resource
+cost against this baseline. Revisit whether splitting the row trace by
+translation symmetry adds information without increasing the maximum
+cylinder height.
+
 The [honeycomb audit](../problems/honeycomb/results.md) now covers
 orders through 42 by walks, 48 by log derivatives, and 58 by edge
 marginal inversion. The [cylinder calculation](../problems/honeycomb/cylinders.md)
