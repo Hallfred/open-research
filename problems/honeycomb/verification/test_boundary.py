@@ -1,7 +1,16 @@
 """Exact finite checks for boundary.md. Only the Python standard library."""
+from fractions import Fraction as Q
+from pathlib import Path
+import sys
 from functools import lru_cache
 from itertools import combinations
 import unittest
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from boundary import classify, cutoffs, rates
+from necklaces import data
 
 
 def direct_torus(height, width, horizontal=1, vertical=1):
@@ -111,8 +120,27 @@ def odd_cycle_counts():
     return w0, w1, w2
 
 
-
 class Boundary(unittest.TestCase):
+    def test_thresholds(self):
+        bounds = rates(data())
+        eps = Q(1, 100)
+        self.assertEqual([classify(10**k, eps, bounds) for k in range(3, 22, 3)],
+                         [4, 6, 7, 9, 11, 12, None])
+        self.assertEqual(list(cutoffs(bounds))[:4],
+                         [(4, 8362, 8364), (5, 522682, 522684),
+                          (6, 31987462, 31987464), (7, 1929336172, 1929336174)])
+        self.assertEqual(classify(8362, eps, bounds), 4)
+        self.assertEqual(classify(8364, eps, bounds), 5)
+        self.assertIsNone(classify(115140457882, eps, bounds))
+        for n in (998, 1001):
+            with self.assertRaises(ValueError):
+                classify(n, eps, bounds)
+        self.assertIsNone(classify(1000, eps, {2: (Q(0), Q(1))}))
+        damaged = data()
+        damaged[26] = (100, 101)
+        with self.assertRaises(ArithmeticError):
+            rates(damaged)
+
     def test_counts(self):
         # Includes an odd number of rows and unequal edge activities.
         for n, ell, h, b in ((4, 2, 1, 1), (4, 3, 1, 1), (6, 2, 1, 1),

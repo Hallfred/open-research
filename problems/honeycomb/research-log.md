@@ -587,3 +587,28 @@ Ten finite counts agreed with a separate vertex-deletion recursion.
 A direct cycle inclusion-exclusion on the four-by-four torus checked
 the lift probability. These checks cannot identify a limiting law.
 No entropy record, independent human review or priority claim.
+
+## 2026-12-29 · Pressure ratios and finite depths
+
+[Boundary proof](boundary.md). Applying log convexity directly to log
+partition functions gives convexity of the pressure excess. The ratio
+claim needs log convexity of that excess. We instead removed the top
+eigenvalue, used power sums on three adjacent depths at one common
+width and bounded the relative linearization error using the prescribed
+zigzag. This extends to each fixed pair of positive activities. Limits
+as an activity tends to zero or infinity are outside the argument.
+
+For the finite question we removed the unknown entropy and used
+trace ratios to bracket the largest eigenvalue. The rational check gives
+the exact crossing between widths 8362 and 8364 at depth four and
+1% relative Frobenius tolerance. The bracket first leaves a width gap
+at depth eight. The test explicitly requires an inconclusive result
+inside one gap. No asymptotic theorem enters these finite comparisons.
+
+Replay on Windows with Python 3.12.14 and GCC 16.2.0. Initial Bash
+invocation lacked g++ on PATH. With MinGW, Git Bash, python3 mapped to
+the installed interpreter and diff ignoring only trailing CR, the root
+`bash verify.sh` passed. Built verification/necklaces.cpp with -O3,
+C++20 and OpenMP. All six test_necklaces checks passed and all thirteen
+heights 4 through 28 reproduced necklace-ratios.txt. All three tests in
+test_boundary passed. No reference file changed.

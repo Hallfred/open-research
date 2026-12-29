@@ -5,6 +5,16 @@ K counts moments of x = z² through order K, including M_0 = 1, so the
 largest adjacency power is 2K. The target is dimensionless entropy per
 honeycomb vertex in natural-log units at both activities one.
 
+## Open strip at 1% relative error · 2026-12-29
+
+The [boundary calculation](boundary.md) concerns the full table of
+open-end counts. At unit weights a rank-one fit at depth four meets
+1% relative Frobenius error for all even widths from 1000 through
+8362, and fails for all even widths from 8364 onward. These are
+finite inequalities using the stored cylinder brackets. The proposed
+ratio and spectral limits in that note are separate. The per-vertex
+entropy benchmark is unchanged.
+
 ## Polynomial trace tests at heights 4 through 26
 
 The [proof](filtered/README.md), [program](filtered/run.py) and

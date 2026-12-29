@@ -28,7 +28,11 @@ an absolute interpreter path if needed.
 The [boundary response](boundary.md) relates the optimal rank-one error
 of an open strip to winding on its double cover. Run
 `python3 problems/honeycomb/verification/test_boundary.py` for small exact
-checks, including unequal activities.
+checks, including unequal activities. Run
+`python3 problems/honeycomb/boundary.py` for the 1% thresholds using
+the stored [pressure calculation](necklaces.md). The same note gives
+a proposed ratio limit for fixed positive horizontal and vertical
+weights and its consequences for the singular values.
 
 ## Transfer calculations and rates
 
