@@ -5,13 +5,28 @@
 
 HAD is an open, reproducible research playground for enumerating, evaluating and visualizing hydraulic energy-conversion architectures. It prioritizes **scientifically meaningful experiments with unusually good visual explanations**. It does not claim to have invented a turbine or proven that an architectural gap exists.
 
-## Start here
+## Run the atlas
 
-1. Read [research plan](research-plan.md), [scientific safeguards](methodology.md), and [visualization brief](visualizations.md).
-2. Review [prior-art assessment](literature.md) and document missing searches.
-3. Implement the smallest working architecture representation and independently testable reference equations.
-4. Build an interactive, labeled *exploration* of the enumerated design space using **actual program output**.
-5. Only then add physical screening and pre-registered rediscovery experiments.
+With Python 3.10 or later, run these commands from the repository root.
+The generator uses only the standard library.
+
+~~~sh
+python problems/hydraulic-architecture/atlas/atlas.py
+python -m unittest discover -s problems/hydraulic-architecture/atlas -v
+~~~
+
+Open `problems/hydraulic-architecture/atlas/output/Hydraulic-Atlas.html`
+in a browser. The same folder contains the CSV, JSON catalogue and run
+manifest. The [atlas guide](atlas/README.md) explains the views and how to
+replay the [protocol](atlas/protocol.md) with a separate output folder.
+
+The initial grammar yields 64 distinct configurations with compatible
+declared interfaces. Changing the rule for a shared admission ring raises
+that count to 120. All hydraulic performance remains unassessed.
+
+See the [research plan](research-plan.md), [methodology](methodology.md),
+[visualization brief](visualizations.md) and [prior-art assessment](literature.md).
+The [research log](research-log.md) records the scope of this first experiment.
 
 ## Research questions
 
@@ -26,28 +41,10 @@ The initial scope is **head-driven, incompressible, steady single-stage hydrauli
 
 Visual output is a first-class result, but each figure must cite its dataset, equation/model version, assumptions, units and validation status. Never present a procedurally generated schematic as a computed flow field. Never label a candidate "new", "optimal" or "feasible" solely on the basis of a meanline calculation.
 
-## Proposed local layout
+## Next check
 
-```text
-problems/hydraulic-architecture/
-  README.md                 # entry point, reproduction commands once available
-  research-plan.md          # phases, milestones, stopping rules
-  methodology.md            # model validity, validation, evidence tiers
-  visualizations.md         # charts, explorer and graphic integrity
-  literature.md             # prior-art questions and source leads
-  research-log.md           # dated decisions and failed hypotheses
-  src/had/                  # typed Python package (when implemented)
-  tests/                    # analytic cases, dimension and property tests
-  data/                     # documented input datasets with provenance
-  experiments/              # manifests and reproducible run configs
-  figures/                  # curated generated visualizations; no manual edits
-  explorer/                 # optional interactive UI (only after validated data)
-```
-
-Do not create all directories prematurely. Keep computational dependencies project-local. Do not alter unrelated projects or the root verification scripts.
-
-## Initial result target
-
-Produce a reproducible **architecture atlas v0**: a deterministic enumeration, a compatibility audit showing *why* architectures were excluded, a searchable catalogue of surviving designs and at least three accurate graphics from the same exported data. The atlas is a map of a *defined grammar*, not a complete map of physically possible turbines.
-
-See [research plan](research-plan.md) for the acceptance criteria and [visualizations](visualizations.md) for the visual direction.
+Check whether the admission model distinguishes separate rings from
+co-located sectors. Review the [family comparisons](atlas/README.md#comparisons-kept-outside-the-generator)
+before adding physical screening. The current catalogue tests declarations
+and records their incompatibilities. A prediction of performance will need
+an independently validated model for a specified subset of designs.

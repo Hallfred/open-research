@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hydraulic Atlas · Open Research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ee;color:#153931;font:15px/1.45 system-ui,sans-serif;--ink:#103831;--green:#106b58;--line:#cbd5c9;--muted:#506a61;--mono:ui-monospace,Consolas,'Liberation Mono',monospace}
+header{background:var(--ink);color:#f7f6ea;position:relative;overflow:hidden}main,.wrap{width:min(1210px,92%);margin:auto}header .wrap{padding:28px 0 30px;position:relative;z-index:1}
+#mark{position:absolute;width:340px;right:7%;top:-66px;color:#7ebea4;opacity:.48}h1,h2,p{margin:0}h1,h2,.big{font:normal 56px/1.08 Georgia,serif;letter-spacing:-.035em}h2{font-size:29px}header p{color:#cee2d7;margin-top:12px;max-width:670px}.small,small,th,button,select,input,output{font:13px/1.45 var(--mono);font-variant-numeric:tabular-nums}small{display:block;color:var(--muted)}.tag{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#b6dea1;margin-bottom:15px}.tag b{color:#fff}.title,.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.controls{justify-content:start;gap:7px}.section{border-top:1px solid #aebfb2;padding:22px 0}.twocol,.browse,.reference{display:grid;gap:32px;grid-template-columns:1fr 2fr}.twocol{padding:26px 0}.box{background:#fffefa;padding:22px;border:1px solid var(--line);border-radius:6px}p{margin-top:10px}button,select,input{background:transparent;border:1px solid #aec1b4;border-radius:4px;padding:8px 11px;color:var(--ink);cursor:pointer}input{cursor:text;max-width:100%}button:hover,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #24816c;outline-offset:1px}button[aria-pressed=true],button.active{color:white;background:var(--ink)}.muted{color:var(--muted)}.number{font:12px var(--mono);color:var(--green);vertical-align:middle;letter-spacing:.08em;margin-right:12px}#funnel{margin-top:19px}#funnel div{display:flex;justify-content:space-between;margin-top:12px;font-size:14px}#funnel b{font:600 15px var(--mono)}.bar{display:block;height:7px;margin:6px 0;background:#e4e9dd}.bar i{display:block;height:100%;background:#257e68}#funnel .bar:nth-of-type(1) i{background:#889d91}
+details{margin-top:14px;font-size:14px}summary{list-style:none}summary::before{content:'+ ';color:#14614e}details[open] summary::before{content:'− '}summary,a{cursor:pointer;color:#14614e;text-decoration:underline;text-underline-offset:3px}ul{padding-left:20px}.scroll{overflow-x:auto;padding:3px}table{border-collapse:separate;border-spacing:4px;width:100%;text-align:center;margin:8px 0}th{font-size:12px;font-weight:normal;color:var(--muted)}th:first-child{text-align:left}#matrix tr:first-child th{text-align:center}#matrix th[scope=row]{white-space:nowrap;padding-right:9px;color:var(--ink);font:14px system-ui}td{padding:0}td button{width:100%;height:35px;display:block;font-weight:bold;border:0;border-radius:3px;min-width:55px}td button.current{outline:2px solid #163a31;outline-offset:1px}.ok{background:#106b58;color:#fff}.wait{background:#f3da99;color:#63470e}.bad{background:#eddfd7;color:#854432}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.legend span{padding:3px 9px;border-radius:3px}#detail{background:var(--ink);color:#eef5ea;min-height:300px;align-self:start}#detail small{color:#c5d9cf}#detail h2{font-size:26px}#diagram{width:100%;height:auto;display:block;margin:8px auto}#detail ul{margin:12px 0 0}#detail li{margin:4px 0}.badge{display:inline-block;font:12px var(--mono);padding:5px 10px;border-radius:3px}#detail .title{margin-bottom:12px}#list{max-height:284px;overflow:auto;min-height:48px;margin:10px 0;border-top:1px solid var(--line)}#list button{display:grid;grid-template-columns:1.2fr 1.25fr 1fr;gap:5px;text-align:left;width:100%;border:0;border-radius:0;border-bottom:1px solid var(--line);align-items:center;padding:9px 5px;font-size:12px}#list button span:last-child{text-align:right}#list button.active{background:#d9e8dc;color:#12382d}#list button:hover{outline-offset:-2px}.browse{grid-template-columns:minmax(355px,1fr) 1.5fr;gap:22px;margin-top:16px}.reference{grid-template-columns:1fr 1.55fr;align-items:start}.reference th,.reference td{text-align:right;white-space:nowrap;padding:7px;font:13px var(--mono)}.reference td{border-top:1px solid var(--line)}.reference td:first-child{text-align:left}footer{padding:18px 0 35px;border-top:1px solid var(--line);overflow-wrap:anywhere}#scope{margin:12px 0 8px}.legend,#matrix{margin-top:10px}.info{padding:13px 16px;border-left:3px solid #287b62;background:#e6eddf;font-size:14px}.foot{margin-top:9px}
+@media(max-width:990px){.twocol,.reference,.browse{grid-template-columns:1fr;gap:18px}.twocol{padding:15px 0}#mark{opacity:.16}#list{max-height:170px}.browse{display:flex;flex-direction:column-reverse}#detail{width:100%}}
+@media(max-width:600px){h1{font-size:40px}h2{font-size:25px}.box{padding:14px}.wrap,main{width:94%}header .wrap{padding:25px 6px}#list button{font-size:11px}.section{padding:16px 0}#matrix th[scope=row]{font-size:12px}td button{min-width:42px}.legend{gap:5px}.legend span{font-size:11px}.number{margin-right:6px}#diagram{margin:0}#detail h2{font-size:23px}}
+</style>
+<header><svg id="mark" viewBox="-170 -170 340 340" fill="none" stroke="currentColor" aria-hidden="true"></svg>
+<div class="wrap"><div class="tag"><b>OPEN RESEARCH</b> &nbsp; / &nbsp; HYDROPOWER &nbsp; / &nbsp; 01</div>
+<h1>Hydraulic Atlas</h1>
+<p>Which inlet, runner and outlet descriptions fit together? Explore one head-driven stage, change the pressure assumption and inspect every exclusion.</p></div></header>
+<main>
+<div class="twocol">
+<section class="box"><h2><span class="number">01</span>From codes to forms</h2>
+<div id="funnel"></div><p id="countNote" class="muted"></p>
+<details><summary>Why were codes excluded?</summary><div id="reasonList"></div></details><details><summary>How to read a key</summary><p>Read from left to right. Feeds use J for jet, G and D for sector guide and duct, A and B for full-ring guide and duct. An open or filled runner uses O or F. Static drop is zero (Z) or positive (P). The route number selects axial, inward to axial, tangential or double crossing. C, D and P mean catch, diffuser and pending outlet. Feed order is interchangeable.</p></details>
+</section>
+<section>
+<div class="title"><h2><span class="number">02</span>Interface matrix</h2>
+<div class="controls"><button id="zero" aria-pressed="true">Zero drop</button><button id="positive" aria-pressed="false">Positive drop</button></div></div>
+<p class="muted">Choose a static pressure drop across the runner. Select any cell to inspect its forms below.</p>
+<div class="scroll"><table id="matrix" aria-label="Canonical forms by feed group, runner and collector"></table></div>
+<div class="legend"><span class="ok">✓ Compatible ports</span><span class="wait">? Missing interface</span><span class="bad">× Excluded</span></div>
+<small class="foot">Each cell counts distinct forms across four route labels. Hydraulic performance is unassessed in every cell.</small>
+</section></div>
+<section class="section">
+<div class="title"><h2><span class="number">03</span>Inspect a layout</h2>
+<div class="controls"><button id="example">Twin feeds</button><button id="missing">Missing outlet</button><button id="clash">Conflicting ports</button><button id="reset">Show all</button></div></div>
+<div class="browse">
+<div><div class="controls"><input id="query" type="search" placeholder="Search key, feed, R1…" size="22" aria-label="Search forms"><select id="stage" aria-label="Filter by status"><option value="">All statuses</option><option value="Compatibility-screened">Screened</option><option value="unassessed">Unassessed</option><option value="excluded">Excluded</option></select></div>
+<small id="scope"></small><div id="list"></div><div class="title"><output id="found"></output><button id="download">Export selection ↓</button></div></div>
+<article class="box" id="detail" aria-live="polite"></article>
+</div></section>
+<section class="section reference">
+<div><h2><span class="number">04</span>Change one assumption</h2><p id="sensitivity"></p></div>
+<div><h2><span class="number">05</span>A real reference point</h2>
+<p>Check the units against Francis-99. Using rpm directly in a formula written for revolutions per second makes the result 60 times too large.</p>
+<div class="scroll"><table id="bench"></table></div>
+<small>Literature inputs at best efficiency. H in m, Q in m³/s, g = 9.82 m/s². N<sub>QE</sub> uses rev/s and σ uses rad/s. The rounded source values need not give identical model and prototype speeds. <a href="https://doi.org/10.3390/en9020074">Trivedi et al. (2016), Table 1 and Eq. 1</a>.</small></div>
+</section>
+<footer><small>Single runner · Grammar v0.1 · Catalogue counts only · Schematic, no CFD or feasibility prediction · 29 December 2026</small>
+<small>All figures use catalogue.json &nbsp; SHA-256 &nbsp; __DIGEST__</small></footer>
+</main>
+<script>
+'use strict';
+const D=__PAYLOAD__;
+const $=id=>document.getElementById(id),S=D.stats,pass='Compatibility-screened',wait='unassessed',fail='excluded';
+const fmt=n=>n.toLocaleString('en-US'), label=s=>s===pass?'Screened':s===wait?'Unknown':'Excluded';
+const style=s=>s===pass?'ok':s===wait?'wait':'bad', sign=s=>s===pass?'✓':s===wait?'?':'×';
+$('mark').innerHTML=[32,44,129,146,158].map(r=>'<circle r="'+r+'"/>').join('')+Array.from({length:16},(_,i)=>'<g transform="rotate('+i*22.5+')"><path d="M 0 -44 Q 13 -100 82 -100 Q 24 -81 12 -43 Z"/><path d="M 0 -151 L 0 -163"/></g>').join('');
+const funnel=[['Ordered encodings',S.raw],['After port checks',S.raw-S.counts[fail]],['With specified receiver',S.counts[pass]],['Unique screened forms',S.unique[pass]]];
+$('funnel').innerHTML=funnel.map(([t,n])=>'<div><span>'+t+'</span><b>'+fmt(n)+'</b></div><span class="bar"><i style="width:'+100*n/S.raw+'%"></i></span>').join('');
+$('countNote').textContent=fmt(S.counts[fail])+' codes conflict, '+S.counts[wait]+' await outlet data and '+S.duplicate_passes+' screened codes repeat a layout with the feeds reversed.';
+$('reasonList').innerHTML=Object.entries(D.reasons).map(([k,v])=>'<p><b>'+k+' · '+S.reasons[k]+'</b> '+v+'</p>').join('')+'<p>'+S.overlaps+' raw codes trigger multiple reasons. These counts overlap.</p>';
+$('sensitivity').innerHTML='The grammar reserves one admission ring. If an annular feed can share it with another module, <b>'+S.unique[pass]+' becomes '+S.relaxed+'</b> compatible forms. The extra '+(S.relaxed-S.unique[pass])+' come from relaxing a definition alone. No new physical evidence was added.';
+$('bench').innerHTML='<tr><th scope="col">Unit</th><th>H</th><th>Q</th><th>rpm</th><th>N<sub>QE</sub></th><th>σ</th></tr>'+D.reference.map(r=>'<tr><td>'+[r.kind,r.H,r.Q,r.rpm,r.N_QE.toFixed(5),r.sigma.toFixed(5)].join('</td><td>')+'</td></tr>').join('');
+const groups=['Single jet','Twin jets','One filled feed','Two filled sectors','Mixed sectors','Full ring overlap'];
+function group(r){
+ if(r.feeds==='J')return 0;
+ if(r.feeds==='JJ')return 1;
+ if(r.feeds.length===1)return 2;
+ if(r.codes.includes('R1'))return 5;
+ return r.feeds.includes('J')?4:3;
+}
+let drop='zero', cell=null, results=[];
+const cols=['Catch','Diffuser','Pending','Catch','Diffuser','Pending'];
+function inCell(r,i,j){return r.drop===drop&&group(r)===i&&r.port===(j<3?'open':'filled')&&r.receiver===cols[j]}
+function matrix(){
+ $('zero').setAttribute('aria-pressed',String(drop==='zero'));
+ $('positive').setAttribute('aria-pressed',String(drop==='positive'));
+ let html='<tr><th></th><th colspan="3">Open runner</th><th colspan="3">Filled runner</th></tr><tr><th>Admission</th>'+cols.map(v=>'<th>'+v+'</th>').join('')+'</tr>';
+ groups.forEach((t,i)=>{
+ html+='<tr><th scope="row">'+t+'</th>';
+ cols.forEach((v,j)=>{
+ let a=D.forms.filter(r=>inCell(r,i,j)),s=a[0].status;
+ if(a.some(r=>r.status!==s))throw Error('Mixed statuses in cell');
+ let desc=[t,j<3?'open':'filled',v,s,a.length].join(' · ');
+ html+='<td><button title="'+desc+'" aria-label="'+desc+'" data-pick="'+i+','+j+'" class="'+style(s)+(cell&&cell[0]===i&&cell[1]===j?' current':'')+'">'+sign(s)+' '+a.length+'</button></td>';
+ });html+='</tr>';});
+ $('matrix').innerHTML=html;
+}
+function diagram(r){
+ const g=r.graph,twin=r.feeds.length===2;
+ const pos={'0':[61,82],'1a':[217,twin?44:82],'1b':[217,120],'2':[395,82],'3':[555,82]};
+ let svg='<svg id="diagram" viewBox="0 0 620 164" role="img" aria-label="Station graph for '+r.key+'"><defs><marker id="tip" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5Z" fill="#bbe4bc"/></marker></defs>';
+ const width={'0':104,'1a':128,'1b':128,'2':156,'3':110};
+ for(let [a,b] of g.edges){
+  let [x,y]=pos[a],[u,v]=pos[b]; x+=width[a]/2; u-=width[b]/2+3;
+  svg+='<path d="M'+x+' '+y+' C'+(x+25)+' '+y+' '+(u-25)+' '+v+' '+u+' '+v+'" stroke="#bbe4bc" stroke-width="2" fill="none" marker-end="url(#tip)"/>';
+ }
+ for(let [k,v] of Object.entries(g.nodes)){
+  const [x,y]=pos[k],w=width[k];
+  svg+='<g transform="translate('+x+' '+y+')"><rect x="'+(-w/2)+'" y="-27" width="'+w+'" height="54" rx="4" fill="'+(k==='2'?'#cff0b5':'#234c42')+'" stroke="#79a790"/><g text-anchor="middle" fill="'+(k==='2'?'#12382c':'#f4f8eb')+'"><text y="-6" font-family="monospace" font-size="11">'+({'0':'UPSTREAM','1a':'FEED A','1b':'FEED B','2':'RUNNER','3':'OUTLET'})[k]+'</text><text y="14" font-size="15">'+v+'</text></g></g>';
+ }
+ return svg+'</svg>';
+}
+function inspect(r){
+ if(!r){$('detail').innerHTML='<h2>No matching layout</h2><p>Try a shorter term or choose Show all.</p>';return}
+
+ let explanation=r.codes?r.codes.split('+').map(k=>'<li><b>'+k+'</b> &nbsp;'+D.reasons[k]+'</li>').join(''):
+ (r.status===wait?'<li>Specify a receiver before assessing the outlet interface.</li>':'<li>All declared interfaces agree under the single-ring rule.</li>');
+ $('detail').innerHTML='<div class="title"><h2>'+r.key+'</h2><span class="badge '+style(r.status)+'">'+sign(r.status)+' '+r.status+'</span></div><small>'+r.port.toUpperCase()+' RUNNER &nbsp; / &nbsp; '+r.drop.toUpperCase()+' STATIC DROP &nbsp; / &nbsp; '+r.encodings.join(' ≡ ')+'</small>'+diagram(r)+'<small>Directed topology schematic · No CFD · Physics unassessed</small><ul>'+explanation+'</ul>';
+ for(let b of $('list').children)b.classList.toggle('active',b.dataset.key===r.key);
+}
+function refresh(){
+ const q=$('query').value.trim().toLowerCase(),s=$('stage').value;
+ results=D.forms.filter(r=>(!cell||inCell(r,...cell))&&(!s||s===r.status)&&[r.key,r.port,r.route,r.drop,r.receiver,r.codes,...r.encodings,...Array.from(r.feeds,x=>D.feeds[x][0])].join(' ').toLowerCase().includes(q));
+ $('scope').textContent=cell?[groups[cell[0]],cell[1]<3?'Open':'Filled',cols[cell[1]],drop+' drop'].join(' · '):'All matrix cells · Both pressure settings';
+ $('list').innerHTML=results.map(r=>'<button data-key="'+r.key+'"><span>'+r.key+'</span><span>'+r.route+'</span><span>'+sign(r.status)+' '+label(r.status)+'</span></button>').join('');
+ $('list').scrollTop=0;
+ $('found').textContent=results.length+' of '+D.forms.length+' unique forms';
+ $('download').disabled=!results.length;
+ inspect(results[0]);
+}
+function choose(i,j,d=drop){drop=d;cell=i===null?null:[i,j];$('stage').value='';$('query').value='';matrix();refresh()}
+$('zero').onclick=()=>choose(...(cell||[0,0]),'zero');
+$('positive').onclick=()=>choose(...(cell||[0,0]),'positive');
+$('matrix').onclick=e=>{let b=e.target.closest('button');if(b){choose(...b.dataset.pick.split(',').map(Number));$('detail').scrollIntoView({block:'nearest'})}};
+$('example').onclick=()=>choose(3,4,'positive');$('missing').onclick=()=>choose(0,2,'zero');$('clash').onclick=()=>choose(4,4,'positive');
+$('reset').onclick=()=>choose(null,null);
+$('query').oninput=refresh;$('stage').onchange=refresh;
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)inspect(results.find(r=>r.key===b.dataset.key))};
+$('download').onclick=()=>{
+ const data={catalogue_sha256:'__DIGEST__',version:D.version,physics:'unassessed',forms:results};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='hydraulic-selection.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+choose(3,4,'zero');
+</script></html>
