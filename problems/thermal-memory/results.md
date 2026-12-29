@@ -25,6 +25,10 @@ The virial residual from pin and bond quadrature was below $10^{-10}$. A separat
 
 The independent [continuum calculation](certificate.md) encloses each of the twelve quantities in a closed interval of width $10^{-15}$. For example the excess variance at $T=1$ lies in $[0.740409723242373,0.740409723242374]$. It uses the residual of a trial function on the real line, including rigorous truncation and derivative error terms. The certificate is a candidate mathematical argument with executable arithmetic, pending external review.
 
+## Growing microscopic times
+
+The [weighted-energy argument](local.md) gives a bound of order $\log N+t^{4/3}$ in probability on the largest energy change in **any** interval through time $t$. It includes both bath exchanges. This preserves the whole spatial partial-sum fluctuation field for $t=o(N^{3/8})$ and the empirical energy profile for $t=o(N^{3/4})$. These sufficient bounds do not identify the relaxation scale.
+
 ## Outstanding tests
 
 The conductivity, the stationary profile, the diffusive evolution and the relation between the two positive-time macroscopic profiles on that scale are unresolved here. Changing a preparation's fluctuation variance and changing its deterministic macroscopic limit are separate effects.

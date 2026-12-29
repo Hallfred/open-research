@@ -17,3 +17,9 @@ Local replay used Python 3.12.14 and NumPy 2.3.5. Three static tests passed. The
 Repeating the Gauss–Legendre computation cannot detect every systematic bias. The [second method](certificate.md) uses a continuum trial, integer trapezoidal bounds on three moments and a norm, and a complex disk in inverse temperature. The first derivative needs an extremely small step to narrow the second-derivative error as well, so no floating point logs are used. An independent AI review checked the inequalities and flagged the link from pressure derivatives to the fixed-end cumulants. The derivation now links to the endpoint argument.
 
 Six certificate tests check the analytic error budget, exponentials, the dense matrix reduction, parameter rejection, a uniform spectral gap on the whole allowed temperature range and the twelve cells. A separate finer trial with mesh $1/44$ and step $10^{-14}$ gave overlapping bounds.
+
+## 2026-12-29 · Control both ends and every interior cut
+
+A bound based only on conservation of total energy allows all $O(N)$ energy to sit at one site. The [local proof](local.md) uses exponential weights and one-sided martingale bounds for incoming heat. An upper bound on bath input alone does not control loss of energy. The endpoint weighted sum also yields a lower bound. Averaging absolute current over a short interval then comparing nearby cuts by conservation gives simultaneous control of all partial sums. This covers the singular kinetic law.
+
+Direct differentiation with rational data, including the two-site chain, checks the conservation signs. The residual obstacle is that a worst-case flux may move more than a fluctuation over a long time. The next test should ignore arbitrary changes of energy generated near a cut.

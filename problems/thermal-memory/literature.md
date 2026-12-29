@@ -21,3 +21,7 @@ Search terms included pinned and boundary-driven anharmonic chains, Fourier curr
 
 - [Trefethen and Weideman, *The Exponentially Convergent Trapezoidal Rule*](https://people.maths.ox.ac.uk/trefethen/sirev56-3_385.pdf), Theorem 5.1, supplies the one-dimensional real-line strip estimate. The [certificate](certificate.md) applies it conditionally and gives the contour argument as well.
 - [Zhu, Argentati and Knyazev](https://arxiv.org/pdf/1207.3240), equation (2.3), gives the residual inequality. A Hilbert–Schmidt norm bound supplies the missing spectral separation for this operator.
+
+## Propagation and local energy
+
+[Buttà and Marchioro, *Dynamics of infinite classical anharmonic crystals*](https://arxiv.org/pdf/1602.01294), Theorem 2.1 and equation (2.7), study deterministic infinite lattices and bounds on local energy growth. Their Theorem 2.2 uses an invariant measure for a propagation estimate. Here the finite chain receives stochastic boundary heat and the kinetic preparation is singular. The [weighted argument](local.md) controls actual energy and cumulative flux using the sign of the Langevin dissipation. We do not infer stochastic-chain equilibration from the infinite-system theorem.
