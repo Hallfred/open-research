@@ -53,6 +53,24 @@ The [two-threshold argument](information.md) uses a sine-shaped perturbation of 
 
 In a separate [controlled experiment](patterns.md), a growing number of small imposed temperature bumps allow one-snapshot separation through any prescribed microscopic time $o(N)$. The signs are recorded and used only to evaluate the decoder. The profiles converge to a constant but vary with $N$.
 
+## Stationary conductance
+
+At each fixed $N$ the [stationary bound](stationary.md) and [test recursion](conductance.md) give
+$$
+ 0<c_N\le J_N/(a-b)<(\gamma_L^{-1}+\gamma_R^{-1})^{-1}
+$$
+for unequal baths, with a stronger upper bound using the endpoint force distributions. In the ordered limit of $a,b\to T$ at fixed $N$ the candidate secant conductance lies between $(10^4N)^{-20N}$ and $\sqrt{T+5/13}/4$ in the sense of lower and upper limits. The size dependence of the lower bound is far too weak for Fourier scaling.
+
+For **two sites only**, with unit frictions, [the polynomial trial](conductance.md#5-a-polynomial-alternative-at-two-sites) improves the lower bound as follows. The upper column uses the friction-specific bound of [the stationary proof](stationary.md).
+
+| $T$ | Lower bound on liminf | Upper bound on limsup |
+|---:|---:|---:|
+| 1 | $3721/37592$ | $9/31$ |
+| 1.5 | $27889/349220$ | $49/150$ |
+| 2 | $2809/42224$ | $31/88$ |
+
+The rational checks also recover the exact harmonic two-site conductance $1/8$ at unit frictions. Replacing the quartic potentials by quadratic ones changes the physical problem.
+
 ## Outstanding tests
 
 The conductivity, the stationary profile, the diffusive evolution and the relation between the two positive-time macroscopic profiles on that scale are unresolved here. Changing a preparation's fluctuation variance and changing its deterministic macroscopic limit are separate effects.

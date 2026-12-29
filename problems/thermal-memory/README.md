@@ -48,6 +48,10 @@ A difference at the scale of fluctuations alone does not contradict either trans
 
 The special steady-state question at $a=2,b=1,\gamma_L=\gamma_R=1$ is [AIM catalogue problem 228](https://github.com/MColbrook/AIM/blob/6a6d38b421740201df117e607c6d61630beb0a4d/problems/228-anharmonic-chain-fourier-law.md). That question only asks for a finite positive limit of $NJ_N$. Our three tests would imply it.
 
+## Finite conductance
+
+For distinct bath temperatures the [stationary calculation](stationary.md) gives a force-dependent upper bound on $J_N/(a-b)$. A [commutator argument](conductance.md) gives a positive lower bound uniform in the allowed bath parameters at **fixed size**. The explicit floor deteriorates rapidly with size. See the [results table](results.md#stationary-conductance) for the two-site case.
+
 ## Reproduction
 
 From the repository root, enter `problems/thermal-memory`. The first checks use Python and NumPy.
