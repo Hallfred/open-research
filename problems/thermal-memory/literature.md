@@ -16,3 +16,8 @@
 - [Harmonic lattice preparation example](https://arxiv.org/pdf/1702.08686), equation (6), uses zero displacements and random velocities. Such preparation is established. We choose the momentum variance to match the **total bulk energy** of the specified anharmonic Gibbs chain.
 
 Search terms included pinned and boundary-driven anharmonic chains, Fourier current, energy fluctuation fields, kinetic initialization, transfer operators, canonical variance inequalities and propagation bounds. This pass did not establish priority for the full set of claims. Bulk velocity flips, other random scatterers, additional deterministic forcing, and the harmonic approximation change the hypotheses.
+
+## Equilibrium enclosure
+
+- [Trefethen and Weideman, *The Exponentially Convergent Trapezoidal Rule*](https://people.maths.ox.ac.uk/trefethen/sirev56-3_385.pdf), Theorem 5.1, supplies the one-dimensional real-line strip estimate. The [certificate](certificate.md) applies it conditionally and gives the contour argument as well.
+- [Zhu, Argentati and Knyazev](https://arxiv.org/pdf/1207.3240), equation (2.3), gives the residual inequality. A Hilbert–Schmidt norm bound supplies the missing spectral separation for this operator.

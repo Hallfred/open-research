@@ -2,7 +2,7 @@
 
 **Research question · 29 December 2026.** Can one heat equation predict a solid's macroscopic evolution after two preparations with the same energy profile? The experiment changes where the energy is initially stored, between motion and deformation. The first diagnostic is the size of energy fluctuations within blocks of sites.
 
-The [static calculation](static.md) derives the shared mean profile and a nonvanishing variance gap. See [results](results.md), [research log](research-log.md) and [sources and scope](literature.md). This is an AI-assisted project. The target below is an extension of existing heat-transport problems, with no claim of priority or external acceptance.
+The [static calculation](static.md) derives the shared mean profile and a nonvanishing variance gap. A [numerical certificate](certificate.md) bounds the equilibrium quantities at three temperatures. See [results](results.md), [research log](research-log.md) and [sources and scope](literature.md). This is an AI-assisted project. The target below is an extension of existing heat-transport problems, with no claim of priority or external acceptance.
 
 ## Model held fixed
 
@@ -42,6 +42,8 @@ From the repository root, enter `problems/thermal-memory`. The first checks use 
 ```bash
 python3 -m unittest verification.test_static
 python3 experiments/equilibrium.py
+python3 -m unittest verification.test_certificate
+python3 -m verification.certificate
 ```
 
-These are numerical checks of the wall convention, the homogeneous derivatives and a finite tilt. Their convergence does not prove the infinite-dimensional results.
+The first two commands check the wall convention, homogeneous derivatives and a finite tilt by floating point quadrature. The last two use Python 3.10+ with integer and rational arithmetic, including continuum quadrature and differentiation bounds. They require no NumPy.

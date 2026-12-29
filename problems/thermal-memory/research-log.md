@@ -11,3 +11,9 @@ The first possible pitfall is giving a kinetic preparation a Gaussian momentum o
 The mean energy profile is deliberately identical in the two limits. A much more sensitive test is the variance of energy in a growing block. The [candidate proof](static.md) combines a scaled virial identity with the Brascamp–Lieb inequality. Leading homogeneous pressure alone would not control fluctuations of small blocks. The argument keeps endpoint factors in products of slowly varying kernels and permits a fixed number of shrinking temperature jumps.
 
 Local replay used Python 3.12.14 and NumPy 2.3.5. Three static tests passed. The analytic derivative of the discretized eigenvalue agreed with an independent difference estimate, and a block tilt showed the expected decrease of finite-size error. The exploratory output is recorded in [results](results.md). The repository honeycomb baseline had already passed during this session. It does not check this new project.
+
+## 2026-12-29 · Bound the continuum error
+
+Repeating the Gauss–Legendre computation cannot detect every systematic bias. The [second method](certificate.md) uses a continuum trial, integer trapezoidal bounds on three moments and a norm, and a complex disk in inverse temperature. The first derivative needs an extremely small step to narrow the second-derivative error as well, so no floating point logs are used. An independent AI review checked the inequalities and flagged the link from pressure derivatives to the fixed-end cumulants. The derivation now links to the endpoint argument.
+
+Six certificate tests check the analytic error budget, exponentials, the dense matrix reduction, parameter rejection, a uniform spectral gap on the whole allowed temperature range and the twelve cells. A separate finer trial with mesh $1/44$ and step $10^{-14}$ gave overlapping bounds.

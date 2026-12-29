@@ -23,6 +23,8 @@ $$
 
 The virial residual from pin and bond quadrature was below $10^{-10}$. A separate test compares finite inverse-temperature differences and checks the partition function against explicit sums over every configuration of a small discretization. These checks do not bound truncation of the integral over the real line.
 
+The independent [continuum calculation](certificate.md) encloses each of the twelve quantities in a closed interval of width $10^{-15}$. For example the excess variance at $T=1$ lies in $[0.740409723242373,0.740409723242374]$. It uses the residual of a trial function on the real line, including rigorous truncation and derivative error terms. The certificate is a candidate mathematical argument with executable arithmetic, pending external review.
+
 ## Outstanding tests
 
 The conductivity, the stationary profile, the diffusive evolution and the relation between the two positive-time macroscopic profiles on that scale are unresolved here. Changing a preparation's fluctuation variance and changing its deterministic macroscopic limit are separate effects.
