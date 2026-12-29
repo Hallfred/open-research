@@ -25,6 +25,21 @@ Using the actual finite mean gives [0.0000035022867750, 0.0000035022867752].
 These are local arithmetic replays under the transfer argument. Fixing the
 height cannot prove a joint limit.
 
+## Spatial distribution · 2026-12-29
+
+[Candidate proof and finite error budgets](spatial.md). At unit activities
+and even periods of at least four, the proposed total variation error
+for the loop count versus a Poisson variable with its true mean is at
+most $337H4^{-H}$ uniformly in width. The same bound controls the relative
+difference of variance from mean. A separate estimate for the entire
+vector of marked columns uses means $2\Delta_H$ and costs at most
+$4100H4^{-H}N\Delta_H$ when $H\ge8$ and $N\ge100H$.
+
+At height 16 and the example width in §6 the latter bound, including
+adjustment to total mean two, is below 16 parts per million. This
+prediction depends on the proposed proof. The test checks the rational
+error budget without simulating the torus. No priority claim.
+
 ## Polynomial trace tests at heights 4 through 26
 
 The [proof](filtered/README.md), [program](filtered/run.py) and

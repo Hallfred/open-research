@@ -45,6 +45,16 @@ python3 problems/honeycomb/verification/loop_distance.py
 (cd problems/honeycomb && python3 -m unittest verification.test_loops)
 ```
 
+The [spatial law](spatial.md) gives separate candidate estimates for
+the number of winding loops and their positions. Reproduce the rational
+bounds at heights 8 through 20 with
+`python3 problems/honeycomb/verification/test_spatial.py`.
+Run the combined fast checks with
+
+```bash
+(cd problems/honeycomb && python3 -m unittest verification.test_boundary verification.test_loops verification.test_spatial)
+```
+
 ## Transfer calculations and rates
 
 Run `bash verify-necklaces.sh` for the earlier winding calculation.

@@ -636,3 +636,30 @@ The four fast loop tests and three command-line calculations passed.
 The first eight probability intervals, both moments and both distances
 are recorded in the proof. Neither a fitted Poisson parameter nor the
 entropy interval is used to compute the count generating function.
+
+## 2026-12-29 · The total count and the positions
+
+The [spatial note](spatial.md) now separates three possible statements.
+A spectral Poisson variable describes sampled singular values. A second
+law describes the actual number of odd cycles. A third controls counts
+simultaneously in disjoint sets of columns. A void identity only fixes
+one probability.
+
+The AI-assisted argument combines a vacancy message, conditioning on a
+labelled cycle, a deletion coupling and Poisson approximation. The
+first version charged every affected vertex in a band as a possible
+cycle. Each cycle touching it occupies at least 2H distinct vertices
+within a band enlarged by H. Counting these once reduces the error
+factor from quadratic to linear in H. The scalar size-bias argument
+handles arbitrarily large means by retaining the true mean. To identify
+the pressure prediction, transfer short-cycle intensities from width
+100H where a log void estimate is stable. Taking logs at arbitrary widths
+would amplify small absolute errors.
+
+For the height-20 example the original pressure estimates left a
+mean mismatch above 50 parts per million. The eigenvalue comparison
+at width 1000 reduced the twice-entropy bracket about 208-fold. A
+separate rational implementation reproduced all seven example widths
+and rounded bounds. The combined ten boundary, count and spatial
+tests passed with Python 3.12.14. These tests check local arithmetic.
+No human proof review, formalization or priority determination.

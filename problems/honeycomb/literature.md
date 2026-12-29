@@ -288,3 +288,46 @@ matrices, mixed traces and signed tests. This inspired the use of signed
 tests on our own two-row trace powers. No competing result was verified
 here. The quoted published benchmark is unchanged. No record or priority
 claim follows.
+
+## Odd winding statistics and boundary compression · 2026-12-29
+
+This pass concerns the [response matrix](boundary.md), the [finite transfer](loop-counts.md)
+and the [spatial claim](spatial.md). The physical model overlays two
+independent matchings. Isolated vertices, double edges and paths are
+permitted. The observable counts unoriented simple loops crossing the
+vertical seam oddly. The aspect ratio can grow with the height.
+
+- [Csikvári, Lemma 4.2](https://arxiv.org/pdf/1406.0766) gives the
+  two-lift comparison. The parity test on projected cycles specializes
+  that mechanism to a vertical twist. It determines a void probability.
+- [Quitmann](https://arxiv.org/abs/2309.13632) treats monomer–dimer
+  correlations and distinguishes models of overlaid matchings. The
+  common-vacancy ensemble changes the path components.
+  [Kenyon, §9](https://arxiv.org/abs/1105.4158) treats nontrivial loops
+  on an annulus for double dimers. Also compare toroidal winding for
+  perfect matchings in [Kenyon, Sun and Wilson](https://arxiv.org/abs/1310.2603)
+  and [Boutillier and de Tilière](https://arxiv.org/abs/math/0608600).
+  Signed flux, fully packed systems and fixed aspect ratios require
+  care in comparing distributions.
+- [Marcus and Pavlov](https://arxiv.org/abs/1009.3063) give exponential
+  strip approximations under spatial mixing assumptions. The proposed
+  pressure ratio and the open-table singular values require additional
+  work beyond an upper estimate on the decay.
+- [Sinclair, Srivastava, Štefankovič and Yin, §5, equation (14)](https://arxiv.org/pdf/1410.2595)
+  supply the vacancy message. We use its derivative along deletion paths
+  twice, for a rooted cycle tail and a uniform bound on a row eigenvalue
+  ratio. For recursive coupling of matchings compare
+  [Chen and Gu](https://arxiv.org/abs/2304.14289).
+- [Barbour and Brown](https://www.sciencedirect.com/science/article/pii/030441499290073Y)
+  cover Stein approximation for point processes. Section 3 here gives
+  the finite interpolation directly. [Chen, Fang and Shao, eq. (2.6)](https://arxiv.org/pdf/1207.1605)
+  give the size-bias bound used for the scalar result. For Poisson
+  approximation of rare Ising contours see [Ferrari and Picco](https://arxiv.org/abs/math/9912136).
+
+Search terms included double monomer–dimer, two-lift, noncontractible
+loops, torus winding, strip pressure increments, spatial mixing,
+Poisson contours and size-biased Poisson approximation. This was a
+targeted check of statements and selected arguments. We have no
+confirmation of priority. A further search should examine rare
+topological defects on long cylinders and low-density polymer gases,
+including formulations that use different names for the counts.
