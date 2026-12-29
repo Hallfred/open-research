@@ -27,3 +27,11 @@ The available review found no verified architecture-level combinatorial enumerat
 - [ ] Audit NTNU/HydroCen work and industrial alternatives before claiming the originality of any layout.
 
 Keep a reference catalogue with title, author, publication year, stable link/DOI, access level (title/abstract/full text), exact supported claim and last verification date. Never invent citations.
+
+## Atlas source checks · 29 December 2026
+
+The [first source review](atlas/README.md#source-review-29-december-2026)
+records the material consulted for the illustrative family descriptions
+and specific-speed conventions. The Francis-99 paper supplies one
+reference conversion for a model and prototype of the same family.
+Cross-family validation and the wider prior-art search remain open.
