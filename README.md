@@ -8,6 +8,7 @@ research history together under [problems/](problems/).
 |---|---|---|
 | [EV scheduling](problems/ev/README.md) | How far ahead must a controller see to allocate every feasible charging profile? | [Working paper](problems/ev/notice-paper.typ) · [Review findings](problems/ev/review/findings.md) |
 | [Honeycomb entropy](problems/honeycomb/README.md) | How tightly can we bound the growth rate of the number of matchings per vertex? | [Certified intervals](problems/honeycomb/results.md) · [Reproduction guide](problems/honeycomb/README.md) |
+| [Thermal memory](problems/thermal-memory/README.md) | How long does the way a chain was prepared remain detectable at equal energy? | [Candidate proofs and checks](problems/thermal-memory/results.md) · [Source review](problems/thermal-memory/literature.md) |
 
 ## Run the checks
 

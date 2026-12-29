@@ -66,3 +66,9 @@ The owner authorized a Left to Solve submission. Check the [research log](../pro
    published coefficients, with a separate support bound and its own
    normalization. Share infrastructure only after demonstrating a need.
    Defer unrelated programmes.
+
+## Thermal memory · 29 December 2026
+
+1. Keep the [three tests](../problems/thermal-memory/README.md) fixed. Check the wall normalization, energy matching and fluctuation gap in the [static argument](../problems/thermal-memory/static.md).
+2. Seek a dynamical bound on the energy moved across each cut. Translate it into a one-snapshot test and identify its time window before attempting long trajectories.
+3. For a numerical transport pilot, require a harmonic control, finite-step refinement, current balance at both boundaries and in the bulk, independent seeds and correlated-sample uncertainty. Retain held-out temperature pairs and changed frictions. A small current-additivity residual cannot establish the inverse-length scaling by itself.
