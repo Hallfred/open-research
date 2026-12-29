@@ -10,6 +10,8 @@
 
 For example $a_1=1/2$, $a_4=2/3$ and $a_{10}=5/7$. The exponents approach $13/18$. A simultaneous statement allows any observation time depending on the trajectory. For the constant case the deterministic-time assertion also holds for a time chosen independently of the entire trajectory. It does not require simultaneous accuracy. No claim of necessity is made for any of these exponents.
 
+A later [tapered version](smooth.md#4-a-tapered-snapshot-contrast-for-unknown-profiles) improves the varying-profile window to $o(N^{3r/(4r+2)})$ for every fixed $r\ge1$. It leaves the flat cases and the original calculations here intact.
+
 The two parts of the argument use different information. With kinetic data the unknown heat transferred through cuts can add large errors to block energies. Conditioning on the initial data near the cuts leaves a large random contribution from each independent interior. Arbitrary shifts cannot systematically reduce the resulting mean square. For Gibbs data we instead bound the actual fluctuation size.
 
 ## 1. Statistic and resolution

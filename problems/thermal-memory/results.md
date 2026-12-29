@@ -37,6 +37,12 @@ The [candidate test](snapshot.md) takes equal-length block energies in the middl
 - With an unknown fixed $C^r$ profile, use an order-$r$ contrast. The simultaneous windows are $o(N^{1/2})$ for $r=1$, $o(N^{2/3})$ for $r=4$ and $o(N^{5/7})$ for $r=10$. These rely on a separate [local Gibbs argument](gibbs-patches.md).
 - The conclusion concerns spatially resolved measurements and a growing number of groups. Both preparations may still obey exactly the same macroscopic heat equation.
 
+## Smooth observation
+
+The [smooth-test extension](smooth.md) separates the laws of one broad plateau energy at every prescribed time $o(N^{3/4})$ under any fixed Lipschitz profile. For K a Gaussian component survives independently of the random flux shifts. This gives a gap in characteristic functions, weaker than consistency of a classifier from one scalar. A field decomposition requires a joint subsequential limit with a locally integrable spatial primitive.
+
+For unknown fixed $C^r$ profiles, tapering the block edges extends simultaneous snapshot discrimination to $o(N^{3r/(4r+2)})$. In particular every fixed power below $3/4$ is covered for sufficiently smooth profiles, with a fixed sufficiently high difference order. This does not include general $o(N^{3/4})$ for a single fixed order. If the initial profile is known, the one-time test reaches $o(N^{3/4})$ even for Lipschitz data.
+
 ## Finite-size check
 
 In the [first numerical trial](trial.md) the kinetic decision failed frequently at short block length. The original rule has the wrong expected sign at time zero for kinetic data in blocks of length four. Larger blocks reduce the bias and leave fewer disjoint samples. On the [reserved second seed](trial.md#reserved-run), the product correction improved the time-zero kinetic count from 47 to 113 out of 128 at length four, retaining 128/128 Gibbs successes. By time four this same length yielded only one corrected kinetic success. At length 32 the flat-profile pooled rule gave 100/128 kinetic and 119/128 Gibbs successes at time four. The pooled rule also admits a two-dimensional projection proof for the flat case.

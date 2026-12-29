@@ -41,6 +41,31 @@ class Snapshot(unittest.TestCase):
             _, d = contrast(1+x**(r-1), 7, r)
             np.testing.assert_allclose(d, 0, atol=1e-12)
 
+    def test_taper_and_unmodified_means(self):
+        for m in (30, 100, 253):
+            n = 8*m
+            # Same total energy, once at a ramp edge and once on the plateau.
+            e = np.zeros((2, n))
+            e[0, 2*m] = e[1, 2*m + m//2] = 1.
+            mean, d = contrast(e, m, tapered=True)
+            original, raw = contrast(e, m)
+            np.testing.assert_allclose(mean, original)
+            np.testing.assert_allclose(d[0], raw[0]/(1+m//100))
+            np.testing.assert_allclose(d[1], raw[1])
+            np.testing.assert_allclose(score(e, m, tapered=True),
+                                       (5*original**2/3-d**2).mean(axis=1))
+            self.assertEqual(classify(e, m, tapered=True).shape, (2,))
+            x = np.linspace(0, 1, n*3)
+            _, poly = contrast(1+x**3, m, 4, tapered=True)
+            np.testing.assert_allclose(poly, 0, atol=1e-12)
+
+    def test_taper_margins(self):
+        self.assertEqual((Q(196, 100)-Q(5, 3))*Q(9, 16), Q(33, 200))
+        self.assertLess(Q(9, 2)/100, Q(3, 32))
+        for m in range(1, 500):
+            h = 1+m//100
+            self.assertGreaterEqual(m-2*(h-1), Q(98*m, 100))
+
     def test_frozen_interval_drift(self):
         # Include sites touching either physical wall and both frozen boundaries.
         q = [Q(j-4, j) for j in range(1, 7)]

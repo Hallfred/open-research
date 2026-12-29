@@ -10,6 +10,7 @@
 | [Local dynamics](local.md) | A bound on cumulative heat through every cut, including the two baths |
 | [Gibbs comparison](gibbs-patches.md) | Smaller flux bounds for slowly varying Gibbs data in the interior |
 | [Single snapshot](snapshot.md) and [code](experiments/snapshot.py) | A decision rule independent of temperature values and conductivity |
+| [Smooth tests](smooth.md) | An observable with separated laws, and a longer window for a tapered decision rule |
 | [Finite-sample trial](trial.md) | Small blocks can reverse the sign of the proposed statistic |
 | [Information bound](information.md) | A Gaussian fluctuation model fails at short positive diffusive times |
 | [Imposed patterns](patterns.md) | Known weak temperature perturbations permit identification up to prescribed times $o(N)$ |

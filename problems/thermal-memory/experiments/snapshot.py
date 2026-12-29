@@ -27,7 +27,7 @@ def site_energy(q, p):
     return e
 
 
-def contrast(energies, length, order=1):
+def contrast(energies, length, order=1, *, tapered=False):
     """Return group means and normalized finite differences in the middle half."""
     e = np.asarray(energies, dtype=float)
     if not e.ndim or not np.isfinite(e).all() or np.any(e < 0):
@@ -41,22 +41,28 @@ def contrast(energies, length, order=1):
     if groups < 1:
         raise ValueError("no complete group in the middle half")
     sample = e[..., start:start + groups*(r+1)*m]
-    sums = sample.reshape((*e.shape[:-1], groups, r+1, m)).sum(axis=-1)
+    blocks = sample.reshape((*e.shape[:-1], groups, r+1, m))
+    sums = blocks.sum(axis=-1)
+    mean = sums.mean(axis=-1)/m
+    if tapered:
+        k = np.arange(1, m+1)
+        taper = np.minimum(1., np.minimum(k, m+1-k)/(1+m//100))
+        sums = blocks @ taper
     # Divide by the central binomial scale before forming a float.
     peak = comb(r, r//2)
     coeff = np.array([(-1)**h * (comb(r, h)/peak) for h in range(r+1)])
     coeff /= np.linalg.norm(coeff)
     average = sums.mean(axis=-1)
     delta = ((sums-average[..., None]) @ coeff) / sqrt(m)
-    return average/m, delta
+    return mean, delta
 
 
-def score(energies, length, order=1):
+def score(energies, length, order=1, *, tapered=False):
     """Positive predicts local Gibbs, nonpositive predicts kinetic."""
-    mean, delta = contrast(energies, length, order)
+    mean, delta = contrast(energies, length, order, tapered=tapered)
     return (5*mean**2/3 - delta**2).mean(axis=-1)
 
 
-def classify(energies, length, order=1):
-    result = np.where(score(energies, length, order) > 0, "G", "K")
+def classify(energies, length, order=1, *, tapered=False):
+    result = np.where(score(energies, length, order, tapered=tapered) > 0, "G", "K")
     return result.item() if result.ndim == 0 else result
