@@ -564,3 +564,26 @@ f4cfb95c1ae3078539d7c6093dc64c515f3f1a88 has the verified tree and adds
 only README.md, claim.json and run.py from filtered/. GitHub confirmed
 creation. Follow up on that PR for review and public checks. Submission
 does not establish acceptance, an exact value or novelty.
+
+## 2026-12-29 · Open strip baseline
+
+Started from main 68f07c7. The portable height-18/20 certificate
+replayed locally. The rational rate checks passed, as did 13 of 14
+tests across test_bridges, test_winding and test_filtered with one
+optional skip. Kept all earlier reference outputs unchanged.
+
+A question about information loss in an open strip led to
+[boundary.md](boundary.md). Its observable is the squared error of a
+low-rank fit to the full table. Contracting the internal seam in a
+three-way copy-tensor construction loses the output to which the
+arithmetic mixed-error lower bound applies. Instead we used the
+existing ordinary row trace and matching lift, with the half weights
+made explicit. This argument has no arithmetic tensor theorem as a
+dependency.
+
+Adapted a prior AI-assisted small-case check to integer row matrices
+and added anisotropic activities. Both standard-library tests passed.
+Ten finite counts agreed with a separate vertex-deletion recursion.
+A direct cycle inclusion-exclusion on the four-by-four torus checked
+the lift probability. These checks cannot identify a limiting law.
+No entropy record, independent human review or priority claim.

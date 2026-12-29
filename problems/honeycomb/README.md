@@ -23,6 +23,13 @@ and run `python3 -I problems/honeycomb/filtered/run.py`. The separate
 and both endpoints by direct exponentiation. Set `FILTER_PYTHON` to
 an absolute interpreter path if needed.
 
+## Boundary memory
+
+The [boundary response](boundary.md) relates the optimal rank-one error
+of an open strip to winding on its double cover. Run
+`python3 problems/honeycomb/verification/test_boundary.py` for small exact
+checks, including unequal activities.
+
 ## Transfer calculations and rates
 
 Run `bash verify-necklaces.sh` for the earlier winding calculation.
