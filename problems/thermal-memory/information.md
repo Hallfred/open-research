@@ -176,7 +176,7 @@ $$
  \int z(t)\psi-\int z(0)w_n(0)
    =\int_0^t\!\!\int z(a-a_n)\partial_{xx}w_n.
 $$
-The right side vanishes by boundedness of $z$ and the uniform energy estimate. Since $z(0)=(\theta'-\theta)\psi$, the barriers give (4). No differentiability of $\kappa$ is needed.
+The right side vanishes by boundedness of $z$ and the uniform energy estimate. Since $z(0)=(\theta'-\theta)\psi$, the barriers give (4). No differentiability of $\kappa$ is needed. With an arbitrary smooth compactly supported terminal test of absolute value at most one the same argument gives $\|z(t)\|_1\le\|z(0)\|_1$ by the maximum principle and duality. The variance in (B) therefore depends continuously on $\theta$ by smoothness of $v_G\circ e^{-1}$ on the compact energy range.
 
 ## 3. Closing the gap
 

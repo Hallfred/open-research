@@ -46,3 +46,8 @@ These checks cover initial susceptibility, hydrodynamic fluctuations, variance e
 ## Finite stationary response
 
 The [stationary note](stationary.md#sources-and-limits-of-this-comparison) records the closest sources for entropy production, heat current inequalities and homogeneous high-energy scaling. [Kundu and collaborators, *Green–Kubo formula for heat conduction in open systems*](https://arxiv.org/abs/0809.4543) give a linear-response approach for open systems. The [test recursion](conductance.md) uses inequalities for finite temperature differences and fixed-size continuity at equilibrium. It does not evaluate a Green–Kubo integral. This targeted search does not establish novelty of the bounds or of the commutator method.
+
+## Harmonic control and integration
+
+- [Roy and Dhar, *Heat transport in ordered harmonic lattices*](https://arxiv.org/pdf/0711.4318), equations (2.1) and (2.6). The fixed-end pinned specialization supplies a known large-size check for the [finite covariance derivation](harmonic-current.md).
+- [Leimkuhler and Matthews](https://arxiv.org/pdf/1203.5428) discuss the BAOAB splitting. The [finite trial](trial.md) uses the Ornstein–Uhlenbeck step at the endpoints only. Its coupled step refinement is a numerical diagnostic.

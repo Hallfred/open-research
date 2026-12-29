@@ -116,7 +116,7 @@ $$
  =\mathcal P_j(p_j+p_{j+2})-\mathcal P_{j-1}(p_{j+1})
  -\mathcal R\left((F_jp_{j+1}-p_j F_{j+1})/a\right).
 $$
-Indeed $A^2p_{j+1}=p_j-3p_{j+1}+p_{j+2}$ and $P_j F_{j+1}=1-p_jF_{j+1}/a$. The constant one is killed by $\mathcal R$. Subtract $\mathcal P_j(p_j)$ and sum from $1$ to $N-1$. The two off-diagonal sums cancel. The only momentum derivatives in the remaining sum hit $p_1$ or $p_N$, giving
+Indeed $A^2p_{j+1}=p_j-3p_{j+1}+p_{j+2}$ and $P_j F_{j+1}=-p_jF_{j+1}/a$. Subtract $\mathcal P_j(p_j)$ and sum from $1$ to $N-1$. The two off-diagonal sums cancel. The only momentum derivatives in the remaining sum hit $p_1$ or $p_N$, giving
 $$
  \Psi(p_N)=(-p_1+\gamma_L F_2,\ p_N-\gamma_R(b/a)F_{N-1}).
 $$
@@ -124,7 +124,7 @@ At equilibrium momenta are independent of positions, each with variance $T$, and
 $$
  [R_0+3(\gamma_L+\gamma_R)]^{-1},
 $$
-uniformly positive in size. For $N=2$ this is the exact conductance. Indeed stationarity of $q_i^2$ and $q_1q_2$ gives $\mathbb E[q_1p_2]=J=-\mathbb E[p_1q_2]$. Stationarity of $p_1p_2$ gives zero cross momentum. Writing $x_i=\mathbb E q_i^2$, $y=\mathbb E q_1q_2$, stationarity of $p_1q_2,p_2q_1$ yields $x_2=3y-\gamma_L J$ and $x_1=3y+\gamma_R J$. The two identities for $p_i q_i$ then give $m_L-m_R=3(x_1-x_2)$. Substitute the boundary heat balance. The [rational tests](verification/test_stationary.py) also solve the full harmonic covariance equations at small sizes.
+uniformly positive in size. For $N=2$ this is the exact conductance. For equal frictions see also the [finite-size harmonic formula](harmonic-current.md). Indeed stationarity of $q_i^2$ and $q_1q_2$ gives $\mathbb E[q_1p_2]=J=-\mathbb E[p_1q_2]$. Stationarity of $p_1p_2$ gives zero cross momentum. Writing $x_i=\mathbb E q_i^2$, $y=\mathbb E q_1q_2$, stationarity of $p_1q_2,p_2q_1$ yields $x_2=3y-\gamma_L J$ and $x_1=3y+\gamma_R J$. The two identities for $p_i q_i$ then give $m_L-m_R=3(x_1-x_2)$. Substitute the boundary heat balance. The [rational tests](verification/test_stationary.py) also solve the full harmonic covariance equations at small sizes.
 
 In the quartic chain the recurrence differentiates $1/k_j$ and no such telescoping argument has been established. This is an identified obstruction to using the same trial unchanged, with no conclusion on the actual size dependence.
 

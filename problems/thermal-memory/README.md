@@ -52,6 +52,10 @@ The special steady-state question at $a=2,b=1,\gamma_L=\gamma_R=1$ is [AIM catal
 
 For distinct bath temperatures the [stationary calculation](stationary.md) gives a force-dependent upper bound on $J_N/(a-b)$. A [commutator argument](conductance.md) gives a positive lower bound uniform in the allowed bath parameters at **fixed size**. The explicit floor deteriorates rapidly with size. See the [results table](results.md#stationary-conductance) for the two-site case.
 
+## Control model
+
+Replacing both quartic potentials by quadratic ones gives a control with an [exact stationary current](harmonic-current.md), an [all-time mean comparison](harmonic.md) and [persistent fluctuations](harmonic-fluctuations.md). Its current is additive in temperatures even though the conductance stays positive as length grows. This is a useful check against misleading evidence for Fourier scaling.
+
 ## Reproduction
 
 From the repository root, enter `problems/thermal-memory`. The first checks use Python and NumPy.

@@ -71,6 +71,10 @@ For **two sites only**, with unit frictions, [the polynomial trial](conductance.
 
 The rational checks also recover the exact harmonic two-site conductance $1/8$ at unit frictions. Replacing the quartic potentials by quadratic ones changes the physical problem.
 
+## Harmonic control
+
+For quadratic pins and bonds the [mean comparison](harmonic.md) bounds the difference between G and K expectations of bounded-variation energy tests by $O(1/N)$ **at every time**. Their [centered fluctuation variances](harmonic-fluctuations.md) retain a factor of two through microscopic times $o(N)$. With both frictions one, the [stationary current](harmonic-current.md) tends to $(1-\sqrt3/2)(a-b)$, which violates the proposed inverse-length scaling. This control allows preparation-independent macroscopic means and long-lived fluctuations in the same system.
+
 ## Outstanding tests
 
 The conductivity, the stationary profile, the diffusive evolution and the relation between the two positive-time macroscopic profiles on that scale are unresolved here. Changing a preparation's fluctuation variance and changing its deterministic macroscopic limit are separate effects.

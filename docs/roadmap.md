@@ -69,6 +69,9 @@ The owner authorized a Left to Solve submission. Check the [research log](../pro
 
 ## Thermal memory · 29 December 2026
 
-1. Keep the [three tests](../problems/thermal-memory/README.md) fixed. Check the wall normalization, energy matching and fluctuation gap in the [static argument](../problems/thermal-memory/static.md).
-2. Seek a dynamical bound on the energy moved across each cut. Translate it into a one-snapshot test and identify its time window before attempting long trajectories.
-3. For a numerical transport pilot, require a harmonic control, finite-step refinement, current balance at both boundaries and in the bulk, independent seeds and correlated-sample uncertainty. Retain held-out temperature pairs and changed frictions. A small current-additivity residual cannot establish the inverse-length scaling by itself.
+Keep the [three tests](../problems/thermal-memory/README.md) fixed. See [results and limits](../problems/thermal-memory/results.md) for the current claims.
+
+1. Independently review the [first sine mode](../problems/thermal-memory/information.md), especially the quantifiers and weak parabolic comparison. Test a fluctuation model that transports the initial covariance, with an additional noise term. Distinguish a failure of instantaneous covariance reset from failure of a macroscopic heat law.
+2. For the unperturbed flat case, address the gap between the [one-snapshot time window](../problems/thermal-memory/snapshot.md) and linear time. Establish tightness for the [smooth fluctuation field](../problems/thermal-memory/smooth.md), or exhibit a failure. The [controlled pattern test](../problems/thermal-memory/patterns.md) uses a different experiment.
+3. Try curvature-weighted trials in the [finite-size conductance recursion](../problems/thermal-memory/conductance.md) at three and four sites. Look for a cancellation stable in size. Keep the fixed-size and large-size limits in their stated order.
+4. For a stationary numerical transport study, require the [harmonic control](../problems/thermal-memory/harmonic-current.md), step refinement, both boundary heats and a bulk current, independent seeds and uncertainty that respects time correlations. Reserve temperature pairs and changed frictions. The existing [short simulation](../problems/thermal-memory/trial.md) only tests preparation inference.
