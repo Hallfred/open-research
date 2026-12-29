@@ -716,3 +716,27 @@ The constants were checked with rational majorants. Small weighted
 and vertex-deleted tori passed direct path enumeration. The unmodified
 root verification passed through order 58 on this checkout before
 integration. This is an AI-assisted derivation awaiting human review.
+
+## 2026-12-29 · Contact after summing over shapes
+
+[The labelled transfer](contact.md) fixes the first occupied column
+of each distinguished loop. The remaining matchings are independent
+on the unused vertices. A central slab with two buffers gives finite
+bounds for all sufficiently wide tori. Bounding a missed pair by the
+single-loop tail alone lost too much relative precision. Conditioning
+on the exact other loop keeps the same rooted estimate on the graph
+after deleting that loop.
+
+All heights in the table gave an excess above independence. At the
+first allowed separation it fell from roughly 2.12 times baseline to
+1.59 as height increased from four to eight. Several larger separations
+show movement in the opposite direction. The contact value by itself
+is a poor proxy for the full error in the spatial law.
+
+Two height-eight runs used 20 central columns and 50 columns of buffer
+on each side. The second produced the saved exact fractions in about
+247 seconds with a sampled working set near 532 MB. Both used the same
+transfer. The separate small-graph checker generates cycles directly
+and uses vertex deletion. It includes overlapping shapes, both offset
+parities, and the forbidden nearest-neighbour case. No asymptotic
+conclusion follows from these heights.

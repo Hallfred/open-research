@@ -65,12 +65,17 @@ The [directional bound](tilt.md) improves the estimates for graphs
 remaining after a loop has been removed. Run
 `python3 problems/honeycomb/verification/test_tilt.py` for its checks.
 
+[All winding shapes at separation two](contact.md) gives bounds for
+heights 4, 6 and 8. Run `python3 problems/honeycomb/verification/marked.py`
+for heights 4 and 6. Add `--height 8 --exact` for the larger replay.
+
 Run the boundary and winding checks with
 
 ```bash
 (cd problems/honeycomb && python3 -m unittest \
   verification.test_boundary verification.test_loops verification.test_spatial \
-  verification.test_exclusion verification.test_zigzags verification.test_tilt)
+  verification.test_exclusion verification.test_zigzags verification.test_tilt \
+  verification.test_marked)
 ```
 
 ## Transfer calculations and rates

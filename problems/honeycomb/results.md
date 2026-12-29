@@ -64,6 +64,24 @@ For two specified straight zigzags on the 12 by 24 torus, separation
 two is about 144.34 times as likely as separation twelve. The exact
 finite comparison leaves open the [effect of other shapes](../../discovery/candidates/winding.md).
 
+## Contact probability across all shapes · 2026-12-29
+
+[Finite slab calculations with torus error bounds](contact.md).
+For two occupied columns separated by two, the ratio of the joint
+probability to the product of the marginal probabilities lies in the
+following candidate intervals uniformly in even widths $N\ge100H$.
+
+| Height | Lower | Upper |
+|---:|---:|---:|
+| 4 | 2.1172575726 | 2.1172575741 |
+| 6 | 1.8464219158 | 1.8464219516 |
+| 8 | 1.58978126 | 1.58997310 |
+
+These compare presence events after summing over loop shapes.
+The increasing ratios for **prescribed** zigzags at width 24 use a
+different observable and a different reference separation. A single
+separation cannot decide the spatial threshold.
+
 ## Polynomial trace tests at heights 4 through 26
 
 The [proof](filtered/README.md), [program](filtered/run.py) and
