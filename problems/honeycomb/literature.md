@@ -410,3 +410,15 @@ differences and four-point functions. The check did not settle whether
 the normalized distance, the [winding rate](pair-rate.md) or equivalent
 formulations already appear elsewhere. The arguments do not assume
 a determinantal law for all matchings.
+
+## Rotated periods · 29 December 2026
+
+The [angular calculation](angular.md) builds on the mixed traces and
+signed tests in the [earlier source check](#pending-proposals--2026-12-18).
+The extension uses a normal one-row matrix, the sign in its complex
+spectrum and exact finite isomorphisms for a subsequence of widths.
+A search on honeycomb entropy, rotated cylinders, shifted seams and
+the common decimal prefix also found
+[loop statistics on the honeycomb torus](https://doi.org/10.1214/09-AOP453).
+That calculation concerns perfect matchings. Here monomers are allowed at
+unit activity. The scope of this search does not establish priority.

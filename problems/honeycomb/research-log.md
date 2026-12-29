@@ -828,3 +828,25 @@ These are AI-assisted proofs pending review. The strongest immediate
 test is the size of the residual factor $J_H/\rho_H^2$. An exponential
 gap is excluded by this argument, while a power of the height or
 even a logarithm would still matter at the proposed threshold.
+
+## 2026-12-29 · Recover the lost row sign
+
+The [angular argument](angular.md) keeps the phase of the one-row
+transfer, which admits odd heights with odd horizontal displacement.
+A direct representation with pending seam edges would need extra
+state bits at large displacement. A lattice rotation removes that cost
+by relating pressure limits. This required a separate bound on finite
+width after returning to the original period. The contraction applied
+to twelve slices also sharpened the witness error on the earlier skew
+records without changing their stored integers.
+
+The 77 additional records were produced twice with GCC, 34 integer
+iterations per witness and a maximum transfer height of 22. All
+five tests passed, including small graph counts, all the rotation
+maps and the threshold perturbations. The independent Node replay
+used a different exponential series, polynomial expansion and
+rounding grid and confirmed all 208 moments needed for the tests.
+At either end a one-unit tightening at 48 decimal places failed the
+chosen tests. Mathematical review is still needed, particularly for
+the passage from a rotated subsequence to width 156. No earlier
+reference data changed.

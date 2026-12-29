@@ -6,6 +6,24 @@ proof](proof.md) and [intervals and verification coverage](results.md).
 
 Run all commands below from the **repository root**.
 
+## Signed single-row calculation
+
+The [angular calculation](angular.md) uses odd and even periods at
+horizontal width 156. The candidate width is $35985/10^{48}$ and both
+endpoints agree at 43 rounded places. Run
+
+```bash
+python3 problems/honeycomb/angular.py
+node problems/honeycomb/verification/check_angular.cjs
+bash verify-angular.sh
+```
+
+The first two commands check the deductions from 126 stored records
+in two ways. The third reproduces the 77 new records, using C++20,
+unsigned 128-bit integers and about 192 MiB for the main arrays, then
+runs five tests and the Python endpoint check. The skew and paired
+scripts below reproduce the 49 earlier inputs.
+
 ## Skew pressure calculation
 
 The [mixed-trace bound](skew.md) adds 36 horizontally shifted

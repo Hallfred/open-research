@@ -5,6 +5,18 @@ K counts moments of x = z² through order K, including M_0 = 1, so the
 largest adjacency power is 2K. The target is dimensionless entropy per
 honeycomb vertex in natural-log units at both activities one.
 
+## Odd and even periods · 2026-12-29
+
+The [signed single-row calculation](angular.md) gives the following candidate interval for the same per-vertex entropy.
+
+$$
+ 0.581700366379569565962363075913424612274258452542
+ \le h \le
+ 0.581700366379569565962363075913424612274258488527.
+$$
+
+Its width $35985/10^{48}=3.5985\times10^{-44}$ is about **3.37 million times narrower** than the skew interval. Both endpoints round to **0.5817003663795695659623630759134246122742585** at 43 decimal places. The [Python](angular.py) and [Node.js](verification/check_angular.cjs) calculations give the same endpoints. They share the 126 input records and the trial coefficients. The 77 new witnesses use at most 22 rows. This is a local result. See the [pending proposals](literature.md#pending-proposals--2026-12-18) before interpreting its precision.
+
 ## Mixed traces · 2026-12-29
 
 The [skew-seam proof](skew.md) and [rational replay](skew.py) give this candidate interval for entropy per vertex at unit activity.

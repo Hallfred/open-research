@@ -55,8 +55,12 @@ the gap test. A new trial at higher height should justify its resource
 cost against this baseline. The [mixed traces](../problems/honeycomb/skew.md)
 now retain the translation phase. Audit the seam orientation,
 reflected witness, nonnegative filters and both integer replays.
-Next compare the benefit of additional angles with the locality error
-at each trial width before considering any larger cylinder.
+The [single-row argument](../problems/honeycomb/angular.md) uses odd
+heights and rotations. Audit the phase convention, the lifted path-tree
+radius for the rotated cylinders and the returned finite-width error.
+Reassess numerical extensions against the pending work in the source
+review. The winding questions below the exponential scale currently
+offer a clearer way to learn something about the physics.
 
 The [honeycomb audit](../problems/honeycomb/results.md) now covers
 orders through 42 by walks, 48 by log derivatives, and 58 by edge
