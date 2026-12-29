@@ -831,3 +831,16 @@ Tracked briefs moved to [review/briefs](review/briefs/). The EV2 builder
 now also reads its extension brief from Git. The [project guide](README.md)
 separates paper reproduction from the [examples and solver checks](usage.md).
 No submission or external contact took place.
+
+## Five-hour review example · 29 December 2026
+
+Prepared an AI-assisted [review note](review/README.md#when-must-the-operator-reveal-hour-3)
+and a standalone forward search for the three jobs (3,2), (5,2), (5,1).
+The controller can delay its first request for advance notice until hour 2.
+The forward search and the existing backward check agree on all 42
+calendars, with 32 sufficient. This is one fleet within the earlier
+test range. The 35 default EV tests passed locally.
+
+The draft, historical packets and review findings are unchanged.
+No external contact or submission took place. Human review and the
+full-text comparison in F004 remain open.
