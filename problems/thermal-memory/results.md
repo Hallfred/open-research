@@ -41,6 +41,12 @@ The [candidate test](snapshot.md) takes equal-length block energies in the middl
 
 In the [first numerical trial](trial.md) the kinetic decision failed frequently at short block length. The original rule has the wrong expected sign at time zero for kinetic data in blocks of length four. Larger blocks reduce the bias and leave fewer disjoint samples. On the [reserved second seed](trial.md#reserved-run), the product correction improved the time-zero kinetic count from 47 to 113 out of 128 at length four, retaining 128/128 Gibbs successes. By time four this same length yielded only one corrected kinetic success. At length 32 the flat-profile pooled rule gave 100/128 kinetic and 119/128 Gibbs successes at time four. The pooled rule also admits a two-dimensional projection proof for the flat case.
 
+## At the diffusive time scale
+
+The [two-threshold argument](information.md) uses a sine-shaped perturbation of at most 1% of the uniform **energy** at bath temperature $1.5$. For every candidate conductivity let $\kappa_{\max}$ be its maximum on $[1.48,1.52]$. Fix any $0<t\le1/(100\kappa_{\max})$. If a model centers the first sine mode at the heat equation's answer at time $N^2t$ and assigns a Gaussian variance obtained solely from the current local Gibbs variance, the resulting fluctuation limit can hold for at most a null set of perturbation amplitudes in that family. The bound does not decide whether G and K have the same law at this time. In particular the unperturbed profile could be exceptional.
+
+In a separate [controlled experiment](patterns.md), a growing number of small imposed temperature bumps allow one-snapshot separation through any prescribed microscopic time $o(N)$. The signs are recorded and used only to evaluate the decoder. The profiles converge to a constant but vary with $N$.
+
 ## Outstanding tests
 
 The conductivity, the stationary profile, the diffusive evolution and the relation between the two positive-time macroscopic profiles on that scale are unresolved here. Changing a preparation's fluctuation variance and changing its deterministic macroscopic limit are separate effects.

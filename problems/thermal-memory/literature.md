@@ -36,3 +36,9 @@ The physics and statistics have separate precedents. The question here is the ti
 - [Franco, Gonçalves and Neumann](https://arxiv.org/pdf/1608.04317), Theorem 2.3, equation (2.14), gives a rigorous propagated initial field plus a noise component for an exclusion process with slow boundaries. This illustrates how the heat equation can coexist with preparation memory on the fluctuation scale. Transferring such a theorem to the pinned chain requires other arguments.
 
 These checks cover initial susceptibility, hydrodynamic fluctuations, variance estimation under varying means and quench dynamics. They support a scoped comparison. There is no priority claim for the contrast, the physical principle or the time exponents.
+
+## Information and fluctuations
+
+- [Van der Vaart, *Superefficiency*](https://doi.org/10.1007/978-1-4612-1880-7_27) surveys Le Cam's null-set restriction on statistical estimators that would beat the available information. The [two-threshold proof](information.md) uses only a direct Gaussian likelihood calculation and translation continuity for measurable parameter sets. It quantifies a failure of a specified limiting distribution without a convergence-of-moments assumption.
+- [Dechant and Sasa, *Fluctuation–response inequality out of equilibrium*](https://arxiv.org/pdf/1804.08250), especially equation (12), gives related information bounds on responses. The profile experiment keeps the two stochastic baths and all equations of motion fixed. The entire parameter dependence of K then enters through independent Gaussian initial momenta.
+- The single-mode stochastic heat comparison in [the obstruction](information.md#4-what-to-test-instead) is motivated by fluctuation fields such as the exclusion process in the preceding section. We make no universality inference from this analogy. Our claim concerns the incompatibility of one proposed fluctuation law with a prescribed family of initial kinetic experiments.

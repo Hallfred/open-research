@@ -2,15 +2,17 @@
 
 **Research question · 29 December 2026.** Can one heat equation predict a solid's macroscopic evolution after two preparations with the same energy profile? The experiment changes where the energy is initially stored, between motion and deformation. The first diagnostic is the size of energy fluctuations within blocks of sites.
 
-**Current finding.** The [one-snapshot argument](snapshot.md) distinguishes the two preparations using site energies at a single observation time. With an unknown constant temperature and matching baths the candidate result reaches every deterministic time $o(N^{3/4})$. It also covers varying profiles for shorter windows. The question at diffusive times $N^2t$ remains open.
+**Current findings.** The [one-snapshot argument](snapshot.md) distinguishes the two preparations at a single time. With an unknown constant temperature and matching baths the candidate result reaches each deterministic time $o(N^{3/4})$. At **positive diffusive times** a separate [information bound](information.md) rules out one simple fluctuation model for almost every member of a specified family of kinetic preparations. It leaves the three macroscopic heat-law tests open.
 
 | Read in order | What the step adds |
 |---|---|
 | [Equilibrium](static.md) and [certificate](certificate.md) | Same mean energy, separated variances and numerical enclosures at three temperatures |
 | [Local dynamics](local.md) | A bound on cumulative heat through every cut, including the two baths |
 | [Gibbs comparison](gibbs-patches.md) | Smaller flux bounds for slowly varying Gibbs data in the interior |
-| [Finite-sample trial](trial.md) | Small blocks can reverse the sign of the proposed statistic |
 | [Single snapshot](snapshot.md) and [code](experiments/snapshot.py) | A decision rule independent of temperature values and conductivity |
+| [Finite-sample trial](trial.md) | Small blocks can reverse the sign of the proposed statistic |
+| [Information bound](information.md) | A Gaussian fluctuation model fails at short positive diffusive times |
+| [Imposed patterns](patterns.md) | Known weak temperature perturbations permit identification up to prescribed times $o(N)$ |
 
 See [results](results.md), [research log](research-log.md) and [sources and scope](literature.md). This is an AI-assisted project. The target below extends existing heat-transport problems, with no claim of priority or external acceptance.
 
