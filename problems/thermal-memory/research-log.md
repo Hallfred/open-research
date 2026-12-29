@@ -33,3 +33,9 @@ Bounding every K flux perturbatively would require a block larger than the squar
 For varying Gibbs data we first tried replacing every interval by a constant-temperature sample. The density cost grew like the cube of the interval length divided by $N^2$. The stronger [comparison](gibbs-patches.md) monitors the change in log density along a frozen interval's own Hamiltonian motion. The instantaneous drift has a conditional Gaussian law at time zero. Volume preservation transports a tail bound until a prescribed stopping threshold. A nominal chain without baths separates the comparison near the walls from the interior estimates.
 
 Eleven focused checks passed, including direct rational differentiation of the log density on frozen intervals, polynomial cancellation through order 10, test cases for the sign of the score and rational checks of the exponents. They do not verify the probability limits or estimate the sample sizes needed.
+
+## 2026-12-29 · Stress-test the asymptotic decision rule
+
+The [first finite-size experiment](trial.md) followed 128 realizations per preparation at $N=2048$ under two coupled discretizations. At time zero the four-site rule got 128/128 Gibbs cases right and only 47/128 kinetic cases right. The leading explanation can be computed exactly. The local squared mean overestimates $\mu^2$, reversing the expected kinetic score for blocks shorter than five sites. The time and length table records all first-run results. Later failures need a separate dynamical explanation.
+
+Before drawing the next samples we fixed a correction using a product of two block means, a flat-temperature pooling comparison, seed, schedule and primary contrasts. The [holdout program](experiments/holdout.py) will evaluate all three rules on each draw. The pilot and holdout both concern preparation testing. Neither is a stationary transport experiment.

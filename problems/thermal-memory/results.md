@@ -37,6 +37,10 @@ The [candidate test](snapshot.md) takes equal-length block energies in the middl
 - With an unknown fixed $C^r$ profile, use an order-$r$ contrast. The simultaneous windows are $o(N^{1/2})$ for $r=1$, $o(N^{2/3})$ for $r=4$ and $o(N^{5/7})$ for $r=10$. These rely on a separate [local Gibbs argument](gibbs-patches.md).
 - The conclusion concerns spatially resolved measurements and a growing number of groups. Both preparations may still obey exactly the same macroscopic heat equation.
 
+## Finite-size check
+
+In the [first numerical trial](trial.md) the kinetic decision failed frequently at short block length. The original rule has the wrong expected sign at time zero for kinetic data in blocks of length four. This finite-size effect survives exact time evolution at initialization because it arises from the statistic itself. Larger blocks reduce the bias and leave fewer disjoint samples.
+
 ## Outstanding tests
 
 The conductivity, the stationary profile, the diffusive evolution and the relation between the two positive-time macroscopic profiles on that scale are unresolved here. Changing a preparation's fluctuation variance and changing its deterministic macroscopic limit are separate effects.

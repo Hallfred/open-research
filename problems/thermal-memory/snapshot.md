@@ -20,7 +20,7 @@ $$
  D_b=\frac{1}{\sqrt M}\sum_{h=0}^r c_h H_{bh},\quad
  P_b=\frac{\sum_{h=0}^r H_{bh}}{(r+1)M}.
 $$
-The squared coefficients sum to one by the binomial identity. Use
+The squared coefficients sum to one by the binomial identity. These are standard [difference weights and adjacent-block estimators](literature.md#memory-and-statistical-tests). Use
 $$
  S=\frac1B\sum_{b=1}^B(\tfrac53 P_b^2-D_b^2).
 $$

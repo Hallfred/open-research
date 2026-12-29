@@ -9,6 +9,7 @@
 | [Equilibrium](static.md) and [certificate](certificate.md) | Same mean energy, separated variances and numerical enclosures at three temperatures |
 | [Local dynamics](local.md) | A bound on cumulative heat through every cut, including the two baths |
 | [Gibbs comparison](gibbs-patches.md) | Smaller flux bounds for slowly varying Gibbs data in the interior |
+| [Finite-sample trial](trial.md) | Small blocks can reverse the sign of the proposed statistic |
 | [Single snapshot](snapshot.md) and [code](experiments/snapshot.py) | A decision rule independent of temperature values and conductivity |
 
 See [results](results.md), [research log](research-log.md) and [sources and scope](literature.md). This is an AI-assisted project. The target below extends existing heat-transport problems, with no claim of priority or external acceptance.

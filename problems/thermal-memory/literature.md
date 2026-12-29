@@ -25,3 +25,14 @@ Search terms included pinned and boundary-driven anharmonic chains, Fourier curr
 ## Propagation and local energy
 
 [Buttà and Marchioro, *Dynamics of infinite classical anharmonic crystals*](https://arxiv.org/pdf/1602.01294), Theorem 2.1 and equation (2.7), study deterministic infinite lattices and bounds on local energy growth. Their Theorem 2.2 uses an invariant measure for a propagation estimate. Here the finite chain receives stochastic boundary heat and the kinetic preparation is singular. The [weighted argument](local.md) controls actual energy and cumulative flux using the sign of the Langevin dissipation. We do not infer stochastic-chain equilibration from the infinite-system theorem.
+
+## Memory and statistical tests
+
+The physics and statistics have separate precedents. The question here is the time range in which the rule is justified by the actual boundary-driven dynamics.
+
+- [Chan, *Optimal Difference-based Variance Estimators in Time Series*](https://arxiv.org/pdf/2112.15003), §2, Definition 1 and Examples 2.1 and 2.4, gives the normalized binomial weights and adjacent-block estimators. For two blocks the squared contrast is $M/2$ times the squared difference of block averages. This is an established statistic. The chain depends on size and observation time, with singular initial data under K. We prove the needed bounds directly.
+- [Banerjee, Jack and Cates, *Role of initial conditions in 1D diffusive systems*](https://arxiv.org/pdf/2206.08739), equations (1), (2), (11) and (12), relates long-lived fluctuations of tracers and particle currents to the variance of the initial particle number in large windows. This is a close precedent for the importance of the initial fluctuation amplitude.
+- [Lux, Müller, Mitra and Rosch](https://arxiv.org/pdf/1311.7644), main text and supplement, study the slow formation of equilibrium energy correlations in a quantum quench with a hydrodynamic description. [McRoberts and collaborators](https://arxiv.org/pdf/2108.11964), equation (14) and Figure 4, use spatial variance of site energy averaged over many spin-chain preparations as a relaxation measure. Our measurement is a single snapshot with growing blocks.
+- [Franco, Gonçalves and Neumann](https://arxiv.org/pdf/1608.04317), Theorem 2.3, equation (2.14), gives a rigorous propagated initial field plus a noise component for an exclusion process with slow boundaries. This illustrates how the heat equation can coexist with preparation memory on the fluctuation scale. Transferring such a theorem to the pinned chain requires other arguments.
+
+These checks cover initial susceptibility, hydrodynamic fluctuations, variance estimation under varying means and quench dynamics. They support a scoped comparison. There is no priority claim for the contrast, the physical principle or the time exponents.
