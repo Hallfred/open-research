@@ -375,3 +375,16 @@ argument. For signed tests on a separated spectrum see the
 [earlier priority check](#pending-proposals--2026-12-18).
 A search for decimal prefixes and related honeycomb bounds cannot
 establish that any precision is a record. No such claim is made.
+
+## Local pair statistics · 2026-12-29
+
+The near, remote and simultaneous-event estimates in
+[pair-distance.md](pair-distance.md) are related to the local
+dependence bounds in [Arratia, Goldstein and Gordon, *Poisson
+Approximation and the Chen–Stein Method*, Theorem 2](https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/pacs-1.pdf#page=4).
+For controlling sequential laws by expected conditional Hellinger
+errors see the [Yale note following Jayram](https://www.stat.yale.edu/~yw562/teaching/SDS677/chainrule-H2.pdf).
+We give short derivations for the bounds used here, with total
+variation defined as the supremum over events. The applications to
+conditional winding labels, long runs of absences and optimization
+over unequal comparison means remain proposals for review.

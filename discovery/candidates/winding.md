@@ -53,6 +53,29 @@ For the latter, seek a lower bound uniform over product Poisson laws.
   cluster expansions and topological defects on long cylinders before
   advancing any originality claim.
 
+## Progress on 29 December 2026
+
+The [first calculation](../../problems/honeycomb/contact.md) sums over all
+shapes with explicit tail errors. The separation-two ratio is about
+2.12, 1.85 and 1.59 at heights 4, 6 and 8 respectively. This neither
+establishes nor excludes cumulative effects at growing separations.
+
+The [two-point criterion](../../problems/honeycomb/pair-criterion.md)
+proposes a sharper target. At reference width $256H$ retain loops of
+length at most $12H$ and let $g_d$ be the probability of a joint mark
+at separation $d$ divided by the squared marginal. Subject to that
+argument, the sufficiency question is equivalent to whether
+
+$$
+\sum_{d=1}^{40H}\frac{(g_d-1)^2}{g_d+1}
+$$
+
+is uniformly bounded in height. A [second argument](../../problems/honeycomb/pair-distance.md)
+asks for the full limiting error at the transition. Review these
+derivations, then bound the whole profile including its tail. The
+[directional inequality](../../problems/honeycomb/tilt.md) also strengthens
+the earlier sufficient condition.
+
 ## First pilot
 
 1. Fix $N=100H$ to study local pair weights, with an error bound before

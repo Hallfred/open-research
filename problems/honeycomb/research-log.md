@@ -774,3 +774,24 @@ agreed with the older records at every height. All five test_paired
 checks passed, including direct full-mask calculations through height
 14. The original root replay passed earlier in this session. The
 new result is AI-assisted and has no external validation.
+
+## 2026-12-29 · A criterion from local pairs
+
+The contact pilot suggested that the enhancement can move between
+separations. A signed sum of pair correlations can hide cancellations.
+The [pair criterion](pair-criterion.md) instead uses squared differences
+weighted by the two corresponding probabilities. The cutoff is local
+in height. Its critical input is control of missing marks even after
+conditioning on a long run of absences. The proof uses induction on
+the collection of forbidden labels and a uniform locality bound.
+
+A second [argument](pair-distance.md) compares the actual distance
+to the distance between two vectors of Poisson counts. Keeping the
+multiplicity term is essential. The likelihood must be clipped before
+using convergence in probability, since a likelihood can be large on
+a set with tiny comparator probability. Three exact checks on auxiliary
+probability laws passed. A separate AI review examined the conditioning
+step and the comparison with arbitrary intensity vectors. Independent
+human scrutiny remains necessary. The contact replay sums over all
+lengths and requires an explicit tail allowance before use with the
+short-cycle criterion.

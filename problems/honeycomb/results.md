@@ -102,6 +102,21 @@ The increasing ratios for **prescribed** zigzags at width 24 use a
 different observable and a different reference separation. A single
 separation cannot decide the spatial threshold.
 
+## Spatial threshold reduced to two-point data · 2026-12-29
+
+A [candidate criterion](pair-criterion.md) reduces vanishing spatial
+total variation to $NJ_H\to0$, with $J_H$ a sum of pair discrepancies
+on one torus of width $256H$. A [stronger proposal](pair-distance.md)
+expresses the distance up to a vanishing absolute error by comparing
+two Poisson vectors of pair counts. Both allow the comparator to
+optimize each column mean. They require the earlier spatial estimates.
+
+The [original problem](../../discovery/candidates/winding.md) remains
+undecided. It is now enough, subject to the proofs, to determine if
+$J_H/\rho^2$ is bounded in height, where $\rho$ is the chance of a
+short-cycle mark at a fixed reference column. A decreasing trend at
+one distance cannot decide the sum.
+
 ## Polynomial trace tests at heights 4 through 26
 
 The [proof](filtered/README.md), [program](filtered/run.py) and

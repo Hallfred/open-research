@@ -83,13 +83,17 @@ remaining after a loop has been removed. Run
 heights 4, 6 and 8. Run `python3 problems/honeycomb/verification/marked.py`
 for heights 4 and 6. Add `--height 8 --exact` for the larger replay.
 
+The [pair criterion](pair-criterion.md) and [distance calculation](pair-distance.md)
+ask which features of that profile decide the whole spatial error.
+Their auxiliary probability tests are included below.
+
 Run the boundary and winding checks with
 
 ```bash
 (cd problems/honeycomb && python3 -m unittest \
   verification.test_boundary verification.test_loops verification.test_spatial \
   verification.test_exclusion verification.test_zigzags verification.test_tilt \
-  verification.test_marked)
+  verification.test_marked verification.test_pair_distance)
 ```
 
 ## Transfer calculations and rates
