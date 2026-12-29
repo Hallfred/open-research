@@ -697,3 +697,22 @@ vertex deletion and the contact inequality. The GitHub baseline
 workflow runs verify.sh separately. The proofs remain AI-assisted
 candidates. There has been no external submission or human review of
 these winding statistics.
+
+## 2026-12-29 · Vertical tilt and a residual-graph estimate
+
+The earlier rooted estimate paid for all paths of at least $2H$ steps.
+Vertical displacement is more specific. We tried weighting each upward
+step by $t$ and each downward step by $1/t$. A single symmetric vacancy
+function spends too much on other continuations. The [two functions](tilt.md)
+use parity to place the entire upward allowance on only one outgoing
+edge. With a cut from even to odd, every path ends at the same even
+target and no terminal bound is needed at an isolated odd vertex.
+
+The tilted argument gives a uniform estimate on the graphs left after
+conditioning on a loop. It also controls the two-row eigenvalue ratio
+by fixing width first. The earlier spatial argument now has a smaller
+sufficient width restriction, leaving the sharp transition unresolved.
+The constants were checked with rational majorants. Small weighted
+and vertex-deleted tori passed direct path enumeration. The unmodified
+root verification passed through order 58 on this checkout before
+integration. This is an AI-assisted derivation awaiting human review.

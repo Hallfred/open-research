@@ -25,6 +25,17 @@ Using the actual finite mean gives [0.0000035022867750, 0.0000035022867752].
 These are local arithmetic replays under the transfer argument. Fixing the
 height cannot prove a joint limit.
 
+## A directional estimate on deleted lattices · 2026-12-29
+
+The [tilted path argument](tilt.md) gives a proposed bound
+$4(3-2\sqrt2)^H$ for the probability a given site lies on a vertically
+winding cycle at unit activities, even on any remaining subgraph. The
+resulting scalar TV bound is $144H(3-2\sqrt2)^H$. At height 16 this
+is below $1.31\cdot10^{-9}$, including the large width in the separation
+example. The earlier estimates below remain valid independently of
+this refinement. The argument also gives a weighted bound on the
+second eigenvalue without numerical pressure data.
+
 ## Spatial distribution · 2026-12-29
 
 [Candidate proof and finite error budgets](spatial.md). At unit activities

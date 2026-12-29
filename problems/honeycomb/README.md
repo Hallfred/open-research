@@ -61,12 +61,16 @@ python3 problems/honeycomb/verification/test_exclusion.py
 python3 problems/honeycomb/verification/test_zigzags.py
 ```
 
-Run all 16 fast checks with
+The [directional bound](tilt.md) improves the estimates for graphs
+remaining after a loop has been removed. Run
+`python3 problems/honeycomb/verification/test_tilt.py` for its checks.
+
+Run the boundary and winding checks with
 
 ```bash
 (cd problems/honeycomb && python3 -m unittest \
   verification.test_boundary verification.test_loops verification.test_spatial \
-  verification.test_exclusion verification.test_zigzags)
+  verification.test_exclusion verification.test_zigzags verification.test_tilt)
 ```
 
 ## Transfer calculations and rates

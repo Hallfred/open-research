@@ -349,3 +349,15 @@ Searches combining hard-core Poisson lower bounds, spatial configurations,
 double monomer–dimer, winding and long cylinders did not settle priority
 for this application or the [proposed threshold](../../discovery/candidates/winding.md).
 No exhaustive survey of polymer or contour expansions has been made.
+
+## Vertical tilt · 2026-12-29
+
+Revisited [Sinclair et al., §5](https://arxiv.org/pdf/1410.2595)
+for the monomer–dimer vacancy message. Their equation (14) gives the
+symmetric transform used in [the spatial proof](spatial.md). The
+[directional calculation](tilt.md) assigns different functions to
+the two vertex classes and charges signed displacement when summing
+paths. It is a direct argument. Related searches included anisotropic
+monomer–dimer decay, self-avoiding path trees, correlation length,
+honeycomb strip pressure and directional weights. This limited check
+makes no determination of priority for the two-colour inequality.
