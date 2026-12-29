@@ -895,3 +895,43 @@ proxy delays and summation over gaps. Five finite tests cover these
 ingredients, including a shared spare edge and a vertex with three
 missing edges. Neither the tests nor the audit certify the asymptotic
 argument.
+
+## 2026-12-29 · A negative answer for the original spatial test
+
+**Hypothesis update.** The proposed sufficient condition $N\Delta_H^2\to0$
+fails under the [new argument](spatial-threshold.md). For the revised
+test the parameter is $N\sqrt H\,\Delta_H^2$. The extra factor comes
+from suppressed pairs across a growing interval of distances.
+The count alone can remain close to Poisson with its actual mean.
+The proof includes a direct event separating the spatial laws at a
+specified width. It also gives a stronger statement for every fixed
+distance, with a logarithmic loss in the bound.
+
+Two attempts to shortcut the boundary step were set aside. Conditioning
+a single path on the deletion of another can change its weights
+exponentially, and cutting away a half-plane changes the matching
+law at the wall. Instead, the [bridge at a global minimum](wall-survival.md)
+gives a survival estimate under the original plane weights. A
+[decaying field](soft-wall.md) then enforces a relaxed wall inside
+the two-path comparison. A regular pair with close minima has many
+usable cuts near the same wall. Counting only those cuts balances
+the four terminal factors against the shorter interval of eligible
+roots. The proof requires estimates uniform in both height and gap.
+
+AI-assisted checks included a separate reading of the wall estimates,
+the cost of re-rooting and the exceptional sets. The bridge tests
+checked 10,440 small concatenations with tied minima and unequal
+displacements, plus a direct matching comparison. The monomer-weight
+tests checked 216 one-site derivatives and 36 path sets. Another test
+enumerated pairs of loops on the six-row cylinder to check their
+order and the common wall in a window at the minimum. The tests
+are finite. Independent review should prioritize the proof of the
+two-point criterion, multiple uses of locality, the passage to the
+plane and the count of allowed roots. No external claim was submitted.
+
+## 2026-12-29 · Session handoff
+
+- **Numerical result.** [Single-row moments](angular.md) reach 43 rounded places. The two endpoint implementations share their integer records. The next audit should rederive the tilted-period error at width 156 before attempting a higher degree.
+- **Analytic result.** The [cylinder correction](row-local.md) is bounded at order $\tau^H/\sqrt H$. The [threshold](spatial-threshold.md) includes a direct counterexample and a block-count proof for unequal Poisson means. Separate AI reviews of the criterion, range and wall arguments found no further material defects. They do not replace outside mathematical review.
+- **Open.** Establish an actual leading constant for the cylinder correction. One possible approach is to split at successive single crossings and study the resulting transfer with a history of earlier deletions. For a path of $l$ vertices the matchings of its own edges alone give $w(P)\le F_{l+1}^{-2}$ with $F_1=F_2=1$, uniformly after deletions off that path. Between successive single crossings every intermediate boundary is crossed at least three times. This suggests summable tails for the block expansion. A renewal limit, a spectral gap and any trace normalization all require proof. The limiting spatial error at critical width is also open.
+- **Checks.** The final combined run passed 55 unit tests covering boundary, winding, transfer and spatial calculations, plus the separate path and wall enumerations and the Node endpoint replay. The earlier repository-wide moment verification through order 58 also passed. All claims are local candidates. No submission was made.

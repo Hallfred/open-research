@@ -74,6 +74,23 @@ and run `python3 -I problems/honeycomb/filtered/run.py`. The separate
 and both endpoints by direct exponentiation. Set `FILTER_PYTHON` to
 an absolute interpreter path if needed.
 
+## When independent positions fail
+
+The [proposed spatial threshold](spatial-threshold.md) has a direct
+counterexample in Section 4. The threshold parameter is
+$N\sqrt H\,\Delta_H^2$, where $\Delta_H$ is the pressure correction
+per column. The proof uses [path survival beside a wall](wall-survival.md)
+and a [comparison for two paths](soft-wall.md). To check the finite
+steps run
+
+```bash
+python3 problems/honeycomb/verification/test_soft_wall.py
+(cd problems/honeycomb && python3 -m unittest verification.test_wall_survival \
+  verification.test_spatial_threshold)
+```
+
+The earlier results and their checks are below.
+
 ## Boundary memory
 
 The [boundary response](boundary.md) relates the optimal rank-one error

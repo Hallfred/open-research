@@ -49,6 +49,30 @@ This is a local interval with a reproducible argument. Other
 claim higher precision. Exact evaluation, human review, priority
 and external acceptance are separate issues.
 
+## Threshold for independent positions · 2026-12-29
+
+The [proposed answer](spatial-threshold.md) to the [spatial question](../../discovery/candidates/winding.md)
+is negative. At unit activity, for even $H\to\infty$, even $N\ge100H$,
+$$
+ J_H\asymp\sqrt H\,\rho_H^2,\qquad
+ D\to0\ \Longleftrightarrow\ D_*\to0\
+ \Longleftrightarrow\ N\sqrt H\,\Delta_H^2\to0 .
+$$
+Divergence of the last parameter gives $D_*\to1$. Here $D$ uses
+independent Poisson counts of mean $2\Delta_H$ per column and $D_*$
+allows unequal deterministic intensities. At the even width nearest
+$H^{3/4}\tau^{-2H}$, two occupied columns within $H^{1/3}$ of one
+another are overwhelmingly likely in the homogeneous comparison and
+vanishingly likely in the actual overlay. Yet $N\Delta_H^2\to0$.
+
+The proof uses [control of the entire range](pair-chaining.md),
+[wall survival](wall-survival.md) and [a weighted wall comparison](soft-wall.md).
+It predicts $g_d\to0$ at every fixed positive distance, despite the
+first few exact ratios above one at distance two. The statement
+concerns a joint limit and supplies no practical crossover height.
+The [earlier results](#physical-winding-counts--2026-12-29) at
+fixed height and the scalar Poisson estimates remain separate.
+
 ## Open strip at 1% relative error · 2026-12-29
 
 The [boundary calculation](boundary.md) concerns the full table of

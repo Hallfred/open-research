@@ -441,3 +441,26 @@ techniques or for the final order of the pressure correction.
 Relevant further search terms include Ornstein–Zernike asymptotics,
 finite-size scaling, random-line representations, anti-concentration
 for one-dimensional Gibbs measures and massive lattice Green functions.
+
+## Ordered paths near a wall · 29 December 2026
+
+[Caravenna](https://arxiv.org/abs/math/0406182) gives a local limit
+theorem for random walks conditioned to stay positive. [D'Alimonte](https://arxiv.org/abs/2307.14767)
+studies several nonintersecting subcritical FK clusters and Brownian
+bridges. [Ioffe, Velenik and Wachtel](https://www.unige.ch/~velenik/papers/abs_IVW16.html)
+study ordered walks under area tilts. These are useful precedents for
+boundary suppression and diffusive fluctuations. A honeycomb path
+here carries a squared matching deletion ratio depending on the
+whole path, and may backtrack vertically. We do not assume independent
+increments, a free boundary law, FK cluster identities or convergence
+to Brownian bridges.
+
+The [survival argument](wall-survival.md) bounds multiplicity by
+placing the global minimum in a movable interval. The [weighted
+comparison](soft-wall.md) changes monomer activities temporarily to
+transfer a half-plane constraint through the disjoint path estimate.
+These ingredients are used for the [locations of minima](spatial-threshold.md).
+The searches on conditioned walks, entropic repulsion, subcritical
+interfaces, Ornstein–Zernike asymptotics, disjoint paths and rare
+winding defects did not settle whether an equivalent result is known.
+Priority for any of these arguments remains unassessed.

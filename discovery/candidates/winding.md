@@ -4,12 +4,11 @@
 in the [honeycomb programme](../../problems/honeycomb/README.md). This
 is a proposed question with a partially worked approach. Novelty is open.
 
-**Progress on 29 December.** The [finite pair criterion](../../problems/honeycomb/pair-criterion.md)
-reduces the question to boundedness of $J_H/\rho_H^2$. The
-[rate argument](../../problems/honeycomb/pair-rate.md) makes this
-ratio subexponential. The [contact calculation](../../problems/honeycomb/contact.md)
-has reached height eight at separation two. The proposed sufficiency
-test still requires control of the whole profile.
+**Candidate disproof · 29 December 2026.** The [wall and range argument](../../problems/honeycomb/spatial-threshold.md)
+proposes a sharp replacement with $N\sqrt H\,\Delta_H^2$. Its
+Section 4 gives a counterexample and a test using just the observed
+columns. Review the argument before treating this question as resolved.
+The original statement below is preserved for comparison.
 
 ## Why it matters
 
@@ -78,12 +77,14 @@ $$
 $$
 
 is uniformly bounded in height. A [second argument](../../problems/honeycomb/pair-distance.md)
-asks for the full limiting error at the transition. Review these
-derivations, then bound the whole profile including its tail. The
+asks for the full limiting error at the transition. The [range estimate](../../problems/honeycomb/pair-chaining.md) and
+[near-minimum estimate](../../problems/honeycomb/spatial-threshold.md)
+now give order $\sqrt H$ for this sum. The critical profile and
+its limiting Poisson distance remain to be identified. The
 [directional inequality](../../problems/honeycomb/tilt.md) also strengthens
 the earlier sufficient condition.
 
-## First pilot
+## First pilot (historical plan)
 
 1. Fix $N=100H$ to study local pair weights, with an error bound before
    extrapolating to longer samples. Compute the joint probability of

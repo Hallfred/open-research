@@ -36,12 +36,15 @@ These address statistical mechanics and leave the entropy benchmark intact.
    the transfer of intensities from width 100H and the exclusion proof.
    Check the [literature record](../problems/honeycomb/literature.md)
    for other formulations. Keep the finite 4-row result separate.
-2. **Resolve the next physical question.** [When do the locations stop
-   looking independent?](../discovery/candidates/winding.md) Use the [all-shape contact bounds](../problems/honeycomb/contact.md)
-   and the [pair criterion](../problems/honeycomb/pair-criterion.md).
-   The [pair rate](../problems/honeycomb/pair-rate.md) fixes the
-   exponential scale. Bound the residual sum over growing offsets
-   and review the [path inequality](../problems/honeycomb/path-cap.md).
+2. **Audit the proposed disproof.** [The spatial question](../discovery/candidates/winding.md)
+   now has a [candidate answer](../problems/honeycomb/spatial-threshold.md).
+   Check the [criterion](../problems/honeycomb/pair-criterion.md),
+   [path comparison](../problems/honeycomb/path-cap.md),
+   [control over gaps](../problems/honeycomb/pair-chaining.md),
+   [wall survival](../problems/honeycomb/wall-survival.md) and
+   [temporary field](../problems/honeycomb/soft-wall.md). Then study
+   the profile when offsets grow like $\sqrt H$ and the limiting
+   distance in the transition window.
 3. **Longer-term analytic target.** Derive or rule out
    $\Delta_H\sim C H^{-1/2}\tau^H$ with $0<C<\infty$.
    The [local proof](../problems/honeycomb/row-local.md) now gives this
