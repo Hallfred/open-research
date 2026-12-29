@@ -50,3 +50,40 @@ Before evaluating a new seed, fix the following choices.
 - Also compare a method for **constant profiles only**. Pool all the individual block averages $A_j$ used by the original test. Choose G if $\tfrac32\bar A^2>M\operatorname{Var}_{\rm sample}(A_j)$, using divisor one less than the number of blocks. The coefficient $3/2$ is inside the gap between $4/3$ and 2. This exploratory comparison uses an additional assumption of spatial constancy. Its performance cannot be generalized to an unknown temperature trend.
 
 Success counts are descriptive. The comparison uses paired observations across rules, and each preparation has its own error rate. Numerical tests do not certify the continuous sampler or dynamics. Neither run estimates thermal conductivity.
+
+## Reserved run
+
+The [protocol and code](https://github.com/Hallfred/open-research/commit/c158c2236d4c4d6395c784388a01c9bb7be9db77) were committed before running `python3 -m experiments.holdout`. The following are correct decisions out of 128 for each law with step $1/64$. With step $1/32$ all counts agreed except that K at time 4 and length 32 gave 56 original successes instead of 57.
+
+| Time | Sites/block | G original | G cross | G pool | K original | K cross | K pool |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 4 | 128 | 128 | 128 | 47 | 113 | 128 |
+| 0 | 8 | 128 | 127 | 128 | 78 | 98 | 123 |
+| 0 | 16 | 126 | 123 | 123 | 83 | 91 | 115 |
+| 0 | 32 | 121 | 120 | 120 | 70 | 73 | 106 |
+| 0 | 64 | 114 | 113 | 116 | 73 | 74 | 92 |
+| 0 | 128 | 108 | 108 | 104 | 64 | 64 | 78 |
+| 1 | 4 | 128 | 128 | 128 | 0 | 19 | 96 |
+| 1 | 8 | 128 | 127 | 128 | 50 | 64 | 114 |
+| 1 | 16 | 127 | 125 | 125 | 72 | 77 | 109 |
+| 1 | 32 | 122 | 118 | 123 | 66 | 71 | 105 |
+| 1 | 64 | 115 | 115 | 116 | 72 | 74 | 92 |
+| 1 | 128 | 107 | 107 | 104 | 61 | 62 | 78 |
+| 4 | 4 | 128 | 128 | 128 | 0 | 1 | 11 |
+| 4 | 8 | 128 | 128 | 128 | 3 | 6 | 54 |
+| 4 | 16 | 125 | 123 | 125 | 48 | 59 | 98 |
+| 4 | 32 | 120 | 120 | 119 | 57 | 61 | 100 |
+| 4 | 64 | 114 | 113 | 115 | 65 | 68 | 93 |
+| 4 | 128 | 106 | 106 | 100 | 64 | 64 | 81 |
+
+**Primary.** At time zero and length 4, the product correction repaired 66 kinetic misclassifications with no losses on the 128 K samples. All three methods classified all 128 G samples correctly. The original K count happens to equal the pilot's count. The seeds differ and the other columns changed. The rule using a pooled variance correctly classified all 128 K samples here. A perfect finite count gives no zero-error guarantee.
+
+**Secondary.** At time 4 and length 32 the product correction gained four K successes and lost none. For G the count was unchanged, with no switches. Pooling gained 48 K successes and lost five. In G it gained four and lost five. Pooling uses the extra flatness assumption and a different threshold, so the gain cannot be attributed to pooling alone.
+
+**Remaining failure.** At time 4, length 4, the corrected rule found only 1 kinetic sample out of 128, and even pooling found only 11. Correcting the initial mean bias does not restore a contrast dissipated by exchanges across short blocks. The longer-block results support a multiscale study. Any adaptive choice of length based on apparent separation would need a fresh calibration and test set.
+
+### Why pooling also works asymptotically for prescribed times
+
+For flat matching baths the pooled rule is consistent at each prescribed time $o(N^{3/4})$ under the deterministic-time block conditions in [the snapshot proof](snapshot.md). To see this, take the $n=2B$ individual blocks of length $M$, set $X_j=\sqrt M(A_j-\mu)$, and let $P$ be the orthogonal projection off the constants in $\mathbb R^n$. The sample variance term is $\|PX\|^2/(n-1)$.
+
+For G, stationarity and the initial one- and two-block moment limits imply $n^{-1}\sum X_j^2\to v_G$ and $n^{-1}\sum X_j\to0$ in probability, so the variance term tends to $v_G\le4\mu^2/3$. For K, the collar argument gives $X=Z+d+\varepsilon$ with independent centered interior components $Z_j$ of variance $2\mu^2+o(1)$, uniform fourth moments, and $\|\varepsilon\|/\sqrt n=o_P(1)$. Conditional on the collars, project off the span of both the constants and $d$. The loss in $\|Z\|^2$ has conditional mean at most twice the maximum component variance. This two-dimensional loss is negligible after dividing by $n$, so $\|PX\|^2/(n-1)\ge2\mu^2-o_P(1)$. The overall mean $\bar A$ tends to $\mu$ for both laws by the all-cut bound. This proves separation at threshold $3\mu^2/2$ with the plug-in mean. It does not calibrate the finite error rates.

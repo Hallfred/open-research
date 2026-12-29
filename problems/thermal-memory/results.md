@@ -39,7 +39,7 @@ The [candidate test](snapshot.md) takes equal-length block energies in the middl
 
 ## Finite-size check
 
-In the [first numerical trial](trial.md) the kinetic decision failed frequently at short block length. The original rule has the wrong expected sign at time zero for kinetic data in blocks of length four. This finite-size effect survives exact time evolution at initialization because it arises from the statistic itself. Larger blocks reduce the bias and leave fewer disjoint samples.
+In the [first numerical trial](trial.md) the kinetic decision failed frequently at short block length. The original rule has the wrong expected sign at time zero for kinetic data in blocks of length four. Larger blocks reduce the bias and leave fewer disjoint samples. On the [reserved second seed](trial.md#reserved-run), the product correction improved the time-zero kinetic count from 47 to 113 out of 128 at length four, retaining 128/128 Gibbs successes. By time four this same length yielded only one corrected kinetic success. At length 32 the flat-profile pooled rule gave 100/128 kinetic and 119/128 Gibbs successes at time four. The pooled rule also admits a two-dimensional projection proof for the flat case.
 
 ## Outstanding tests
 

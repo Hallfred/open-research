@@ -39,3 +39,9 @@ Eleven focused checks passed, including direct rational differentiation of the l
 The [first finite-size experiment](trial.md) followed 128 realizations per preparation at $N=2048$ under two coupled discretizations. At time zero the four-site rule got 128/128 Gibbs cases right and only 47/128 kinetic cases right. The leading explanation can be computed exactly. The local squared mean overestimates $\mu^2$, reversing the expected kinetic score for blocks shorter than five sites. The time and length table records all first-run results. Later failures need a separate dynamical explanation.
 
 Before drawing the next samples we fixed a correction using a product of two block means, a flat-temperature pooling comparison, seed, schedule and primary contrasts. The [holdout program](experiments/holdout.py) will evaluate all three rules on each draw. The pilot and holdout both concern preparation testing. Neither is a stationary transport experiment.
+
+## 2026-12-29 · Open the reserved sample
+
+The protocol was fixed in commit `c158c22`. On the new seed the product correction worked at initialization, but shorter blocks became unreliable as soon as there was appreciable heat exchange. The [full comparison](trial.md#reserved-run) reports both error directions, including a one-count change under integrator refinement. The flat pooled rule performed better for kinetic samples in this study and has a direct proof by projecting off the constant vector and the unknown flux shift. Its stronger prior knowledge matters. The results give no basis for choosing a length adaptively after seeing the labels.
+
+Five local trial tests checked the quadrature path probabilities, the force, paired bath normals, the endpoint heat convention and independent formulas for the three decisions.
