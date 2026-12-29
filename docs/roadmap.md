@@ -44,7 +44,10 @@ These address statistical mechanics and leave the entropy benchmark intact.
    and review the [path inequality](../problems/honeycomb/path-cap.md).
 3. **Longer-term analytic target.** Derive or rule out
    $\Delta_H\sim C H^{-1/2}\tau^H$ with $0<C<\infty$.
-   The candidate ratio limit leaves the prefactor unresolved.
+   The [local proof](../problems/honeycomb/row-local.md) now gives this
+   scale up to two unspecified constants. Determine whether the
+   normalized multiplier converges. Audit the [row-tail argument](../problems/honeycomb/row-tail.md)
+   and [run expansion](../problems/honeycomb/row-anticoncentration.md) first.
 
 ### Entropy and correlation estimates
 

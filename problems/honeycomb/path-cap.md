@@ -84,7 +84,9 @@ $$
  \le \frac{C_{av}C_{vb}}{R_v^2},\qquad R_v=Z_v/Z.
  \tag{3}
 $$
-Here the colors of the three vertices are arbitrary. In a unit-weight subcubic graph $R_v\ge1/4$. Both (1) and (3) pass to the plane for finite collections of paths by local convergence of vacancy ratios, then for all simple paths by monotone exhaustion.
+Here the colors of the three vertices are arbitrary. In a unit-weight subcubic graph $R_v\ge1/4$. The upper bounds in (1) and (3) pass to the plane on finite collections of paths by local convergence of vacancy ratios, then on all simple paths by monotone exhaustion.
+
+For the lower bound in (1) one must also exclude escape of pair mass. In any remaining unit-weight graph with degree at most three, start at a fixed vertex $i$. At vertex $j$ stop with probability $R_j$ or step to each neighbor $k$ with probability $R_j R_k(G-j)$ and delete $j$. Vacancy recursion normalizes these probabilities. A fully stopped path has probability equal to its squared deletion weight divided by $R_i$. Hence paths of at least $r$ edges from one start have total squared weight at most $(3/4)^r$. Factor each normalized pair summand by deleting the first path and then the second in the remaining graph. The second sum is at most one. Reverse the order for the tail of the second path. Thus in both pairings together the mass with either path of at least $r$ edges is at most $4(3/4)^r$, uniformly in the finite box. This justifies passing the lower bound to the plane as well.
 
 ## Why a coefficient one on the two products fails
 

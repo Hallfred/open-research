@@ -154,6 +154,27 @@ and smaller order to be determined. The proof uses the full sum
 over short shapes. The finite-width strip estimates in Section 6
 are auxiliary checks and go through total width twelve.
 
+## The order of the cylinder correction · 2026-12-29
+
+The new candidate is a two-sided estimate with constants independent
+of even $H$. At unit activities and reference width $256H$,
+$$
+ \Delta_H\asymp \rho_H\asymp H^{-1/2}\tau^H,\qquad
+ 1\le J_H/\rho_H^2\le CH .
+$$
+Here $\Delta_H$ is log pressure per column in excess of $H$ times
+the bulk entropy. This identifies a power of the height. It leaves
+the limit of $\sqrt H\,\Delta_H/\tau^H$ open.
+
+The [row-tail proof](row-tail.md) and [bounded-load slabs](slab-load.md)
+give the lower bound. Reversing [horizontal runs](row-anticoncentration.md)
+gives the upper bound. The [local theorem](row-local.md) also proposes
+two-sided bounds for absolute plane monomer covariance at row distance
+$n\ge1$ and horizontal displacement $x$. Its order is
+$\tau^n/\sqrt n$ for $|x|=O(\sqrt n)$, with upper and lower factors
+of the form $\exp(-c\min(x^2/n,|x|))$ at all displacements. The two
+constants in the exponents can differ. This is not a limiting density.
+
 ## Polynomial trace tests at heights 4 through 26
 
 The [proof](filtered/README.md), [program](filtered/run.py) and

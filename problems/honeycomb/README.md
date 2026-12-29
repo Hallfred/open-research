@@ -140,6 +140,22 @@ Run the boundary and winding checks with
   verification.test_pair_strips)
 ```
 
+## The size of the cylinder correction
+
+The [Gaussian tail](row-tail.md), [slab construction](slab-load.md)
+and [horizontal run reversals](row-anticoncentration.md) give
+$\Delta_H\asymp H^{-1/2}\tau^H$. Start with the
+[local covariance theorem](row-local.md) for the scope, including the
+spatial consequences. Check finite steps with
+
+```bash
+(cd problems/honeycomb && python3 -m unittest verification.test_row)
+```
+
+The tests cover constants, polynomial identities, the reflected join
+and the positive expansion of path weights. The infinite-volume
+estimates need mathematical review.
+
 ## Transfer calculations and rates
 
 Run `bash verify-necklaces.sh` for the earlier winding calculation.

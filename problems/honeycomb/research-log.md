@@ -850,3 +850,30 @@ At either end a one-unit tightening at 48 decimal places failed the
 chosen tests. Mathematical review is still needed, particularly for
 the passage from a rotated subsequence to width 156. No earlier
 reference data changed.
+
+## 2026-12-29 · Locate the missing square root
+
+The row mass can be bounded above and below by constants times
+$\tau^n$. An exact [three-vertex comparison](path-cap.md) bounds
+the weight of paths visiting a specified row site. Normalized reflection
+then permits a self-adjoint contraction on vacancy observables. The
+[block estimate](row-tail.md) avoids a factor from summing individual
+pointwise estimates. Its exponential tail beyond linear displacement
+is necessary for unrestricted horizontal paths.
+
+To obtain the opposite concentration estimate, expose the signs of
+straight runs between adjacent single crossings. Locality controls
+mixed differences of their log weights. The [interval expansion](row-anticoncentration.md)
+leaves a positive density of independent signs with high probability.
+[Trimming and reflecting](slab-load.md) gives a lower bound of the
+same order for winding, and the [local argument](row-local.md) also
+covers all endpoint parities. This reaches the proposed power of
+height up to constants. The constants in the proof are far too loose
+for a practical numerical bound.
+
+Four exact regression tests passed. A separate AI proof audit caught
+a missing step when taking the lower path inequality to the plane.
+Finite subsums suffice for an upper bound. For the lower bound the
+added uniform tail is $4(3/4)^r$ for either path of at least $r$
+edges across both pairings. The finite comparisons passed again.
+Independent human review and priority checks remain open.

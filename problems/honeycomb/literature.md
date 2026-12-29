@@ -422,3 +422,22 @@ the common decimal prefix also found
 [loop statistics on the honeycomb torus](https://doi.org/10.1214/09-AOP453).
 That calculation concerns perfect matchings. Here monomers are allowed at
 unit activity. The scope of this search does not establish priority.
+
+## Gaussian tails and row concentration · 29 December 2026
+
+The random-walk polynomial identity in the [row-tail proof](row-tail.md)
+is the classical Carne–Varopoulos technique. See [Lyons and Peres,
+*Probability on Trees and Networks*, §13, Theorem 13.4 and the
+surrounding argument](https://rdlyons.pages.iu.edu/prbtree/book_pb.pdf#page=449)
+and [Salez, lecture notes, Theorem 9](https://www.ceremade.dauphine.fr/~salez/mix.pdf#page=57).
+Here the operator is constructed from monomer reflection positivity.
+Short powers have exponentially small distant entries. Testing on
+separated intervals of columns controls an entire tail.
+
+The [local calculation](row-local.md) combines this estimate with
+a positive expansion over intervals in a collection of reversible
+runs of a path. This work has not established novelty for these
+techniques or for the final order of the pressure correction.
+Relevant further search terms include Ornstein–Zernike asymptotics,
+finite-size scaling, random-line representations, anti-concentration
+for one-dimensional Gibbs measures and massive lattice Green functions.
