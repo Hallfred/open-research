@@ -106,13 +106,20 @@ The [pair criterion](pair-criterion.md) and [distance calculation](pair-distance
 ask which features of that profile decide the whole spatial error.
 Their auxiliary probability tests are included below.
 
+The [two-path inequality](path-cap.md) and [pair rate](pair-rate.md)
+give the exponential scale for that criterion. To replay the finite
+inequality, run `python3 problems/honeycomb/verification/test_path_cap.py`.
+The strip calculations at total widths through twelve are in Section 6
+of the rate note.
+
 Run the boundary and winding checks with
 
 ```bash
 (cd problems/honeycomb && python3 -m unittest \
   verification.test_boundary verification.test_loops verification.test_spatial \
   verification.test_exclusion verification.test_zigzags verification.test_tilt \
-  verification.test_marked verification.test_pair_distance)
+  verification.test_marked verification.test_pair_distance \
+  verification.test_pair_strips)
 ```
 
 ## Transfer calculations and rates

@@ -4,6 +4,13 @@
 in the [honeycomb programme](../../problems/honeycomb/README.md). This
 is a proposed question with a partially worked approach. Novelty is open.
 
+**Progress on 29 December.** The [finite pair criterion](../../problems/honeycomb/pair-criterion.md)
+reduces the question to boundedness of $J_H/\rho_H^2$. The
+[rate argument](../../problems/honeycomb/pair-rate.md) makes this
+ratio subexponential. The [contact calculation](../../problems/honeycomb/contact.md)
+has reached height eight at separation two. The proposed sufficiency
+test still requires control of the whole profile.
+
 ## Why it matters
 
 Imagine measuring the number of winding loops in an entire sample and

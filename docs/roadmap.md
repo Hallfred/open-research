@@ -39,7 +39,9 @@ These address statistical mechanics and leave the entropy benchmark intact.
 2. **Resolve the next physical question.** [When do the locations stop
    looking independent?](../discovery/candidates/winding.md) Use the [all-shape contact bounds](../problems/honeycomb/contact.md)
    and the [pair criterion](../problems/honeycomb/pair-criterion.md).
-   Study the entire normalized profile, including growing offsets.
+   The [pair rate](../problems/honeycomb/pair-rate.md) fixes the
+   exponential scale. Bound the residual sum over growing offsets
+   and review the [path inequality](../problems/honeycomb/path-cap.md).
 3. **Longer-term analytic target.** Derive or rule out
    $\Delta_H\sim C H^{-1/2}\tau^H$ with $0<C<\infty$.
    The candidate ratio limit leaves the prefactor unresolved.

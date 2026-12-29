@@ -392,3 +392,21 @@ over unequal comparison means remain proposals for review.
 ## Skew periods and translation · 29 December 2026
 
 This pass looked for honeycomb monomer–dimer entropy bounds using skew or helical tori, translation sectors, transfer traces and polynomial filters. [Friedland and Peled](https://www.sciencedirect.com/science/article/pii/S0196885804001058) are a general reference for transfer-based entropy bounds. [The square-lattice sector calculation](https://arxiv.org/pdf/2103.03260) treats close packing and flux-resolved sectors. In [our calculation](skew.md) every matching counts, and translating the seam measures the eigenphase of a spatial permutation commuting with the two-row transfer. This is different from sorting configurations by winding flux. No novelty claim for translation symmetry or precision is intended. The earlier pending proposals remain relevant.
+
+## Two disjoint paths · 29 December 2026
+
+The signed single-path identity is part of the
+[Heilmann–Lieb theory](https://doi.org/10.1007/BF01877590).
+See also [Bencs](https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/christoffeldarboux-type-identities-for-the-independence-polynomial/0E6F178300E28D1259B6CC5DFE6CE642)
+on related Christoffel–Darboux identities. The [finite argument](path-cap.md)
+adjoins one vertex, evaluates at a zero in its monomer weight and
+retains the sum of squares over paths avoiding that vertex. The
+resulting Gram matrix gives both bounds, including a mixed term
+that is necessary even on a tree.
+
+Searches included bipartite monomer correlations, switching, disjoint
+paths, matching-polynomial inequalities, sums of squares, Rayleigh
+differences and four-point functions. The check did not settle whether
+the normalized distance, the [winding rate](pair-rate.md) or equivalent
+formulations already appear elsewhere. The arguments do not assume
+a determinantal law for all matchings.

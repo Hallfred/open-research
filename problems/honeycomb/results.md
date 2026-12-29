@@ -129,6 +129,19 @@ $J_H/\rho^2$ is bounded in height, where $\rho$ is the chance of a
 short-cycle mark at a fixed reference column. A decreasing trend at
 one distance cannot decide the sum.
 
+## Exponential rate of nearby pairs · 2026-12-29
+
+The [two-path inequality](path-cap.md) gives a Euclidean distance
+between targets in a finite bipartite graph, after normalizing by
+single-path sums. The [winding application](pair-rate.md) proposes
+$\lim p_{H,d_H}^{1/H}=\lim J_H^{1/H}=\tau^2$ whenever
+$2\le d_H=o(H)$, and $\sum_{d=1}^{40H}p_{H,d}=O(H\tau^{2H})$.
+Together with the criterion this puts the change in spatial Poisson
+behaviour at width base $\tau^{-2}$, leaving factors of polynomial
+and smaller order to be determined. The proof uses the full sum
+over short shapes. The finite-width strip estimates in Section 6
+are auxiliary checks and go through total width twelve.
+
 ## Polynomial trace tests at heights 4 through 26
 
 The [proof](filtered/README.md), [program](filtered/run.py) and

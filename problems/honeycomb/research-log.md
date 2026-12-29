@@ -803,3 +803,28 @@ The [mixed-trace argument](skew.md) answers the earlier roadmap question on usin
 For reproducibility, the 36 new records were generated with 22 iterations of an integer two-column witness. Separate builds with GCC 16.2 at `-O2` and `-O3` reproduced all records. The [three checks](verification/test_skew.py) passed for graph deletion versus two transfer directions, arbitrary-precision witness reconstruction through height ten and both endpoint thresholds. The [Node.js replay](verification/check_skew.cjs) independently reached the same bracket via Laurent polynomials, rejecting a one-unit tightening of either end for these tests. It shares the same recorded inputs. This remains an AI-assisted candidate proof pending outside review.
 
 The thermal-memory calculations on the separate research branch have their own checks. The original repository-wide honeycomb moment replay through order 58 passed again before these additions. Its reference outputs were kept intact.
+
+## 2026-12-29 · Two loops at the single-loop squared rate
+
+An attempted bound by the sum of two products failed on a tree and
+on a four-column slab. This led to the [auxiliary vertex](path-cap.md)
+at a real zero of a partition polynomial. Keeping the residual square
+gives a distance between targets. The [local replay](verification/test_path_cap.py)
+checked both sides, the vector coefficients, a through-vertex inequality
+and positive and signed auxiliary weights on 138 examples. The graph
+weights of the original model stay nonnegative.
+
+The [common-cut calculation](pair-rate.md) first reduced the exponential
+rate to a supremum over two-path matrices. Repeating reflected stacks
+with an extra excursion transfers the far-pair lower bound to prescribed
+minima. The path inequality then gives the matching upper bound. A
+separate row scan with residual two-color masks checked 16 counts
+against direct enumerations, 3,432 excursions and strip brackets
+through total width 12 with buffers 0 and 2. Four regression tests
+passed. The buffer is important because nearby free walls change
+the finite-strip rate.
+
+These are AI-assisted proofs pending review. The strongest immediate
+test is the size of the residual factor $J_H/\rho_H^2$. An exponential
+gap is excluded by this argument, while a power of the height or
+even a logarithm would still matter at the proposed threshold.
