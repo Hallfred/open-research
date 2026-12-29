@@ -29,6 +29,14 @@ The independent [continuum calculation](certificate.md) encloses each of the twe
 
 The [weighted-energy argument](local.md) gives a bound of order $\log N+t^{4/3}$ in probability on the largest energy change in **any** interval through time $t$. It includes both bath exchanges. This preserves the whole spatial partial-sum fluctuation field for $t=o(N^{3/8})$ and the empirical energy profile for $t=o(N^{3/4})$. These sufficient bounds do not identify the relaxation scale.
 
+## One-snapshot decision
+
+The [candidate test](snapshot.md) takes equal-length block energies in the middle half of the chain. For a flat profile let $P$ be the average site energy in a pair of adjacent blocks of length $M$ and $D$ their energy difference divided by $\sqrt{2M}$. Average $5P^2/3-D^2$ across pairs. A positive value predicts G. The expected asymptotic separation in probability is at least $3/16$ on each side of zero. In K the proof gives a one-sided bound on the score, with no assumption that positive-time block energies remain Gaussian.
+
+- At constant temperature with matching baths, the error tends to zero at each prescribed time $o(N^{3/4})$. For simultaneous correctness up to the horizon the current proof uses $o((N/\log N)^{3/4})$.
+- With an unknown fixed $C^r$ profile, use an order-$r$ contrast. The simultaneous windows are $o(N^{1/2})$ for $r=1$, $o(N^{2/3})$ for $r=4$ and $o(N^{5/7})$ for $r=10$. These rely on a separate [local Gibbs argument](gibbs-patches.md).
+- The conclusion concerns spatially resolved measurements and a growing number of groups. Both preparations may still obey exactly the same macroscopic heat equation.
+
 ## Outstanding tests
 
 The conductivity, the stationary profile, the diffusive evolution and the relation between the two positive-time macroscopic profiles on that scale are unresolved here. Changing a preparation's fluctuation variance and changing its deterministic macroscopic limit are separate effects.

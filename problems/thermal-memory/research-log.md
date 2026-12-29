@@ -23,3 +23,13 @@ Six certificate tests check the analytic error budget, exponentials, the dense m
 A bound based only on conservation of total energy allows all $O(N)$ energy to sit at one site. The [local proof](local.md) uses exponential weights and one-sided martingale bounds for incoming heat. An upper bound on bath input alone does not control loss of energy. The endpoint weighted sum also yields a lower bound. Averaging absolute current over a short interval then comparing nearby cuts by conservation gives simultaneous control of all partial sums. This covers the singular kinetic law.
 
 Direct differentiation with rational data, including the two-site chain, checks the conservation signs. The residual obstacle is that a worst-case flux may move more than a fluctuation over a long time. The next test should ignore arbitrary changes of energy generated near a cut.
+
+## 2026-12-29 · Recover the preparation from a single snapshot
+
+The first rule used raw energy differences between adjacent blocks. A smooth temperature trend can dominate these differences. Order-$r$ normalized differences remove the first $r-1$ orders and leave a controlled remainder. The [variance bound](static.md) also gives $v_G/e^2\le4/3$, so the score can use the midpoint $5/3$ against the kinetic ratio $2$.
+
+Bounding every K flux perturbatively would require a block larger than the square of the propagation length. Conditioning on the initial momenta around the cuts changes the problem. Their contribution may be arbitrarily large, but only the projection onto one direction can lower the observed sum of squares. The [candidate proof](snapshot.md) keeps that loss small without assuming independent positive-time blocks.
+
+For varying Gibbs data we first tried replacing every interval by a constant-temperature sample. The density cost grew like the cube of the interval length divided by $N^2$. The stronger [comparison](gibbs-patches.md) monitors the change in log density along a frozen interval's own Hamiltonian motion. The instantaneous drift has a conditional Gaussian law at time zero. Volume preservation transports a tail bound until a prescribed stopping threshold. A nominal chain without baths separates the comparison near the walls from the interior estimates.
+
+Eleven focused checks passed, including direct rational differentiation of the log density on frozen intervals, polynomial cancellation through order 10, test cases for the sign of the score and rational checks of the exponents. They do not verify the probability limits or estimate the sample sizes needed.

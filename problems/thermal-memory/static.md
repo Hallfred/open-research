@@ -70,7 +70,11 @@ $$
 2(3/4+x/2)^2-(3/4+3x/4)=3/8+3x/4+x^2/2.
 $$
 
-Pass to the homogeneous limit. This gives (1) for the actual kinetic preparation, which uses $e(T)$ at each site.
+Pass to the homogeneous limit. This gives (1) for the actual kinetic preparation, which uses $e(T)$ at each site. The same bounds give a useful scale-free version,
+$$
+ v_G(T)\le\frac43 e(T)^2,\qquad v_K(T)=2e(T)^2.
+$$
+Indeed $\frac43(3/4+x/2)^2-(3/4+3x/4)=x/4+x^2/3\ge0$. This permits the [snapshot decision rule](snapshot.md) to normalize by the observed energy.
 
 ## 3. A transfer estimate for varying temperatures
 

@@ -2,7 +2,16 @@
 
 **Research question · 29 December 2026.** Can one heat equation predict a solid's macroscopic evolution after two preparations with the same energy profile? The experiment changes where the energy is initially stored, between motion and deformation. The first diagnostic is the size of energy fluctuations within blocks of sites.
 
-A [bound on every block](local.md) protects the initial fluctuations through growing microscopic times. The [static calculation](static.md) derives the shared mean profile and a nonvanishing variance gap. A [numerical certificate](certificate.md) bounds the equilibrium quantities at three temperatures. See [results](results.md), [research log](research-log.md) and [sources and scope](literature.md). This is an AI-assisted project. The target below is an extension of existing heat-transport problems, with no claim of priority or external acceptance.
+**Current finding.** The [one-snapshot argument](snapshot.md) distinguishes the two preparations using site energies at a single observation time. With an unknown constant temperature and matching baths the candidate result reaches every deterministic time $o(N^{3/4})$. It also covers varying profiles for shorter windows. The question at diffusive times $N^2t$ remains open.
+
+| Read in order | What the step adds |
+|---|---|
+| [Equilibrium](static.md) and [certificate](certificate.md) | Same mean energy, separated variances and numerical enclosures at three temperatures |
+| [Local dynamics](local.md) | A bound on cumulative heat through every cut, including the two baths |
+| [Gibbs comparison](gibbs-patches.md) | Smaller flux bounds for slowly varying Gibbs data in the interior |
+| [Single snapshot](snapshot.md) and [code](experiments/snapshot.py) | A decision rule independent of temperature values and conductivity |
+
+See [results](results.md), [research log](research-log.md) and [sources and scope](literature.md). This is an AI-assisted project. The target below extends existing heat-transport problems, with no claim of priority or external acceptance.
 
 ## Model held fixed
 
@@ -40,10 +49,9 @@ The special steady-state question at $a=2,b=1,\gamma_L=\gamma_R=1$ is [AIM catal
 From the repository root, enter `problems/thermal-memory`. The first checks use Python and NumPy.
 
 ```bash
-python3 -m unittest verification.test_static verification.test_local
+python3 -m unittest discover -s verification -t .
 python3 experiments/equilibrium.py
-python3 -m unittest verification.test_certificate
 python3 -m verification.certificate
 ```
 
-The first two commands check the wall convention, homogeneous derivatives and a finite tilt by floating point quadrature. The last two use Python 3.10+ with integer and rational arithmetic, including continuum quadrature and differentiation bounds. They require no NumPy.
+The test suite covers wall energies, flux identities, the decision rule and the equilibrium certificate. The second command prints exploratory quadrature results. The third uses only Python 3.10+ with integer and rational arithmetic, including continuum quadrature and differentiation bounds.
