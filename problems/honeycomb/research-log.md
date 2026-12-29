@@ -877,3 +877,21 @@ Finite subsums suffice for an upper bound. For the lower bound the
 added uniform tail is $4(3/4)^r$ for either path of at least $r$
 edges across both pairings. The finite comparisons passed again.
 Independent human review and priority checks remain open.
+
+## 2026-12-29 · Control the whole path, including gaps between good cuts
+
+A pointwise Gaussian displacement estimate does not by itself bound
+the span of a loop without a loss from the number of rows. The
+[chaining argument](pair-chaining.md) represents each row by its
+last usable cut. A piece with no such cut is exponentially unlikely
+because it has many vertical crossings or many sites. A product
+comparison at only two cuts at a time gives a displacement bound for
+all pairs of times. Dyadic subdivision then bounds the maximum.
+This gives the proposed square-root upper bound on the normalized
+pair sum. The remaining issue is a lower bound of the same order.
+
+A separate AI audit checked the cubic graph completion, load splitting,
+proxy delays and summation over gaps. Five finite tests cover these
+ingredients, including a shared spare edge and a vertex with three
+missing edges. Neither the tests nor the audit certify the asymptotic
+argument.

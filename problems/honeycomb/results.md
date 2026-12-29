@@ -175,6 +175,15 @@ $\tau^n/\sqrt n$ for $|x|=O(\sqrt n)$, with upper and lower factors
 of the form $\exp(-c\min(x^2/n,|x|))$ at all displacements. The two
 constants in the exponents can differ. This is not a limiting density.
 
+## Horizontal ranges and the pair sum · 2026-12-29
+
+The [chaining argument](pair-chaining.md) sharpens the linear upper
+bound to $\sum_{d\le40H}|g_d-1|=O(\sqrt H)$, hence
+$J_H/\rho_H^2=O(\sqrt H)$. Here $g_d=p_{H,d}/\rho_H^2$.
+At a fixed starting gap the proof uses an unnormalized measure on
+disjoint paths. The range divided by $\sqrt H$ has an exponential
+tail in that measure, uniformly in the gap.
+
 ## Polynomial trace tests at heights 4 through 26
 
 The [proof](filtered/README.md), [program](filtered/run.py) and

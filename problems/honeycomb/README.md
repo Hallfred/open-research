@@ -156,6 +156,11 @@ The tests cover constants, polynomial identities, the reflected join
 and the positive expansion of path weights. The infinite-volume
 estimates need mathematical review.
 
+The [pair range bound](pair-chaining.md) estimates horizontal
+excursions at any usable cut and yields $J_H/\rho_H^2=O(\sqrt H)$.
+Run its five checks from the root with
+`python3 problems/honeycomb/verification/test_pair_chaining.py`.
+
 ## Transfer calculations and rates
 
 Run `bash verify-necklaces.sh` for the earlier winding calculation.
